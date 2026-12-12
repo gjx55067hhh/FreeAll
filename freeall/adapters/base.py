@@ -14,7 +14,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
-from ..core.retry import Forbidden, LoginExpired, NeedsHuman
+from ..core.retry import Forbidden, LoginExpired, NeedsHuman, SetupError
 
 if TYPE_CHECKING:
     from ..catalog import Offer
@@ -95,3 +95,5 @@ def guarded(action: str, adapter: Adapter, ctx: Context) -> Result:
         return Result("needs_human", e.prompt, data={"human_step": e.kind})
     except Forbidden as e:
         return Result("reminder", str(e))
+    except SetupError as e:
+        return Result("failed", str(e), data={"setup": True})

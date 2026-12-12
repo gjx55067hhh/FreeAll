@@ -27,6 +27,10 @@ class NeedsHuman(Exception):
         self.prompt = prompt
 
 
+class SetupError(Exception):
+    """Something is missing locally (e.g. Playwright). Never retried: retrying cannot fix it."""
+
+
 class Forbidden(Exception):
     """The site's terms forbid automating this action."""
 

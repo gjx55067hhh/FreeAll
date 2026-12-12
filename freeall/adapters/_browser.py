@@ -14,7 +14,7 @@ from collections.abc import Iterator, Sequence
 from typing import Any
 
 from .. import paths
-from ..core.retry import LoginExpired, TransientError
+from ..core.retry import LoginExpired, SetupError, TransientError
 from .base import Context, Result
 
 NUM_RE = re.compile(r"(\d[\d,\.]*)\s*([kKmM]?)")
@@ -24,7 +24,7 @@ def require_playwright():
     try:
         from playwright.sync_api import sync_playwright
     except ImportError as e:  # pragma: no cover - depends on optional extra
-        raise TransientError(
+        raise SetupError(
             "Playwright is not installed. Run: pip install 'freeall[browser]' && playwright install chromium"
         ) from e
     return sync_playwright
