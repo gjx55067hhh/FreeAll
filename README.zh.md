@@ -1,35 +1,75 @@
 <div align="center">
 
-# FreeAll
+<img src="docs/banner.zh.png" alt="FreeAll：每月白拿约 $330 的 AI 与云免费额度，Agent 替你领；另有约 $1,900 一次性额度（按目录估算）" width="880">
 
-**把全世界高价值的官方免费福利收进一个地方，让你的 AI 智能体替你跑腿。**
+**为智能体而生的福利目录与每日执行器：把 AI 和开发者大厂的高价值官方免费福利收进一个系统。**
 
-大厂的注册赠金、每日签到和长期免费额度，都收在同一个目录里。
-对 Claude Code、Cursor、Codex 或任何智能体说一句「运行 FreeAll」，它就会帮你注册、每天签到，再给你一份清爽的日报。
+<!-- 仓库公开后在这里加 CI 徽章：仓库所有者尚未确定（见下方占位符 `<OWNER>`）。 -->
+![Python](https://img.shields.io/badge/python-3.11%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Agent-first](https://img.shields.io/badge/agent--first-MCP%20%7C%20CLI%20%7C%20SKILL-8A2BE2)
 
-[English](README.md) · [智能体说明 AGENTS.md](AGENTS.md) · [贡献福利](CONTRIBUTING.md)
-
-<img src="docs/demo.svg" alt="FreeAll 演示（GIF 即将补上）" width="760">
+[English](README.md) · [示例日报](report/sample.html) · [智能体说明 AGENTS.md](AGENTS.md) · [贡献福利](CONTRIBUTING.md)
 
 </div>
 
----
-
 ## 为什么做 FreeAll
 
-免费额度到处都是，但很分散：有的下周就截止，有的要每天点一下，有的免费档你早就忘了。手动去找很费时间，而且多数福利清单里塞满了小厂和失效链接。
+**痛点。** AI 和开发者大厂其实送了很多东西，只是散落在世界各地：新品发布帖、黑客松奖励、创业扶持计划、长期免费档、
+还有必须每天签到才给的积分。没有人追得过来。注册流程繁琐，每日签到总会忘，额度悄悄过期，过一个月你自己都说不清手里还有什么。
 
-FreeAll 只守一条原则：**只收高价值**。要么每月价值约 10 美元以上（一次性约 50 美元以上），要么是该领域头部产品、有持续的实际价值。每一项都写清楚：产品是什么、送什么、需要你提供什么（邮箱/手机/银行卡/实名）、哪些地区能用、最后核实日期和截止日期。
+**FreeAll 做什么。** 它维护一份精选的高价值官方福利目录，每一项都附带分步 SOP。你的智能体（Claude Code、Codex、Cursor
+或任意 MCP 客户端）照着 SOP 帮你逐个注册、每天签到，全部挂在每天一次的定时任务上。每天早上生成一份本地 HTML 日报：
+领到了什么、什么快过期、哪些事必须你本人来做，一目了然。
 
-| | 能为你做什么 |
-|---|---|
-| 🎯 **精选目录** | 谷歌、AWS、Azure、甲骨文、GitHub、Cloudflare、NVIDIA、Meta、JetBrains、ElevenLabs 等的官方公开福利。每项一个 YAML 文件，经过 Schema 校验，每天检查链接。 |
-| 🤖 **为智能体而生** | 所有返回数据的命令都支持 `--json`，另有 MCP 服务和可加载的 SKILL.md。智能体负责执行，只在必须由你本人完成的步骤时才来找你。 |
-| 🗓️ **每日签到全自动** | 按**你选的时间**（默认 09:10）安装 cron / launchd / Windows 计划任务。支持冷却型渠道，失败会退避重试，登录失效会提醒你。 |
-| 📊 **真的会看的日报** | 一个离线可用的独立 HTML 文件，深色高级设计，中英双语：今日签到、资产与总价值、到期倒计时、需要你处理的事、注册进度、近 14 天趋势，外加设置面板。 |
-| 🔒 **本地、私密** | 凭据存在系统钥匙串，浏览器登录态存在本地配置目录。不上传任何数据，也没有 FreeAll 服务器。 |
+**值多少。** 整份目录合计 **约 1,900 美元一次性额度 + 每月约 330 美元免费额度**。这是 FreeAll 依据官方定价的估算；不少福利需要
+银行卡、手机号或特定地区，你实际能拿到多少取决于你的条件。另一半价值是时间：不用再自己翻发布帖，也不会再有额度放着放着就过期。
 
-## 60 秒上手
+**原则。** 一人一号，不多开、不用假身份；不绕过验证码、风控和实名认证；条款禁止自动化的网站只提醒、不代点；所有数据都留在你自己的电脑上。
+
+<div align="center">
+
+| 约 $1,900 | 每月约 $330 | 46 项 | 9 类 |
+|:---:|:---:|:---:|:---:|
+| 一次性额度 | 长期免费额度 | 精选福利 | 产品类别 |
+
+<sub>目录中 <code>value_usd</code> 估值的合计，四舍五入。一次性领取 15 项 · 每日签到 7 项 · 长期免费 24 项。</sub>
+
+</div>
+
+## 三步跑起来
+
+1. **配置一次。** 对智能体说：「安装 FreeAll，按它的 AGENTS.md 来。」它会运行 `freeall doctor`，问清你能提供什么（邮箱、手机、
+   银行卡、地区），列出你够条件的福利。
+2. **逐个注册。** 智能体按队列一项项注册；遇到必须你本人完成的步骤（手机、银行卡、实名、验证码）就停下来等你。
+3. **每天一次。** 一个定时任务（默认你当地时间 09:10）把所有每日福利签一遍，顺手生成日报。你喝咖啡时看一眼就行。
+
+## 每日日报
+
+一个独立 HTML 文件：离线可用、中英一键切换、深色设计，手机上同样好看。下面的截图用的是 FreeAll 自带的演示数据；
+想亲手点点看，打开[示例日报](report/sample.html)或运行 `freeall report --demo --open`。
+
+<table>
+<tr>
+<td><img src="docs/screenshots/report-hero.zh.png" alt="日报首屏：今日签到完成情况、估算价值、资产价值、连签天数和需要你处理的事"></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/report-checkins.zh.png" alt="今日签到：每个渠道一张卡片，显示状态、到手、余额和连签"></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/report-holdings.zh.png" alt="我的资产：按产品类型分组，显示每月价值、余额和到期时间"></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/report-timeline.zh.png" alt="近 14 天：每个渠道每天一个点，外加到手数量和完成率"></td>
+</tr>
+</table>
+
+<p align="center"><img src="docs/screenshots/report-mobile.zh.png" alt="同一份日报在 390 px 手机上的样子" width="300"><br><sub>手机上（390 px）</sub></p>
+
+日报里有：今日签到成败和到手多少、资产总价值、连签天数、需要你处理的事、快到期要用掉的额度、按产品类型分组的资产
+（余额、趋势小图、到期倒计时）、注册进度、近 14 天记录、还能领的福利，以及定时设置。
+
+## 快速上手
 
 ```bash
 # <OWNER> 是占位符：FreeAll 尚未公开发布，请换成你拿到的仓库地址。
@@ -37,31 +77,27 @@ git clone https://github.com/<OWNER>/FreeAll.git && cd FreeAll
 pip install -e ".[browser]"            # 发布到 PyPI 后可用 pipx install "freeall[browser]"
 python -m playwright install chromium  # 只有让 FreeAll 自己的浏览器签到时才需要
 
-freeall doctor           # 0. 检查环境，给出下一步的确切命令
-freeall init             #    选智能体和浏览器方式，填邮箱、地区、时区、你愿意提供的条件
-freeall onboard next     # 1. 下一个该注册的福利（送什么、需要什么、操作步骤）
-freeall onboard mark <id> --status signed_up | failed --reason "…" | needs_human --steps phone | skipped
-freeall schedule --propose   # 2. 「每天 09:10 签到可以吗？」确认后：freeall schedule --time 09:10 --yes
-freeall checkin --due        # 3. 定时任务每天跑的就是它，跑完自动刷新日报
-freeall report --open        #    打开今日日报（深色、中英双语、离线可用）
+freeall doctor                         # 检查环境，给出下一步的确切命令
+freeall init                           # 选智能体和浏览器方式，填邮箱、地区、时区、你愿意提供的条件
+freeall onboard next                   # 下一个该注册的福利：送什么、需要什么、操作步骤
+freeall schedule --propose             # 「每天 09:10 签到可以吗？」确认后：freeall schedule --time 09:10 --yes
+freeall report --open                  # 打开今日日报
 ```
 
 或者直接对智能体说：
 
 > **「安装 FreeAll，按它的 AGENTS.md：先运行 `freeall doctor`，帮我配置、注册我能领的福利，并设置每日签到。」**
 
-不想注册也能先看效果：`freeall report --demo --open`，或打开 [`report/sample.html`](report/sample.html)。
-
 ### 从你的角度看整个流程
 
 | 步骤 | 你要做的 | 智能体执行 | 会看到的状态 |
 |---|---|---|---|
-| 0. 准备 | 说明用哪个智能体（Claude Code、Codex、Cursor、Gemini CLI 或任意 MCP 客户端），以及它是否自带浏览器 | `freeall doctor --json`、`freeall init --yes …` | 检查通过/需修复，按顺序列出的 `steps` |
-| 1. 注册 | 遇到手机、银行卡、实名、验证码时自己完成 | `freeall onboard next --json` → 注册 → `freeall onboard mark …` | `pending` 待注册 · `signed_up` 已注册 · `failed` 失败（附原因，1 天/3 天后重试，最多 3 次）· `needs_human` 需要你 · `skipped` 跳过 |
-| 2. 定时 | 选时间（默认本地 09:10） | `freeall schedule --propose --json` → `freeall schedule --time HH:MM` | 主任务 + 每小时补签（或由智能体排：主任务、冷却渠道二次签到、20:10 兜底），每天最多重试 3 次 |
+| 0. 准备 | 说明用哪个智能体、它是否自带浏览器 | `freeall doctor --json`、`freeall init --yes …` | 检查通过/需修复，按顺序列出的 `steps` |
+| 1. 注册 | 遇到手机、银行卡、实名、验证码时自己完成 | `freeall onboard next --json` → 注册 → `freeall onboard mark …` | `pending` 待注册 · `signed_up` 已注册 · `failed` 失败（1 天/3 天后重试，最多 3 次）· `needs_human` 需要你 · `skipped` 跳过 |
+| 2. 定时 | 选时间（默认本地 09:10） | `freeall schedule --propose --json` → `freeall schedule --time HH:MM` | 主任务 + 每小时补签（或交给智能体排程），每天最多重试 3 次 |
 | 3. 每天 | 看一眼日报 | `freeall checkin --due` 或 `plan` → 签到 → `record` → `report` | `ok` · `already` · `failed` · `needs_user` · `login_expired` · `reminder` |
 
-注册失败会一直带到后面：在注册成功之前，它的每日签到不会被排进当天任务，日报里会写明原因。
+注册失败会一直带到后面：注册成功之前，它的每日签到不会排进当天任务，日报里会写明原因。
 
 ## 红线（不可商量）
 
@@ -69,7 +105,7 @@ freeall report --open        #    打开今日日报（深色、中英双语、�
 2. **一人一号。** 不多开，不用虚拟、借来或伪造的身份。
 3. **绝不绕过。** 不绕过验证码、风控、KYC 或限流。
 4. **手机、银行卡、实名、验证码一律由你本人完成。** FreeAll 只会暂停等你，并且拒绝保存银行卡和证件信息。
-5. **尊重服务条款。** 网站禁止自动化的（标记为 `tos: forbidden`，例如 Altare），FreeAll 只提醒你、给你链接，不替你点。
+5. **尊重服务条款。** 网站禁止自动化的标记为 `tos: forbidden`（例如 Altare），FreeAll 只提醒你、给你链接，不替你点。
 
 违反以上红线的 PR 会被直接关闭。
 
@@ -77,46 +113,53 @@ freeall report --open        #    打开今日日报（深色、中英双语、�
 
 | 命令 | 作用 |
 |---|---|
-| `freeall doctor [--agent …] [--browser playwright\|agent]` | 检查 Python、FREEALL_HOME、配置、时区、Playwright、系统定时器、MCP 命令；按顺序给出下一步和需要问你的问题。从这里开始 |
-| `freeall init` | 配置：智能体与浏览器方式、邮箱、地区、时区、接受哪些条件；写入 `~/.freeall/config.yaml` |
-| `freeall list [--eligible] [--group …]` | 浏览目录（分组、频率、价值、条件、地区、截止、核实日期） |
-| `freeall show <id>` | 查看单个福利及其操作步骤（SOP） |
-| `freeall onboard list \| next \| mark <id> --status …` | 注册队列：`next` 给出当前最值得注册的一项；`mark` 记录 `signed_up`、`failed --reason`、`needs_human --steps`、`skipped` 或 `pending`（重置） |
-| `freeall claim <id> \| --all` | 由 FreeAll 自己的浏览器按 SOP 领取：只自动完成邮箱类步骤；手机、银行卡、实名、验证码、OAuth 一律暂停（退出码 `3`）。同样写入注册状态 |
-| `freeall login <id>` | 打开浏览器窗口，由你本人登录；登录态保存在本地 |
-| `freeall checkin [--due]` | 执行签到，失败退避重试，发现登录失效会标记出来，并刷新日报 |
-| `freeall schedule --propose` · `--time HH:MM` · `--agent-managed` | 先给出建议（默认 09:10、补签、重试上限、冷却渠道二次签到），再安装 cron / launchd / Windows 计划任务，或交给智能体自己的定时器 |
-| `freeall report [--date YYYY-MM-DD] [--lang zh] [--png FILE]` | 生成 HTML 日报（今天或指定日期），可同时出 PNG |
-| `freeall serve` | 在 127.0.0.1 上打开实时日报，设置面板里改的内容可以直接保存 |
-| `freeall plan` | 给自带浏览器的智能体用：今天该签哪些、去哪个网址、用哪个账号 |
-| `freeall record <id> --status …` | 记录智能体（或你本人）在 FreeAll 之外完成的签到/领取/余额 |
-| `freeall track <id> --account … --expires …` | 记录你手里的每项福利：账号、在哪用、状态、到期、余额 |
-| `freeall import <file.json>` · `freeall accounts` | 批量写入 track/record（全部成功才生效）· 列出你持有的全部福利 |
-| `freeall mcp` | 启动 MCP 服务（工具：doctor、onboard、onboard_mark、schedule_propose、list_offers、claim、checkin、plan、record、track、report） |
+| `freeall doctor [--agent …] [--browser playwright\|agent]` | 检查 Python、配置、时区、Playwright、系统定时器和 MCP；按顺序给出下一步。从这里开始 |
+| `freeall init` | 智能体与浏览器方式、邮箱、地区、时区、接受哪些条件 → `~/.freeall/config.yaml` |
+| `freeall list [--eligible] [--group …] [--category …]` · `freeall show <id>` | 浏览目录 · 查看单个福利及其 SOP |
+| `freeall onboard list \| next \| mark <id> --status …` | 注册队列：`signed_up`、`failed --reason`、`needs_human --steps`、`skipped`、`pending` |
+| `freeall claim <id> \| --all` · `freeall login <id>` | FreeAll 自己的浏览器按 SOP 领取，遇到必须本人的步骤就**暂停**（退出码 `3`）· 你本人登录，登录态存在本地 |
+| `freeall checkin [--due]` | 执行签到，失败退避重试，标记登录失效，并刷新日报 |
+| `freeall schedule --propose` · `--time HH:MM [--channel id=HH:MM]` · `--agent-managed` | 给出建议并安装 cron / launchd / Windows 计划任务，或交给智能体自己的定时器 |
+| `freeall report [--date …] [--lang zh] [--png FILE] [--open] [--demo]` · `freeall serve` | 生成 HTML 日报 · 在 127.0.0.1 上打开实时日报，设置面板可直接保存 |
+| `freeall plan` · `freeall record <id> --status …` | 给自带浏览器的智能体：今天该签哪些 · 记录它做了什么 |
+| `freeall track <id> …` · `freeall import <file.json>` · `freeall accounts` | 记录你手里的每项福利：账号、在哪用、余额、到期 |
+| `freeall balance` · `freeall secret set` · `freeall mcp` | 通过官方 API 查余额 · 密钥存进系统钥匙串 · 启动 MCP 服务（stdio） |
 
-退出码：`0` 成功 · `1` 出错 · `2` 需要你回答问题（或参数用法错误） · `3` 需要你本人操作。加 `--json` 时出错也输出 JSON（`status: error`、`message`、`hint`），不会出现 Python 报错堆栈。
+所有返回数据的命令都支持 `--json`（`login`、`serve`、`secret`、`mcp` 为交互式）。退出码：`0` 成功 · `1` 出错 ·
+`2` 需要你回答问题 · `3` 需要你本人操作。加 `--json` 时出错也输出 JSON（`status`、`message`、`hint`）。
 
-### 日报
+## 自带智能体（不需要本地浏览器）
 
-一个独立 HTML 文件（不连 CDN、不发任何外部请求、离线可用），深色高级设计，中英一键切换：今日签到成败、到手多少、
-资产总价值、连签天数、需要你处理的事、到期倒计时、按产品类型分组的资产（余额、趋势小图、展开看详情）、注册进度、
-近 14 天趋势图、还能领的福利，以及定时设置。支持筛选、搜索；动画遵循系统「减少动态效果」设置；手机上同样好看。
+已有浏览器能力的智能体（托管浏览器智能体、computer-use 模型，或者你自己用手机）可以自己去点，FreeAll 只负责记账和出日报：
 
-### 自带智能体（不需要本地浏览器）
+```bash
+freeall plan --json                                    # 今天该签哪些、去哪个网址、用哪个账号
+freeall record pixai --status ok --gained 10000 --balance 53000 --unit credits --streak 2
+freeall record altare --status ok --via human --note "手动领取"
+freeall track deepgram-200 --account you@example.com --balance 200 --unit USD --where https://console.deepgram.com
+freeall report --out ./reports --png ./reports/today.png --json
+```
 
-已有浏览器能力的智能体可以自己去签到，FreeAll 只负责记账和出日报：先 `freeall plan --json`，签完逐个
-`freeall record <id> --status ok --gained N --balance N`，最后 `freeall report --out DIR --png today.png`。
-`record` / `track` 会拒收疑似密钥、令牌、密码或兑换码，只能存引用（`--credential-ref`）。不在公共目录里的福利
-（黑客松奖励、邀请活动）放在 `~/.freeall/catalog/<id>.yaml`，用 `freeall catalog validate --local` 校验。
-在服务器上运行时用 `freeall init --timezone Asia/Shanghai`（或环境变量 `FREEALL_TZ`）让"今天"按你的时区算。
+`record` / `track` 会拒收疑似密钥、令牌、密码或兑换码，只能存引用（`--credential-ref`）。不在公共目录里的福利（黑客松奖励、
+邀请活动）放在 `~/.freeall/catalog/<id>.yaml`，用 `freeall catalog validate --local` 校验。在服务器上运行时用
+`freeall init --timezone Asia/Shanghai`（或环境变量 `FREEALL_TZ`），让「今天」按你的时区算。
+
+## MCP
+
+```json
+{ "mcpServers": { "freeall": { "command": "freeall-mcp" } } }
+```
+
+工具：`doctor`、`onboard`、`onboard_mark`、`schedule_propose`、`list_offers`、`claim`、`checkin`、`plan`、`record`、`track`、
+`report`。必须本人完成的步骤会以 `needs_human` 返回。`freeall doctor --agent claude-code|codex|cursor|gemini-cli`
+会打印对应智能体的注册命令。
 
 ## 福利目录
 
-按产品类型分组：大模型 API · AI 图片与视频 · 语音与音频 · 编程智能体与应用生成 · AI 智能体与助手 · 云计算、算力与托管 ·
-开发者工具 · 黑客松与活动福利 · 搜索与数据。每一行写清：送什么、价值、需要什么（邮箱/手机/银行卡/实名…）、地区、
-频率（一次性、每日、每月、每 24 小时、长期免费）、截止日期、最后核实日期。
-等级（收录门槛）：**S** 每月 ≥ 50 美元或一次性 ≥ 200 美元，或者是该领域标杆 · **A** 每月 ≥ 10 美元或一次性 ≥ 50 美元 ·
-**B** 该领域头部产品、有持续的实际价值。更小的不收。
+收录门槛只有一条：**只收高价值**。每月价值 ≥ 10 美元或一次性 ≥ 50 美元，或者是该领域头部产品、有持续的实际价值。
+等级：**S** 每月 ≥ 50 美元或一次性 ≥ 200 美元，或该领域标杆 · **A** 每月 ≥ 10 美元或一次性 ≥ 50 美元 ·
+**B** 该领域头部产品、有持续实际价值。每一行写清送什么、价值、需要什么、地区、频率、截止日期和最后核实日期。
+每项一个 YAML 文件，经过 Schema 校验，每天检查链接。
 
 <!-- CATALOG:START -->
 当前收录 **46** 项有效福利 — 一次性领取: **15** · 每日签到: **7** · 长期免费额度: **24**
@@ -235,8 +278,30 @@ _向量嵌入、重排序、网页搜索与抓取 API，用于检索和数据处
 
 带 ≈ 的金额是 FreeAll 的估算。福利随时会变，使用前请看核实日期并以官方页面为准。
 
+## 隐私
+
+凭据存在系统钥匙串，浏览器登录态存在本地配置目录。日报是本地文件，不发任何外部请求。没有 FreeAll 服务器，也不上传任何数据。
+
+## 架构
+
+```
+catalog/*.yaml ─┐            ┌─ adapters/<channel>.py  claim() · checkin() · balance()
+sop/*.md ───────┼─ freeall ──┼─ core/  scheduler · retry · state · human gate · keyring store
+                │   CLI/MCP  └─ report/ Jinja2 → single-file HTML
+                └─ CI: schema validation, daily link-check, README table regeneration
+```
+
+适配器刻意写得很小。浏览器适配器用 Playwright，每个渠道一个持久化配置目录，选择器尽力而为；每个适配器都声明
+`selectors_verified`，在维护者对照线上网站确认之前，结果会带 `unverified_selectors` 标记。API 适配器用 `httpx` 调用厂商官方接口。
+README 里的图片都由演示数据生成：`python tools/readme_assets.py`。
+
+## 参与贡献
+
+欢迎提交新福利，只要过得了门槛：**高价值、官方、公开**。请先读 [CONTRIBUTING.md](CONTRIBUTING.md)，用 *New offer*
+issue 模板，或直接提交一个 YAML 文件加对应 SOP 的 PR。`freeall catalog validate` 必须通过。
+
 ## 免责声明
 
 FreeAll 与上面列出的任何厂商都没有关联。所有信息整理自公开页面，可能随时变化，一切以厂商条款为准。请自行遵守各服务的条款，并为自己的账号负责。
 
-MIT 许可证
+MIT © FreeAll contributors

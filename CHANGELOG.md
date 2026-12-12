@@ -4,6 +4,12 @@ All notable changes to FreeAll. Format: [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+### README
+- New opening: banner with the report's logo and wordmark, a one-line pitch, then "Why FreeAll" (the problem, what it does, what the catalog is worth, principles) and a value strip. Figures are rounded totals of the catalog's `value_usd` estimates; `tests/test_readme.py` fails if they drift more than 10% from the catalog, or if the copy claims income or a per-day dollar figure.
+- Report screenshots (hero, check-ins, holdings, 14-day timeline, phone) replace the demo-GIF placeholder. All rendered from demo data by `tools/readme_assets.py`.
+- `docs/logo.svg` (mark + wordmark as paths, gradient), `docs/logo-light.svg`, `docs/logo-mark.svg`.
+- Report: on narrow screens the ring legend no longer sits on the first tile (new layout test).
+
 ### Polish (re-audit n1–n4)
 - Monthly claims (Kling) show "Due this month / 本月待领", stay out of the day's ratio, and count as missed only on the last day of the month.
 - A balance rise with no recorded gain is read as a gain, marked inferred ("按余额推算" / `~`), in per-channel and 14-day gains.

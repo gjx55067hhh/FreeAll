@@ -82,6 +82,19 @@ def test_report_layout_collapsed(browser, demo_html, width, lang):
     assert problems(res) == []
 
 
+@pytest.mark.parametrize("lang", ["en", "zh"])
+@pytest.mark.parametrize("width", WIDTHS)
+def test_orbit_legend_clears_the_tiles(browser, demo_html, width, lang):
+    """The legend under the hero ring is absolutely placed, so it can sit on the tiles without any text touching."""
+    pg = _open(browser, demo_html / f"demo-{lang}.html", width)
+    gap = pg.evaluate(
+        "document.querySelector('.tiles').getBoundingClientRect().top"
+        " - document.querySelector('.orbit .cap').getBoundingClientRect().bottom"
+    )
+    pg.close()
+    assert gap >= 8, f"orbit legend runs into the tiles by {-gap:.0f}px at {width}px ({lang})"
+
+
 @pytest.mark.parametrize("width", [390, 1024, 1440])
 def test_report_layout_expanded_with_motion(browser, demo_html, width):
     """Every 'show all' pressed and every holding row opened, after the reveal/count-up animations ran."""

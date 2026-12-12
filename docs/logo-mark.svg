@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="FreeAll">
+  <title>FreeAll</title>
+  <defs>
+    <linearGradient id="fa-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cf5c8"/><stop offset=".55" stop-color="#6aa8ff"/><stop offset="1" stop-color="#b98cff"/></linearGradient>
+  </defs>
+  <rect x="1.25" y="1.25" width="37.5" height="37.5" rx="11.25" fill="url(#fa-g)"/>
+    <rect x="1.9" y="1.9" width="36.2" height="36.2" rx="10.6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.25"/>
+    <path d="M11.2 23.2V9.6h9.6M11.2 16.2h7" transform="scale(1.25)" fill="none" stroke="#07080a" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M23.6 17.6l1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1z" transform="scale(1.25)" fill="#07080a"/>
+</svg>

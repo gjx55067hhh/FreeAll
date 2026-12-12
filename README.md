@@ -1,84 +1,120 @@
 <div align="center">
 
-# FreeAll
+<img src="docs/banner.png" alt="FreeAll: about $330/month of free AI & cloud credits, claimed by your agent, plus about $1,900 in one-time credits (estimates from the catalog)" width="880">
 
-**Collect the world's high-value free offers, with your AI agent doing the legwork.**
-
-Signup credits, daily check-ins and free tiers from the big names, all in one catalog.
-Tell Claude Code, Cursor, Codex or any agent to *"run FreeAll"*. It signs you up, checks in every day and sends you a clean daily report.
+**An agent-first catalog and daily runner for the high-value free offers of the big AI and developer platforms.**
 
 <!-- CI badges go here once the repository is public: the owner is not decided yet (placeholder `<OWNER>` below). -->
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Agent-first](https://img.shields.io/badge/agent--first-MCP%20%7C%20CLI%20%7C%20SKILL-8A2BE2)
 
-[中文说明](README.zh.md) · [Agent instructions](AGENTS.md) · [Contribute an offer](CONTRIBUTING.md)
-
-<img src="docs/demo.svg" alt="FreeAll demo: the agent runs freeall init, claim, schedule and report (GIF coming soon)" width="760">
+[中文说明](README.zh.md) · [Sample report](report/sample.html) · [Agent instructions](AGENTS.md) · [Contribute an offer](CONTRIBUTING.md)
 
 </div>
 
----
-
 ## Why FreeAll
 
-Free credit is everywhere, but it's scattered. Some offers expire next week, some need a click every day,
-some are free tiers you forgot you had. Hunting for them by hand takes time, and most lists are full of
-tiny vendors and dead links.
+**The problem.** The big AI and developer platforms give a lot away, but it is scattered across the world: launch-week posts,
+hackathon perks, startup programs, evergreen free tiers, credits you only get by checking in every day. Nobody can track all
+of it. Sign-ups are tedious, daily check-ins get forgotten, credits quietly expire, and after a month you no longer know what
+you actually hold.
 
-FreeAll is built on one rule: **high value only.** An offer gets in if it is worth at least ~$10/month
-(or ~$50 one-time), or comes from a category-leading product with real recurring value. Every entry shows what the product is, what you get, what
-it asks of you (email / phone / card / ID), where it's available, when it was last checked and when it ends.
+**What FreeAll does.** It keeps one curated catalog of high-value, official offers, each with a step-by-step SOP. Your agent
+(Claude Code, Codex, Cursor, any MCP client) works through the sign-ups and runs the daily check-ins by those SOPs,
+from one scheduled run a day. Each morning a local HTML report shows what was collected, what is about to expire, and what
+needs a human.
 
-| | What it does for you |
-|---|---|
-| 🎯 **Curated catalog** | Official public offers from Google, AWS, Azure, Oracle, GitHub, Cloudflare, NVIDIA, Meta, JetBrains, ElevenLabs and more. One YAML file per offer, schema-validated and link-checked every day. |
-| 🤖 **Agent-first** | A CLI with `--json` on every data command, an [MCP server](#mcp) and a loadable [SKILL.md](skills/freeall/SKILL.md). Your agent drives it and only interrupts you for the steps that have to be yours. |
-| 🗓️ **Daily check-ins on autopilot** | Installs a cron / launchd / Task Scheduler entry at a time *you* choose (default 09:10). Handles cooldown channels, retries with backoff and spots expired logins. |
-| 📊 **A report you'll actually read** | One self-contained, offline HTML page with a premium dark design, in English and Chinese: today's check-ins, holdings and their value, expiry countdowns, what needs you, onboarding progress, a 14-day trend and a settings panel. |
-| 🔒 **Local and private** | Credentials stay in your OS keyring. Browser sessions live in local profiles. Nothing is uploaded, and there's no FreeAll server. |
+**What it is worth.** The full catalog adds up to **about $1,900 in one-time credits plus about $330/month in free quotas**.
+Those are FreeAll's estimates from public pricing; many offers need a card, a phone number or a particular region, so your
+own total depends on what you are eligible for. The other half of the value is time: nobody re-reads launch posts for you,
+and nothing you were given expires unused.
 
-## 60-second quickstart
+**Principles.** One person, one account: no multi-accounting and no fake identities. No bypassing captchas, risk controls
+or KYC. Sites whose terms forbid automation get a reminder, not a bot. Everything stays on your machine.
+
+<div align="center">
+
+| ~$1,900 | ~$330 / month | 46 | 9 |
+|:---:|:---:|:---:|:---:|
+| one-time credits | evergreen free quotas | curated offers | product categories |
+
+<sub>Totals of the catalog's <code>value_usd</code> estimates, rounded. 15 one-time claims · 7 daily check-ins · 24 evergreen free tiers.</sub>
+
+</div>
+
+## How it works in 3 steps
+
+1. **Set up once.** Tell your agent: *"Install FreeAll and follow its AGENTS.md."* It runs `freeall doctor`, asks what you
+   can provide (email, phone, card, region) and lists the offers you qualify for.
+2. **Sign up.** The agent works through the queue offer by offer. It pauses for the steps that must be yours: phone, card,
+   ID and captchas.
+3. **One daily run.** A single scheduled task (default 09:10, your time) checks in everywhere that has a daily reward and
+   writes the report. You glance at it with your coffee.
+
+## The daily report
+
+One self-contained HTML file: offline, bilingual (中文 / EN), dark, and readable on a phone. These screenshots use FreeAll's
+built-in demo data; open the [sample report](report/sample.html) or run `freeall report --demo --open` to click around.
+
+<table>
+<tr>
+<td><img src="docs/screenshots/report-hero.png" alt="Report hero: check-ins done today, what they were worth, holdings value, streak and what needs you"></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/report-checkins.png" alt="Today's check-ins: one card per channel with status, gain, balance and streak"></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/report-holdings.png" alt="Holdings: everything you hold by product type, with monthly value, balances and expiry"></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/report-timeline.png" alt="Last 14 days: one dot per channel per day, gains and completion rate"></td>
+</tr>
+</table>
+
+<p align="center"><img src="docs/screenshots/report-mobile.png" alt="The same report on a 390 px phone" width="300"><br><sub>On a phone (390 px)</sub></p>
+
+What it covers: today's check-ins and what they brought in, what your holdings are worth, streaks, what needs you, what to use
+before it ends, holdings by product type with balances, sparklines and expiry countdowns, onboarding progress, a 14-day
+history, offers you could still claim, and the schedule settings.
+
+## Quickstart
 
 ```bash
 # <OWNER> is a placeholder: FreeAll is not published yet. Use the URL of the copy you were given.
 git clone https://github.com/<OWNER>/FreeAll.git && cd FreeAll
-pip install -e ".[browser]"          # PyPI release coming; then: pipx install "freeall[browser]"
+pip install -e ".[browser]"            # PyPI release coming; then: pipx install "freeall[browser]"
 python -m playwright install chromium  # only if FreeAll's own browser does the check-ins
 
-freeall doctor                       # 0. checks your setup and prints the exact next steps
-freeall init                         #    agent + browser, email, country, timezone, what you can provide
-freeall onboard next                 # 1. the next offer to sign up for (what you get, what it needs, the SOP)
-freeall onboard mark <id> --status signed_up | failed --reason "…" | needs_human --steps phone | skipped
-freeall schedule --propose           # 2. "Daily check-in at 09:10, OK?" then: freeall schedule --time 09:10 --yes
-freeall checkin --due                # 3. what the schedule runs every day; refreshes the report
-freeall report --open                #    today's report (dark, bilingual, works offline)
+freeall doctor                         # checks your setup and prints the exact next steps
+freeall init                           # agent + browser, email, country, timezone, what you can provide
+freeall onboard next                   # the next offer to sign up for: what you get, what it needs, the SOP
+freeall schedule --propose             # "Daily check-in at 09:10, OK?" then: freeall schedule --time 09:10 --yes
+freeall report --open                  # today's report
 ```
 
-Or just say this to your agent:
+Or say this to your agent:
 
 > **"Install FreeAll and follow its AGENTS.md: run `freeall doctor`, set it up for me, sign me up for what I'm eligible for, and schedule the daily check-in."**
-
-See it without an account: `freeall report --demo --open` (or open [`report/sample.html`](report/sample.html)).
 
 ### The flow, from your side
 
 | Step | You | Your agent runs | States you'll see |
 |---|---|---|---|
-| 0. Setup | Say which agent (Claude Code, Codex, Cursor, Gemini CLI, any MCP client) and whether it browses itself | `freeall doctor --json`, `freeall init --yes …` | checks ok / fix-this, ordered `steps` |
-| 1. Sign up | Do phone, card, ID and captcha steps when asked | `freeall onboard next --json` → sign up → `freeall onboard mark …` | `pending` · `signed_up` · `failed` (reason, retried after 1 d / 3 d, max 3) · `needs_human` · `skipped` |
-| 2. Schedule | Pick a time (default 09:10 local) | `freeall schedule --propose --json` → `freeall schedule --time HH:MM` | main run + hourly catch-up (or agent runs: main, cooldown second pass, 20:10 sweep), ≤3 retries/day |
+| 0. Setup | Say which agent and whether it browses itself | `freeall doctor --json`, `freeall init --yes …` | checks ok / fix-this, ordered `steps` |
+| 1. Sign up | Do phone, card, ID and captcha steps when asked | `freeall onboard next --json` → sign up → `freeall onboard mark …` | `pending` · `signed_up` · `failed` (retried after 1 d / 3 d, max 3) · `needs_human` · `skipped` |
+| 2. Schedule | Pick a time (default 09:10 local) | `freeall schedule --propose --json` → `freeall schedule --time HH:MM` | main run + hourly catch-up (or agent-managed runs), ≤3 retries/day |
 | 3. Every day | Glance at the report | `freeall checkin --due` or `plan` → check in → `record` → `report` | `ok` · `already` · `failed` · `needs_user` · `login_expired` · `reminder` |
 
-A sign-up that failed carries forward: its daily check-in isn't due until the sign-up works, and the report shows why.
+A failed sign-up carries forward: its check-in isn't due until the sign-up works, and the report says why.
 
 ## Red lines (non-negotiable)
 
 1. **Official public offers only.** No leaked codes, exploits, resold accounts or grey-market "free" access.
 2. **One person, one account.** No multi-accounting, and no virtual, borrowed or fake identities.
 3. **No bypassing.** FreeAll never gets around captchas, risk controls, KYC or rate limits.
-4. **The human does phone, card, ID and captcha.** Always. FreeAll pauses and waits. It will refuse to store card or ID data.
-5. **Terms of Service win.** If a site forbids automation, its adapter is marked `tos: forbidden` and FreeAll only sends you a reminder with a link. Altare is one example.
+4. **The human does phone, card, ID and captcha.** Always. FreeAll pauses and waits, and refuses to store card or ID data.
+5. **Terms of Service win.** A site that forbids automation is marked `tos: forbidden`; FreeAll only sends a reminder with a link (Altare is one example).
 
 Pull requests that break these rules are closed.
 
@@ -86,55 +122,37 @@ Pull requests that break these rules are closed.
 
 | Command | What it does |
 |---|---|
-| `freeall doctor [--agent …] [--browser playwright\|agent]` | Checks Python, FREEALL_HOME, config, timezone, Playwright, the OS scheduler and the MCP command; prints ordered next steps and the questions to ask you. Start here. |
-| `freeall init` | Setup: agent + browser, emails, region, timezone, accepted requirements. Writes `~/.freeall/config.yaml`. |
-| `freeall list [--eligible] [--group …] [--category …]` | Browse the catalog (group, cadence, value, needs, region, expiry, verified). |
-| `freeall show <id>` | One offer plus its step-by-step SOP. |
-| `freeall onboard list \| next \| mark <id> --status …` | The sign-up queue. `next` gives the best offer to sign up for now; `mark` records `signed_up`, `failed --reason`, `needs_human --steps`, `skipped` or `pending` (reset). |
-| `freeall claim <id> \| --all` | FreeAll's own browser follows each SOP: automates email-only steps and **pauses** for phone, card, ID, captcha and OAuth (exit `3`, `needs_human`). Writes the same sign-up states. |
-| `freeall login <id>` | Opens a window where you sign in yourself. The session is saved in a local profile. |
-| `freeall checkin [--due]` | Runs the check-in adapters with retry/backoff, flags expired logins and refreshes the report. |
-| `freeall schedule --propose` · `--time HH:MM [--channel id=HH:MM]` · `--agent-managed` | Proposes a schedule (default 09:10, catch-up, retry cap, cooldown second pass), then installs cron / launchd / Task Scheduler, or saves it for your agent's own scheduler. |
-| `freeall report [--date YYYY-MM-DD] [--lang zh] [--png FILE] [--open] [--demo]` | Writes the HTML report (today or a past day), optionally a PNG. |
-| `freeall serve` | Serves the live report on `127.0.0.1` so the Settings panel can save changes. |
-| `freeall plan` | Today's check-in work list for an agent that uses its own browser: what is due, where, with which account. |
-| `freeall record <id> --status …` | Records a check-in, claim or balance that an agent (or you) did outside FreeAll's browser. |
-| `freeall track <id> --account … --expires …` | Keeps the facts about something you hold: account, where to use it, status, expiry, balance. |
-| `freeall import <file.json>` · `freeall accounts` | Many `track`/`record` rows at once (all-or-nothing) · everything you hold, one row each. |
-| `freeall balance` · `freeall secret set` | Reads balances where an official API exists. Keys go in your OS keyring. |
-| `freeall mcp` | Starts the MCP server on stdio. |
+| `freeall doctor [--agent …] [--browser playwright\|agent]` | Checks Python, config, timezone, Playwright, the OS scheduler and MCP; prints ordered next steps. Start here. |
+| `freeall init` | Agent + browser, emails, region, timezone, accepted requirements → `~/.freeall/config.yaml`. |
+| `freeall list [--eligible] [--group …] [--category …]` · `freeall show <id>` | Browse the catalog · one offer plus its SOP. |
+| `freeall onboard list \| next \| mark <id> --status …` | The sign-up queue: `signed_up`, `failed --reason`, `needs_human --steps`, `skipped`, `pending`. |
+| `freeall claim <id> \| --all` · `freeall login <id>` | FreeAll's own browser follows the SOP and **pauses** for human steps (exit `3`) · sign in yourself into a saved local profile. |
+| `freeall checkin [--due]` | Runs the check-in adapters with retry/backoff, flags expired logins, refreshes the report. |
+| `freeall schedule --propose` · `--time HH:MM [--channel id=HH:MM]` · `--agent-managed` | Proposes and installs cron / launchd / Task Scheduler, or hands the schedule to your agent. |
+| `freeall report [--date …] [--lang zh] [--png FILE] [--open] [--demo]` · `freeall serve` | Writes the HTML report · serves it on `127.0.0.1` so the Settings panel can save. |
+| `freeall plan` · `freeall record <id> --status …` | Today's work list for an agent with its own browser · record what it did. |
+| `freeall track <id> …` · `freeall import <file.json>` · `freeall accounts` | Keep the facts about what you hold: account, where to use it, balance, expiry. |
+| `freeall balance` · `freeall secret set` · `freeall mcp` | Balances from official APIs · keys into your OS keyring · the MCP server on stdio. |
 
-Agents: every command that returns data accepts `--json` (`login`, `serve`, `secret` and `mcp` are interactive).
-Exit code `0` ok · `1` error · `2` needs an answer from the user (or a usage error) · `3` needs a human step. With `--json`, errors are JSON too (`status: error`, `message`, `hint`), never a traceback.
-
-## The report
-
-One self-contained HTML file (no CDN, no external requests, works offline), dark and bilingual (中文 / EN toggle):
-today's check-ins with successes and failures, what you gained, what your holdings are worth, streaks, what needs
-you, what to use before it ends, holdings by product type with balances, sparklines and expiry countdowns, onboarding
-progress, a 14-day history chart, offers you could still claim, and the schedule settings. Filters, search and
-expandable cards; animations respect `prefers-reduced-motion`. Looks right on a phone.
+Every data command accepts `--json` (`login`, `serve`, `secret` and `mcp` are interactive). Exit codes: `0` ok · `1` error ·
+`2` needs an answer from you · `3` needs a human step. With `--json`, errors are JSON too (`status`, `message`, `hint`).
 
 ## Bring your own agent (no local browser needed)
 
-FreeAll's adapters drive a local Playwright browser, but you don't have to use them. If your agent already has a
-browser (a hosted browser agent, a computer-use model, or you on your phone), let it do the clicking and let
+If your agent already has a browser (a hosted browser agent, a computer-use model, or you on your phone), let it click and let
 FreeAll keep the books:
 
 ```bash
 freeall plan --json                                    # what is due today, the URL and the account to use
-# ... your agent checks in on each site ...
 freeall record pixai --status ok --gained 10000 --balance 53000 --unit credits --streak 2
 freeall record altare --status ok --via human --note "claimed by hand"
 freeall track deepgram-200 --account you@example.com --balance 200 --unit USD --where https://console.deepgram.com
 freeall report --out ./reports --png ./reports/today.png --json
 ```
 
-`record` and `track` refuse anything that looks like a secret (API keys, tokens, passwords, redeem codes): keep
-those in your password manager and pass a reference with `--credential-ref`. Offers that aren't in the public
-catalog (a hackathon perk, an invite) go in `~/.freeall/catalog/<id>.yaml` with the same schema; check them with
-`freeall catalog validate --local`. Set `--timezone` in `freeall init` (or `FREEALL_TZ`) when FreeAll runs on a
-server, so "today" is your day.
+`record` and `track` refuse anything that looks like a secret (API keys, tokens, passwords, redeem codes); pass a reference
+with `--credential-ref` instead. Private offers (a hackathon perk, an invite) go in `~/.freeall/catalog/<id>.yaml` with the same
+schema (`freeall catalog validate --local`). On a server, set `--timezone` in `freeall init` (or `FREEALL_TZ`) so "today" is your day.
 
 ## MCP
 
@@ -142,18 +160,16 @@ server, so "today" is your day.
 { "mcpServers": { "freeall": { "command": "freeall-mcp" } } }
 ```
 
-Tools: `doctor`, `onboard`, `onboard_mark`, `schedule_propose`, `list_offers`, `claim`, `checkin`, `plan`, `record`,
-`track`, `report`. Human-only steps come back as `needs_human`. `freeall doctor --agent claude-code|codex|cursor|gemini-cli`
-prints the exact registration command or config snippet for your agent.
+Tools: `doctor`, `onboard`, `onboard_mark`, `schedule_propose`, `list_offers`, `claim`, `checkin`, `plan`, `record`, `track`,
+`report`. Human-only steps come back as `needs_human`. `freeall doctor --agent claude-code|codex|cursor|gemini-cli` prints the
+exact registration command for your agent.
 
 ## The catalog
 
-Offers are grouped by product type: LLM APIs · AI image & video · Voice & audio · Coding agents & app builders ·
-AI agents & assistants · Cloud, compute & hosting · Developer tools · Hackathon & event credits · Search & data.
-Each row says what you get, the value, what it needs (email / phone / card / ID…), the region, the cadence
-(one-time, daily, monthly, every 24 h, evergreen), when it ends and when it was last verified.
-Tiers (the inclusion bar): **S** ≥ $50/mo or ≥ $200 one-time, or category-defining · **A** ≥ $10/mo or ≥ $50 one-time ·
-**B** a category-leading product with real recurring value. Anything smaller stays out.
+The bar is **high value only**: an offer gets in at ≥ $10/month or ≥ $50 one-time, or as a category-leading product with real
+recurring value. Tiers: **S** ≥ $50/mo or ≥ $200 one-time, or category-defining · **A** ≥ $10/mo or ≥ $50 one-time ·
+**B** category-leading with real recurring value. Each row says what you get, the value, what it needs, the region, the
+cadence, when it ends and when it was last verified. One YAML file per offer, schema-validated and link-checked daily.
 
 <!-- CATALOG:START -->
 **46** active offers — One-time claims: **15** · Daily check-ins: **7** · Evergreen free tiers: **24**
@@ -272,7 +288,12 @@ Legend: ✉️ email · 📱 phone · 💳 card · 🪪 real-name ID · 🐙 Git
 
 Values marked ≈ are FreeAll estimates. Offers change, so check `verified` and the official source before you rely on one.
 
-## How it works
+## Privacy
+
+Credentials stay in your OS keyring and browser sessions in local profiles. The report is a local file with no external
+requests. There is no FreeAll server and nothing is uploaded.
+
+## Architecture
 
 ```
 catalog/*.yaml ─┐            ┌─ adapters/<channel>.py  claim() · checkin() · balance()
@@ -281,21 +302,19 @@ sop/*.md ───────┼─ freeall ──┼─ core/  scheduler · re
                 └─ CI: schema validation, daily link-check, README table regeneration
 ```
 
-Adapters are deliberately small. Browser adapters use Playwright with a per-channel persistent profile
-and best-effort selectors. Each one declares `selectors_verified`, and until a maintainer has confirmed it
-against the live site, results carry an `unverified_selectors` flag. API adapters use `httpx` and the
-vendor's official endpoints.
+Adapters are deliberately small. Browser adapters use Playwright with a per-channel persistent profile and best-effort
+selectors; each declares `selectors_verified`, and until a maintainer confirms it against the live site, results carry an
+`unverified_selectors` flag. API adapters use `httpx` and the vendor's official endpoints. The README images are rebuilt
+from demo data with `python tools/readme_assets.py`.
 
 ## Contributing
 
-New offers are very welcome, as long as they clear the bar: **high value, official, public**. Read
-[CONTRIBUTING.md](CONTRIBUTING.md), use the *New offer* issue template or send a PR with one YAML file plus
-its SOP. `freeall catalog validate` must pass.
+New offers are very welcome if they clear the bar: **high value, official, public**. Read [CONTRIBUTING.md](CONTRIBUTING.md),
+use the *New offer* issue template, or send a PR with one YAML file plus its SOP. `freeall catalog validate` must pass.
 
 ## Disclaimer
 
-FreeAll is not affiliated with any vendor listed. Offers are summarized from public pages and can change
-without notice, so the vendor's terms always win. You are responsible for your own accounts and for
-following each service's terms.
+FreeAll is not affiliated with any vendor listed. Offers are summarized from public pages and can change without notice; the
+vendor's terms always win. You are responsible for your own accounts and for following each service's terms.
 
 MIT © FreeAll contributors
