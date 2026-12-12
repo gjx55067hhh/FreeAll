@@ -34,7 +34,7 @@ it asks of you (email / phone / card / ID), where it's available, when it was la
 | | What it does for you |
 |---|---|
 | 🎯 **Curated catalog** | Official public offers from Google, AWS, Azure, Oracle, GitHub, Cloudflare, NVIDIA, Meta, JetBrains, ElevenLabs and more. One YAML file per offer, schema-validated and link-checked every day. |
-| 🤖 **Agent-first** | A CLI with `--json` on every command, an [MCP server](#mcp) and a loadable [SKILL.md](skills/freeall/SKILL.md). Your agent drives it and only interrupts you for the steps that have to be yours. |
+| 🤖 **Agent-first** | A CLI with `--json` on every data command, an [MCP server](#mcp) and a loadable [SKILL.md](skills/freeall/SKILL.md). Your agent drives it and only interrupts you for the steps that have to be yours. |
 | 🗓️ **Daily check-ins on autopilot** | Installs a cron / launchd / Task Scheduler entry at a time *you* choose (default 09:10). Handles cooldown channels, retries with backoff and spots expired logins. |
 | 📊 **A report you'll actually read** | One self-contained HTML page in English and Chinese: today's check-ins, your balances, what's expiring, what needs you, plus a settings panel. |
 | 🔒 **Local and private** | Credentials stay in your OS keyring. Browser sessions live in local profiles. Nothing is uploaded, and there's no FreeAll server. |
@@ -82,9 +82,35 @@ Pull requests that break these rules are closed.
 | `freeall report [--open] [--demo]` | Writes the daily HTML report. |
 | `freeall serve` | Serves the live report on `127.0.0.1` so the Settings panel can save changes. |
 | `freeall balance` · `freeall secret set` | Reads balances where an official API exists. Keys go in your OS keyring. |
+| `freeall plan` | Today's check-in work list for an agent that uses its own browser: what is due, where, with which account. |
+| `freeall record <id> --status …` | Records a check-in, claim or balance that an agent (or you) did outside FreeAll's browser. |
+| `freeall track <id> --account … --expires …` | Keeps the facts about something you hold: account, where to use it, status, expiry, balance. |
+| `freeall import <file.json>` · `freeall accounts` | Many `track`/`record` rows at once (all-or-nothing) · everything you hold, one row each. |
 | `freeall mcp` | Starts the MCP server on stdio. |
 
-Agents: every command accepts `--json`. Exit code `2` = needs an answer from the user, `3` = needs a human step.
+Agents: every command that returns data accepts `--json` (`login`, `serve`, `secret` and `mcp` are interactive).
+Exit code `2` = needs an answer from the user, `3` = needs a human step.
+
+## Bring your own agent (no local browser needed)
+
+FreeAll's adapters drive a local Playwright browser, but you don't have to use them. If your agent already has a
+browser (a hosted browser agent, a computer-use model, or you on your phone), let it do the clicking and let
+FreeAll keep the books:
+
+```bash
+freeall plan --json                                    # what is due today, the URL and the account to use
+# ... your agent checks in on each site ...
+freeall record pixai --status ok --gained 10000 --balance 53000 --unit credits --streak 2
+freeall record altare --status ok --via human --note "claimed by hand"
+freeall track deepgram-200 --account you@example.com --balance 200 --unit USD --where https://console.deepgram.com
+freeall report --out ./reports --png ./reports/today.png --json
+```
+
+`record` and `track` refuse anything that looks like a secret (API keys, tokens, passwords, redeem codes): keep
+those in your password manager and pass a reference with `--credential-ref`. Offers that aren't in the public
+catalog (a hackathon perk, an invite) go in `~/.freeall/catalog/<id>.yaml` with the same schema; check them with
+`freeall catalog validate --local`. Set `--timezone` in `freeall init` (or `FREEALL_TZ`) when FreeAll runs on a
+server, so "today" is your day.
 
 ## MCP
 
@@ -92,7 +118,7 @@ Agents: every command accepts `--json`. Exit code `2` = needs an answer from the
 { "mcpServers": { "freeall": { "command": "freeall-mcp" } } }
 ```
 
-Tools: `list_offers`, `claim`, `checkin`, `report`. Human-only steps come back as `needs_human`.
+Tools: `list_offers`, `claim`, `checkin`, `plan`, `record`, `track`, `report`. Human-only steps come back as `needs_human`.
 
 ## The catalog
 

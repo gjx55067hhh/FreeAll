@@ -24,7 +24,7 @@ FreeAll 只守一条原则：**只收高价值**。要么来自行业头部产�
 | | 能为你做什么 |
 |---|---|
 | 🎯 **精选目录** | 谷歌、AWS、Azure、甲骨文、GitHub、Cloudflare、NVIDIA、Meta、JetBrains、ElevenLabs 等的官方公开福利。每项一个 YAML 文件，经过 Schema 校验，每天检查链接。 |
-| 🤖 **为智能体而生** | 每条命令都支持 `--json`，另有 MCP 服务和可加载的 SKILL.md。智能体负责执行，只在必须由你本人完成的步骤时才来找你。 |
+| 🤖 **为智能体而生** | 所有返回数据的命令都支持 `--json`，另有 MCP 服务和可加载的 SKILL.md。智能体负责执行，只在必须由你本人完成的步骤时才来找你。 |
 | 🗓️ **每日签到全自动** | 按**你选的时间**（默认 09:10）安装 cron / launchd / Windows 计划任务。支持冷却型渠道，失败会退避重试，登录失效会提醒你。 |
 | 📊 **真的会看的日报** | 一个独立的 HTML 文件，中英双语：今日签到、各平台余额、即将截止、需要你处理的事、新福利，外加可视化设置面板。 |
 | 🔒 **本地、私密** | 凭据存在系统钥匙串，浏览器登录态存在本地配置目录。不上传任何数据，也没有 FreeAll 服务器。 |
@@ -71,7 +71,19 @@ freeall report --open   # 打开今日日报
 | `freeall schedule` | 先问你签到时间（默认 09:10），再安装定时任务；可按渠道单独设时间；另有每小时补签，处理 Dreamina 这类 24 小时冷却 |
 | `freeall report` | 生成每日 HTML 日报 |
 | `freeall serve` | 在 127.0.0.1 上打开实时日报，设置面板里改的内容可以直接保存 |
+| `freeall plan` | 给自带浏览器的智能体用：今天该签哪些、去哪个网址、用哪个账号 |
+| `freeall record <id> --status …` | 记录智能体（或你本人）在 FreeAll 之外完成的签到/领取/余额 |
+| `freeall track <id> --account … --expires …` | 记录你手里的每项福利：账号、在哪用、状态、到期、余额 |
+| `freeall import <file.json>` · `freeall accounts` | 批量写入 track/record（全部成功才生效）· 列出你持有的全部福利 |
 | `freeall mcp` | 启动 MCP 服务 |
+
+### 自带智能体（不需要本地浏览器）
+
+已有浏览器能力的智能体可以自己去签到，FreeAll 只负责记账和出日报：先 `freeall plan --json`，签完逐个
+`freeall record <id> --status ok --gained N --balance N`，最后 `freeall report --out DIR --png today.png`。
+`record` / `track` 会拒收疑似密钥、令牌、密码或兑换码，只能存引用（`--credential-ref`）。不在公共目录里的福利
+（黑客松奖励、邀请活动）放在 `~/.freeall/catalog/<id>.yaml`，用 `freeall catalog validate --local` 校验。
+在服务器上运行时用 `freeall init --timezone Asia/Shanghai`（或环境变量 `FREEALL_TZ`）让"今天"按你的时区算。
 
 ## 福利目录
 

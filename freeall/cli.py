@@ -633,12 +633,18 @@ def secret_delete(channel: str, key: str) -> None:
 
 # ---------------------------------------------------------------- catalog maintenance
 @catalog_app.command("validate")
-def catalog_validate() -> None:
-    rep = cat.validate()
-    for e in rep.errors:
-        typer.echo(e, err=True)
-    n = len(cat.load(local=False))
-    typer.echo(f"{n} offers, {len(rep.errors)} errors")
+def catalog_validate(
+    local: bool = typer.Option(False, "--local", help="Check your own offers in FREEALL_HOME/catalog instead."),
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    rep = cat.validate(local=local)
+    n = len(cat.load(local=False)) if not local else len([o for o in cat.load() if o.local])
+    if as_json:
+        _out({"offers": n, "errors": rep.errors, "ok": rep.ok}, True)
+    else:
+        for e in rep.errors:
+            typer.echo(e, err=True)
+        typer.echo(f"{n} offers, {len(rep.errors)} errors")
     raise typer.Exit(0 if rep.ok else 1)
 
 

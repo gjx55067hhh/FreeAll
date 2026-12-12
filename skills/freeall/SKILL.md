@@ -24,6 +24,11 @@ Run every command with `--json`. Full procedure: AGENTS.md in the FreeAll repo.
 5. Schedule: ask **"Daily check-in at 09:10, OK? Or another time?"** and run `freeall schedule --time HH:MM --json`.
 6. Report: `freeall report --json`, then summarize what was gained, what needs them and what's expiring.
 
+## If you have your own browser
+Do the check-ins yourself and let FreeAll keep the books: `freeall plan --json` → claim each `due` channel with
+the listed account → `freeall record <id> --status ok --gained N --balance N` (or `needs_user` with a note) →
+`freeall report --out DIR --png DIR/today.png --json`. Channels with `human_only: true` are reminders for the user.
+
 ## Never
 - Create more than one account per person, or use virtual or borrowed identities.
 - Enter phone numbers, card or ID data, or solve captchas on the user's behalf.

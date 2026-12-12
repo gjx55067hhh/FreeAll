@@ -80,10 +80,31 @@ steps), offers expiring soon and new offers they're eligible for. Offer to open 
 If a channel reports `login_expired`, ask the user to run `freeall login <id>`, or run it yourself if you
 can show them the window. Never try to get around a login.
 
+## 5b. Agents with their own browser (no Playwright)
+
+If you can browse yourself (a hosted browser agent, computer use), skip FreeAll's adapters and keep the books
+with FreeAll instead. Each day:
+
+```bash
+freeall plan --json                 # channels[].due, url, account, manual_click, human_only, notes
+```
+
+For every channel with `due: true`:
+- `human_only: true` (site forbids automation): remind your user with the URL. When they say it's done, run
+  `freeall record <id> --status ok --via human`.
+- otherwise sign in with the listed `account` only, claim, read the balance, then
+  `freeall record <id> --status ok|already|failed|needs_user --gained N --balance N --unit credits --streak N --note "..."`.
+  Use `needs_user` for any phone, card, ID, captcha or approval step and say what is needed in `--note`.
+
+Keep account facts current with `freeall track <id> --account … --account-status active|pending|needs_user|blocked|expired --expires YYYY-MM-DD --balance N --where URL`.
+Batch many rows with `freeall import file.json` (`{"accounts": [...], "results": [...]}`). Never pass a secret
+value: FreeAll refuses keys, tokens, passwords and redeem codes; pass `--credential-ref` with a password-manager
+reference instead. Then `freeall report --out DIR --png DIR/today.png --json` and summarize it for your user.
+
 ## 6. MCP alternative
 
 If your client speaks MCP, register `{"command": "freeall-mcp"}` and use the `list_offers`, `claim`,
-`checkin` and `report` tools. They follow the same rules.
+`checkin`, `plan`, `record`, `track` and `report` tools. They follow the same rules.
 
 ## Exit codes
 
