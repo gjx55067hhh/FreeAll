@@ -4,6 +4,12 @@ All notable changes to FreeAll. Format: [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+### Polish (re-audit n1–n4)
+- Monthly claims (Kling) show "Due this month / 本月待领", stay out of the day's ratio, and count as missed only on the last day of the month.
+- A balance rise with no recorded gain is read as a gain, marked inferred ("按余额推算" / `~`), in per-channel and 14-day gains.
+- The ring legend lists every segment. The trend column shows "New" for a single reading, otherwise "—". It is never blank.
+- The 14-day chart is now a per-channel dot timeline: pre-tracking days are shaded, today is highlighted, and each row ends with its 14-day gain. Also: an animated gradient wordmark, larger secondary text with more contrast, and 5/5 shown only once.
+
 ### Fixed (external audit, 2026-12-13)
 - Report: no more text drawn over text (countdown names); credits of different sites are never summed — gains are
   shown per channel with a ≈$ equivalent only where the catalog prices a unit (`unit_value`); past days show

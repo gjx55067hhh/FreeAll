@@ -41,6 +41,8 @@ ACCOUNT_LABEL = {
 
 PENDING_LABEL = ("Not yet", "未完成")
 MISSED_LABEL = ("Missed", "漏签")
+#: a monthly (or other periodic) claim still open: not a miss until its period ends
+PERIOD_LABEL = ("Due this month", "本月待领")
 #: check-in reset descriptions from the catalog, in Chinese
 RESET_ZH = {"24h rolling": "24 小时滚动", "1st of month": "每月 1 日", "00:00 UTC": "UTC 0 点"}
 #: human steps (sign-up `steps`) in both languages, beyond the requirement labels
@@ -139,6 +141,55 @@ def _spark(points: list[tuple[dt.datetime, float]], w: int = 120, h: int = 32) -
     return " ".join(out)
 
 
+def infer_gains(runs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Copies of `runs` where a check-in that recorded a higher balance than the channel's previous one but no
+    `gained` gets the difference as `gained`, flagged `gained_inferred` (e.g. a site that credits on login, so
+    the agent records `already` and only the balance). Runs must be in time order. Recorded gains win."""
+    last: dict[str, tuple[float, str | None]] = {}
+    out: list[dict[str, Any]] = []
+    for r in runs:
+        r = dict(r)
+        bal = r.get("balance")
+        cid = r["channel"]
+        if bal is not None:
+            prev = last.get(cid)
+            same_unit = prev is not None and (prev[1] is None or r.get("unit") is None or prev[1] == r.get("unit"))
+            if (
+                r.get("action") == "checkin"
+                and not r.get("gained")
+                and r.get("status") in {"ok", "already"}
+                and prev is not None
+                and same_unit
+                and float(bal) > prev[0]
+            ):
+                r["gained"] = round(float(bal) - prev[0], 2)
+                r["gained_inferred"] = True
+            last[cid] = (float(bal), r.get("unit") or (prev[1] if prev else None))
+        out.append(r)
+    return out
+
+
+def _cadence(o: cat.Offer | None) -> str:
+    return str((o.data.get("checkin", {}) if o else {}).get("cadence") or "daily")
+
+
+PERIODIC = frozenset({"monthly", "weekly"})
+
+
+def _periodic(o: cat.Offer | None) -> bool:
+    """A claim that is open for a whole period (month/week), not a daily (or 24 h cooldown) check-in."""
+    return _cadence(o) in PERIODIC
+
+
+def _period_ended(day: dt.date, cadence: str) -> bool:
+    """Is `day` the last day of its claim period (so an unclaimed periodic reward was missed)?"""
+    if cadence == "monthly":
+        return (day + dt.timedelta(days=1)).month != day.month
+    if cadence == "weekly":
+        return day.weekday() == 6
+    return True
+
+
 def build_context(
     cfg: dict[str, Any],
     state: dict[str, Any],
@@ -166,6 +217,8 @@ def build_context(
 
     # only what had happened by `now` counts (matters when rendering a past day)
     all_runs = [r for r in state.get("runs", []) if r["channel"] in by_id and local(r["ts"]) <= now]
+    all_runs.sort(key=lambda r: local(r["ts"]))
+    all_runs = infer_gains(all_runs)
 
     # ---- Today
     runs = [r for r in all_runs if local(r["ts"]).date() == today]
@@ -175,9 +228,12 @@ def build_context(
             latest[r["channel"]] = r
     today_rows: list[dict[str, Any]] = []
     gains_today: dict[str, float] = defaultdict(float)
+    inferred_today: set[str] = set()
     for r in runs:  # every gain recorded today counts (a second claim the same day adds to the first)
         if r["action"] == "checkin" and r.get("gained"):
             gains_today[r["channel"]] += float(r["gained"])
+            if r.get("gained_inferred"):
+                inferred_today.add(r["channel"])
     for cid, r in latest.items():
         o = by_id[cid]
         today_rows.append(
@@ -189,6 +245,8 @@ def build_context(
                 "status": r["status"],
                 "label": STATUS_LABEL.get(r["status"], (r["status"], r["status"])),
                 "gained": r.get("gained"),
+                "gained_inferred": bool(r.get("gained_inferred")),
+                "periodic": _periodic(o),
                 "balance": r.get("balance"),
                 "unit": r.get("unit"),
                 "streak": r.get("streak"),
@@ -199,22 +257,31 @@ def build_context(
         )
     # a channel counts toward today's total if it ran today or is still due today (a monthly claim already
     # taken this month, or a cooldown that opens tomorrow, is not part of today's work)
-    todays = {r["id"] for r in today_rows}
+    # A monthly claim is open all month: until its period ends it is "due this month", not part of today's
+    # ratio and never a daily miss.
     is_past = today < (generated or clock.now()).date()
+    ran = {r["id"] for r in today_rows}
     for c in sorted(enabled):
-        if c in by_id and by_id[c].category == "daily-checkin" and c not in todays:
+        if c in by_id and by_id[c].category == "daily-checkin" and c not in ran:
             due = scheduler.is_due(c, by_id[c], cfg, state, now=now, any_time=True)
             if due.due or due.reason.startswith("login expired"):
-                todays.add(c)
+                cadence = _cadence(by_id[c])
+                periodic = cadence in PERIODIC and due.reason == "monthly claim"
+                if periodic and not (is_past and _period_ended(today, cadence)):
+                    row_st, label = "period", PERIOD_LABEL
+                else:
+                    row_st, label = ("missed", MISSED_LABEL) if is_past else ("pending", PENDING_LABEL)
                 today_rows.append(
                     {
                         "id": c,
                         "name": by_id[c].name,
                         "group": by_id[c].group,
                         "url": state.get("channels", {}).get(c, {}).get("where") or by_id[c].url,
-                        "status": "missed" if is_past else "pending",
-                        "label": MISSED_LABEL if is_past else PENDING_LABEL,
+                        "status": row_st,
+                        "label": label,
+                        "periodic": row_st == "period",
                         "gained": None,
+                        "gained_inferred": False,
                         "balance": None,
                         "unit": None,
                         "streak": None,
@@ -233,18 +300,24 @@ def build_context(
         "pending": 4,
         "ok": 5,
         "already": 6,
+        "period": 7,
     }
     today_rows.sort(key=lambda x: (order.get(x["status"], 9), x["name"]))
     streaks = [(r.get("streak") or 0, r["name"]) for r in today_rows]
     best = max(streaks, default=(0, None))
+    # today's ratio counts only what was due that day: periodic claims (done or open) are reported apart
+    daily_rows = [r for r in today_rows if not r.get("periodic")]
+    todays = {r["id"] for r in daily_rows}
     summary: dict[str, Any] = {
-        "ok": sum(1 for r in today_rows if r["status"] in {"ok", "already"}),
+        "ok": sum(1 for r in daily_rows if r["status"] in {"ok", "already"}),
         "total": len(todays),
+        "period_open": sorted(r["name"] for r in today_rows if r["status"] == "period"),
+        "period_done": sorted(r["name"] for r in today_rows if r.get("periodic") and r["status"] in {"ok", "already"}),
         "pending": sorted(r["name"] for r in today_rows if r["status"] == "pending"),
         "missed": sorted(r["name"] for r in today_rows if r["status"] == "missed"),
         "failed": sum(1 for r in today_rows if r["status"] in {"failed", "login_expired"}),
         "human": sum(1 for r in today_rows if r["status"] in {"needs_human", "reminder"}),
-        **_gains(gains_today, latest, by_id),
+        **_gains(gains_today, latest, by_id, inferred_today),
         "best_streak": best[0],
         "best_streak_name": best[1] if best[0] else None,
     }
@@ -447,7 +520,12 @@ def build_context(
         day = today - dt.timedelta(days=k)
         drs: dict[str, dict] = {}
         for r in all_runs:
-            if r["action"] == "checkin" and r.get("status") != "skipped" and local(r["ts"]).date() == day:
+            if (
+                r["action"] == "checkin"
+                and r.get("status") != "skipped"
+                and local(r["ts"]).date() == day
+                and not _periodic(by_id[r["channel"]])
+            ):
                 drs[r["channel"]] = r
         ok = sum(1 for r in drs.values() if r["status"] in {"ok", "already"})
         bad = sum(1 for r in drs.values() if r["status"] in {"failed", "login_expired"})
@@ -474,11 +552,61 @@ def build_context(
     first_day = today - dt.timedelta(days=HISTORY_DAYS - 1)
     gains: dict[str, float] = defaultdict(float)
     last_run: dict[str, dict] = {}
+    inferred14: set[str] = set()
     for r in all_runs:
         if r["action"] == "checkin" and r.get("gained") and local(r["ts"]).date() >= first_day:
             gains[r["channel"]] += float(r["gained"])
             last_run[r["channel"]] = r
-    g14 = _gains(gains, last_run, by_id)
+            if r.get("gained_inferred"):
+                inferred14.add(r["channel"])
+    g14 = _gains(gains, last_run, by_id, inferred14)
+
+    # ---- per-channel timeline: one dot per channel per day (what happened), with the 14-day gain per row
+    tl_ids = [r["id"] for r in today_rows]
+    for r in all_runs:
+        if r["action"] == "checkin" and local(r["ts"]).date() >= first_day and r["channel"] not in tl_ids:
+            tl_ids.append(r["channel"])
+    g14_by = {g["id"]: g for g in g14["gained"]}
+    today_status = {r["id"]: r["status"] for r in today_rows}
+    timeline = []
+    for cid in tl_ids:
+        cells = []
+        for dd in days:
+            day = dt.date.fromisoformat(dd["date"])
+            last_r = None
+            gained_day = 0.0
+            for r in all_runs:
+                if (
+                    r["channel"] == cid
+                    and r["action"] == "checkin"
+                    and r.get("status") != "skipped"
+                    and local(r["ts"]).date() == day
+                ):
+                    last_r = r
+                    gained_day += float(r.get("gained") or 0)
+            cell_st: str | None = last_r["status"] if last_r else None
+            if day == today and cid in today_status:
+                cell_st = today_status[cid]
+            cells.append(
+                {
+                    "date": dd["date"],
+                    "status": cell_st,
+                    "gained": gained_day or None,
+                    "label": STATUS_LABEL.get(cell_st, (cell_st, cell_st)) if cell_st else None,
+                }
+            )
+        timeline.append(
+            {
+                "id": cid,
+                "name": by_id[cid].name,
+                "periodic": _periodic(by_id[cid]),
+                "cells": cells,
+                "gain": g14_by.get(cid),
+            }
+        )
+    tracked_from = next(
+        (k for k, d in enumerate(days) if d["total"] or any(row["cells"][k]["status"] for row in timeline)), None
+    )
     first_idx = next((k for k, d in enumerate(days) if d["total"]), None)
     history = {
         "days": days,
@@ -492,6 +620,8 @@ def build_context(
         "gained": g14["gained"],
         "gained_usd": g14["gained_usd"],
         "gained_usd_complete": g14["gained_usd_complete"],
+        "timeline": timeline,
+        "tracked_from": tracked_from,  # index into `days` of the first day with any record
     }
 
     # ---- Settings
@@ -545,7 +675,12 @@ def build_context(
     }
 
 
-def _gains(amounts: dict[str, float], runs: dict[str, dict], by_id: dict[str, cat.Offer]) -> dict[str, Any]:
+def _gains(
+    amounts: dict[str, float],
+    runs: dict[str, dict],
+    by_id: dict[str, cat.Offer],
+    inferred: set[str] | None = None,
+) -> dict[str, Any]:
     """Gains per channel, never summed across channels (different sites' credits are different currencies).
     A USD equivalent is given per channel when the catalog states what one unit is worth, and as a total
     only over those channels (`gained_usd_complete` says whether every channel had a value)."""
@@ -562,6 +697,7 @@ def _gains(amounts: dict[str, float], runs: dict[str, dict], by_id: dict[str, ca
                 "amount": amount,
                 "unit": unit,
                 "usd": round(amount * per, 2) if per is not None else None,
+                "inferred": cid in (inferred or set()),  # read from the balance rise, not recorded as a gain
             }
         )
     rows.sort(key=lambda r: (-(r["usd"] or 0), -r["amount"], r["name"]))

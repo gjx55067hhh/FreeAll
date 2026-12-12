@@ -11,8 +11,8 @@
 <style>
 :root{
   --bg:#060709;--panel:rgba(255,255,255,.032);--panel2:rgba(255,255,255,.055);--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);
-  --t1:#f5f5f7;--t2:#a9a9b4;--t3:#8c8c98;
-  --ok:#5be3a8;--info:#7cb4ff;--bad:#ff7a7a;--warn:#ffc061;--idle:#9a9aa6;
+  --t1:#f5f5f7;--t2:#bdbdc8;--t3:#a1a1ad;
+  --ok:#5be3a8;--info:#7cb4ff;--bad:#ff7a7a;--warn:#ffc061;--idle:#9a9aa6;--period:#c3a2ff;
   --g1:#7cf5c8;--g2:#6aa8ff;--g3:#b98cff;
   --r:22px;--r2:14px;
   --ease:cubic-bezier(.2,.8,.2,1);
@@ -52,24 +52,26 @@ button,input{font:inherit;color:inherit}
 .hero{padding:76px 0 24px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
 .eyebrow{color:var(--t2);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.wordmark{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:0 0 22px;display:inline-block;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3),var(--g1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s linear infinite}
+@keyframes flow{from{background-position:0% 50%}to{background-position:300% 50%}}
 .headline{font-size:clamp(44px,7vw,92px);line-height:1.04;letter-spacing:-.045em;font-weight:700;margin:18px 0 0}
-.headline .grad{background:linear-gradient(100deg,var(--g1),var(--g2) 45%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.headline .grad{background:linear-gradient(100deg,var(--g1),var(--g2) 30%,var(--g3) 60%,var(--g1));background-size:300% 100%;animation:flow 12s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
 .headline .of{color:var(--t3);font-weight:600}
 .lede{color:var(--t2);font-size:clamp(16px,1.5vw,19px);margin:20px 0 0;max-width:32em}
 .lede strong{color:var(--t1);font-weight:600}
 .gchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .gchip{display:inline-flex;align-items:baseline;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(91,227,168,.08);border:1px solid rgba(91,227,168,.2);font-size:14px;white-space:nowrap}
 .gchip b{color:var(--ok);font-weight:650}
-.gchip i{font-style:normal;color:var(--t2);font-size:12.5px}
-.orbit{position:relative;width:min(340px,100%);aspect-ratio:1;margin-left:auto}
+.gchip i{font-style:normal;color:var(--t2);font-size:13.5px}
+.orbit{position:relative;width:min(340px,100%);aspect-ratio:1;margin-left:auto;margin-bottom:56px}
 .orbit svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
 .orbit circle{fill:none;stroke-linecap:round}
 .orbit .track{stroke:rgba(255,255,255,.05);stroke-width:2}
 .orbit .seg{stroke-width:9;transition:stroke-dashoffset 1.2s var(--ease),opacity .6s}
 .orbit .center{position:absolute;inset:18%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:50%;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.06),transparent 70%)}
 .orbit .big{font-size:clamp(34px,4.4vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1}
-.orbit .sub{color:var(--t2);font-size:12.5px;margin-top:8px;max-width:12em;line-height:1.35}
-.orbit .cap{position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--t2)}
+.orbit .sub{color:var(--t2);font-size:13.5px;margin-top:8px;max-width:12em;line-height:1.35}
+.orbit .cap{position:absolute;left:-20px;right:-20px;top:calc(100% + 14px);display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--t2)}
 .orbit .cap span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .orbit .cap i{width:7px;height:7px;border-radius:50%;display:inline-block}
 /* feature tiles (bento) */
@@ -85,19 +87,19 @@ button,input{font:inherit;color:inherit}
 .tk{color:var(--t2);font-size:13px;font-weight:550;display:flex;justify-content:space-between;gap:10px}
 .tv{font-size:clamp(34px,4vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1.05;margin-top:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tv small{font-size:.42em;color:var(--t2);font-weight:600;letter-spacing:0;margin-left:4px}
-.tf{color:var(--t3);font-size:12.5px;margin-top:8px;overflow-wrap:break-word}
+.tf{color:var(--t3);font-size:13.5px;margin-top:8px;overflow-wrap:break-word}
 .gl{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column}
 .gl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
 .gl li:first-child{border-top:0;padding-top:4px}
 .gl .gn{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gl .ga{font-size:24px;font-weight:700;letter-spacing:-.03em;color:var(--ok);font-variant-numeric:tabular-nums;white-space:nowrap}
-.gl .ga small{font-size:12px;color:var(--t2);font-weight:500;margin-left:4px}
+.gl .ga small{font-size:13px;color:var(--t2);font-weight:500;margin-left:4px}
 .gl .gu{color:var(--t2);font-size:13px;min-width:4.5em;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gsum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;padding-top:14px;border-top:1px solid var(--line2)}
 .gsum b{font-size:22px;letter-spacing:-.02em}
 .mix{display:flex;height:8px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.06);margin-top:16px;gap:2px}
 .mix i{display:block;height:100%}
-.mixl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:12px;color:var(--t2)}
+.mixl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;color:var(--t2)}
 .mixl span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .mixl i{width:8px;height:8px;border-radius:3px;display:inline-block}
 .dots{display:grid;grid-template-columns:repeat(14,minmax(0,14px));gap:4px;margin-top:14px}
@@ -105,27 +107,28 @@ button,input{font:inherit;color:inherit}
 .dots i.on{background:linear-gradient(135deg,var(--g1),var(--g2))}
 /* sections */
 section.block{padding:72px 0 4px;scroll-margin-top:66px}
-.kicker{display:flex;align-items:center;gap:10px;color:var(--t3);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
-.kicker .kn{font-family:var(--mono);color:var(--t2);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;letter-spacing:0;font-size:11.5px}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--t3);font-size:13.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.kicker .kn{font-family:var(--mono);color:var(--t2);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;letter-spacing:0;font-size:12.5px}
 .sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
 .sh h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;margin:0;font-weight:700;line-height:1.12}
 .sh p{color:var(--t2);margin:8px 0 0;font-size:15px;max-width:46em}
 .count{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:13px;color:var(--t2);margin-left:12px;vertical-align:middle;font-weight:600;letter-spacing:0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
 .lift{position:relative;overflow:hidden;transition:transform .45s var(--ease),border-color .3s,background .3s}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid transparent}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .tone-ok{color:var(--ok);background:rgba(91,227,168,.1);border-color:rgba(91,227,168,.2)}
 .tone-info{color:var(--info);background:rgba(124,180,255,.1);border-color:rgba(124,180,255,.2)}
 .tone-bad{color:var(--bad);background:rgba(255,122,122,.1);border-color:rgba(255,122,122,.22)}
 .tone-warn{color:var(--warn);background:rgba(255,192,97,.1);border-color:rgba(255,192,97,.22)}
+.tone-period{color:var(--period);background:rgba(185,140,255,.1);border-color:rgba(185,140,255,.24)}
 .tone-idle{color:var(--idle);background:rgba(255,255,255,.05);border-color:var(--line)}
 .muted{color:var(--t2)}.dim{color:var(--t3)}.small{font-size:13px}
 .link{display:inline-flex;align-items:center;gap:4px;color:var(--info);font-size:13px;font-weight:550;white-space:nowrap}
 .link:hover{text-decoration:underline}
 .btnlink{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:550;white-space:nowrap;transition:background .2s,border-color .2s}
 .btnlink:hover{background:var(--panel2);border-color:rgba(255,255,255,.25)}
-.mono{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
+.mono{font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere}
 .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .clamp2{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .empty{color:var(--t3);padding:26px;text-align:center;border:1px dashed var(--line2);border-radius:var(--r)}
@@ -144,9 +147,10 @@ section.block{padding:72px 0 4px;scroll-margin-top:66px}
 .chan .bar{height:3px;border-radius:3px;margin:-4px 0 16px;background:currentColor;opacity:.9;width:44px}
 .chan .ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .chan .cn{font-weight:650;font-size:17px;letter-spacing:-.01em;min-width:0}
-.chan .cm{color:var(--t3);font-size:12.5px;margin-top:2px}
+.chan .cm{color:var(--t3);font-size:13.5px;margin-top:2px}
 .chan .big{font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .chan .big.pos{color:var(--ok)}
+.chan .inf{color:var(--t3);font-size:13px;margin-top:6px}
 .chan .big small{font-size:13px;color:var(--t2);font-weight:550;letter-spacing:0;margin-left:5px}
 .chan .big.none{font-size:22px;color:var(--t3);font-weight:600}
 .chan .facts2{display:flex;gap:18px;margin-top:12px;font-size:13px;color:var(--t2);flex-wrap:wrap}
@@ -159,7 +163,7 @@ section.block{padding:72px 0 4px;scroll-margin-top:66px}
 .cdt .dn small{font-size:14px;letter-spacing:0;font-weight:600;margin-left:6px;color:var(--t2)}
 .cdt.hot .dn{color:var(--bad)}
 .cdt .nm{font-weight:650;font-size:15.5px;line-height:1.35}
-.cdt .ex{color:var(--t3);font-size:12.5px;margin-top:4px}
+.cdt .ex{color:var(--t3);font-size:13.5px;margin-top:4px}
 .track2{height:4px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
 .track2 i{display:block;height:100%;background:linear-gradient(90deg,var(--warn),var(--bad))}
 /* holdings: category bento */
@@ -171,8 +175,8 @@ section.block{padding:72px 0 4px;scroll-margin-top:66px}
 .cat.wide{grid-column:span 2}
 .cat .cl{font-weight:650;font-size:15px}
 .cat .cv{font-size:26px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
-.cat .cv small{font-size:12.5px;color:var(--t2);font-weight:550;margin-left:4px;letter-spacing:0}
-.cat .cs{color:var(--t3);font-size:12.5px}
+.cat .cv small{font-size:13.5px;color:var(--t2);font-weight:550;margin-left:4px;letter-spacing:0}
+.cat .cs{color:var(--t3);font-size:13.5px}
 /* filters */
 .filters{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -186,8 +190,8 @@ section.block{padding:72px 0 4px;scroll-margin-top:66px}
 /* dense table (holdings + discover) */
 .table{border-radius:var(--r);border:1px solid var(--line);background:var(--panel);overflow:hidden}
 .thead,.trow{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1.1fr) minmax(0,1.1fr) 120px 22px;gap:18px;align-items:center}
-.thead{padding:12px 20px;color:var(--t3);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line)}
-.gsep{padding:12px 20px 8px;color:var(--t2);font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.02);border-top:1px solid var(--line)}
+.thead{padding:12px 20px;color:var(--t3);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.gsep{padding:12px 20px 8px;color:var(--t2);font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.02);border-top:1px solid var(--line)}
 .thead+.gsep{border-top:0}
 details.h{border-top:1px solid var(--line)}
 details.h>summary{list-style:none;cursor:pointer;padding:14px 20px;outline:none;transition:background .2s}
@@ -199,24 +203,25 @@ details.h>summary:focus-visible{box-shadow:inset 0 0 0 2px rgba(124,180,255,.6)}
 .nmcell .n1{font-weight:650;font-size:15px}
 .nmcell .n2{color:var(--t2);font-size:13px;margin-top:1px}
 .bal{font-size:18px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
-.bal small{font-size:12px;color:var(--t2);font-weight:500;margin-left:4px}
+.bal small{font-size:13px;color:var(--t2);font-weight:500;margin-left:4px}
 .bal.soft{font-size:14px;font-weight:550;color:var(--t1)}
 .stcell{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
 .spark{width:120px;height:30px;display:block}
+.nospark{display:inline-block;color:var(--t3);font-size:13px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;font-variant-numeric:tabular-nums}
 .chev{width:18px;height:18px;flex:none;opacity:.45;transition:transform .3s}
 details[open] .chev{transform:rotate(180deg)}
 .more{padding:2px 20px 18px 54px}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:6px 0 0;font-size:13.5px;max-width:760px}
 .facts dt{color:var(--t3)}
 .facts dd{margin:0;overflow-wrap:break-word;min-width:0}
-.req{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);font-size:12px;margin:0 4px 4px 0;color:var(--t2);white-space:nowrap}
+.req{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);font-size:13px;margin:0 4px 4px 0;color:var(--t2);white-space:nowrap}
 .req-h{color:var(--warn);border-color:rgba(255,192,97,.25)}
-.tier{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;font-size:11.5px;font-weight:700;flex:none}
+.tier{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;font-size:12.5px;font-weight:700;flex:none}
 .tier-S{background:linear-gradient(135deg,var(--g1),var(--g2));color:#07080a}
 .tier-A{background:rgba(124,180,255,.16);color:var(--info)}
 .tier-B{background:rgba(255,255,255,.07);color:var(--t2)}
-.tag{font-size:11.5px;color:var(--t3);border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
-.cd{font-size:12.5px;white-space:nowrap}
+.tag{font-size:12.5px;color:var(--t3);border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
+.cd{font-size:13.5px;white-space:nowrap}
 .cd.hot{color:var(--bad)}.cd.warm{color:var(--warn)}.cd.cool{color:var(--t3)}
 .showall{display:flex;justify-content:center;padding:14px;border-top:1px solid var(--line)}
 .collapsed .xtra{display:none}
@@ -224,7 +229,7 @@ details[open] .chev{transform:rotate(180deg)}
 /* discover rows */
 .drow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,.9fr);gap:18px;align-items:center;padding:14px 20px;border-top:1px solid var(--line);transition:background .2s}
 .drow:hover{background:rgba(255,255,255,.025)}
-.dthead{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,.9fr);gap:18px;padding:12px 20px;color:var(--t3);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.dthead{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,.9fr);gap:18px;padding:12px 20px;color:var(--t3);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .dval{font-size:17px;font-weight:650;letter-spacing:-.02em;white-space:nowrap}
 /* history */
 .hist{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
@@ -237,17 +242,44 @@ details[open] .chev{transform:rotate(180deg)}
 .bar .s-bad{background:var(--bad)}
 .bar .s-oth{background:var(--warn)}
 .bcol.today .bar{box-shadow:0 0 0 1px rgba(124,180,255,.55)}
-.bl{font-size:11.5px;color:var(--t3);text-align:center;font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap}
-.bl b{display:block;color:var(--t2);font-weight:600;font-size:12px}
+.bl{font-size:12.5px;color:var(--t3);text-align:center;font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap}
+.bl b{display:block;color:var(--t2);font-weight:600;font-size:13px}
 .bl .ds{display:none}
 @media (max-width:1100px){.bars.many{gap:6px}.bars.many .bl b,.bars.many .bl .dl{display:none}.bars.many .bl .ds{display:inline}}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--t2);margin-top:16px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--t2);margin-top:16px}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
-.since{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--t2);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.since{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--t2);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 .stat{padding:24px;min-width:0}
 .stat .big{font-size:64px;font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
 .stat .big small{font-size:22px;color:var(--t2);margin-left:2px}
 .stat hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.tlhd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.tl{margin-top:20px;display:flex;flex-direction:column;gap:2px}
+.tlr{display:grid;grid-template-columns:minmax(96px,150px) repeat(14,minmax(0,1fr)) minmax(118px,auto);align-items:center;gap:0 2px;min-height:40px;border-radius:10px}
+.tlr:not(.tlh):hover{background:rgba(255,255,255,.03)}
+.tlh{min-height:30px;color:var(--t3);font-size:13px;font-variant-numeric:tabular-nums}
+.tn{font-weight:600;font-size:14px;padding-left:6px;min-width:0}
+.tn small{color:var(--period);font-weight:600;font-size:12.5px;margin-left:2px}
+.dh{text-align:center;position:relative;line-height:1}
+.dh.now{color:var(--t1);font-weight:700}
+.dh em{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);font-style:normal;font-size:12.5px;color:var(--g1);white-space:nowrap}
+.dc{height:40px;display:flex;align-items:center;justify-content:center}
+.dc.pre,.dh.pre{background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 4px,transparent 4px 8px)}
+.dh.pre{color:rgba(255,255,255,.35)}
+.dc.now,.dh.now{background:rgba(124,180,255,.07)}
+.dot{display:block;width:14px;height:14px;border-radius:50%;background:var(--c);transition:transform .5s var(--ease);transition-delay:calc(var(--k,0) * 35ms + 150ms)}
+.dot.gain{width:18px;height:18px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent),0 0 16px color-mix(in srgb,var(--c) 45%,transparent)}
+.dot.hollow{background:transparent;border:2px solid var(--c)}
+.dot.none{width:4px;height:4px;background:rgba(255,255,255,.18)}
+.js .reveal:not(.in) .dot{transform:scale(0)}
+.tg{text-align:right;white-space:nowrap;padding-right:6px;font-size:14px;min-width:0}
+.tg b{color:var(--ok);font-weight:700}
+.tg small{color:var(--t2);font-size:13px}
+.tg .tu{display:block;font-style:normal;color:var(--t3);font-size:13px}
+.legend i.ring{background:transparent;border:2px solid;border-radius:50%;width:10px;height:10px}
+.legend i.sm{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.3)}
+.tlnote{color:var(--t2);font-size:13.5px;margin-top:12px}
+.stat .big.money{font-size:44px;margin-top:6px}
 /* onboarding */
 .obh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:center;padding:26px 28px}
 .obh .big{font-size:76px;font-weight:700;letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums}
@@ -282,7 +314,7 @@ details[open] .chev{transform:rotate(180deg)}
 .btn{border:0;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;cursor:pointer;background:linear-gradient(90deg,var(--g1),var(--g2));color:#07080a;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(106,168,255,.25)}
 .btn.ghost{background:var(--panel2);color:var(--t1);border:1px solid var(--line2)}
-pre#snippet{display:none;background:#000;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;max-width:100%}
+pre#snippet{display:none;background:#000;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:13.5px;max-width:100%}
 footer{padding:56px 0 64px;color:var(--t3);font-size:13px;border-top:1px solid var(--line);margin-top:80px}
 footer .brand{font-size:15px;color:var(--t2)}
 footer p{margin:10px 0 0;max-width:56em}
@@ -361,6 +393,14 @@ footer p{margin:10px 0 0;max-width:56em}
   .tm{width:64px;padding:6px 6px}
   .chart,.stat{padding:20px}
   .bars{gap:10px;min-height:150px}
+  .tlr{grid-template-columns:minmax(70px,1fr) repeat(7,minmax(20px,24px)) minmax(96px,auto);gap:0 1px}
+  .tn{font-size:13.5px;padding-left:2px}
+  .tn small{display:block;margin:0}
+  .tg{font-size:13.5px;padding:0 2px 0 8px}
+  .tg small{font-size:13px}
+  .dot.gain{width:16px;height:16px}
+  .m-hide{display:none!important}
+  .tg .tu{display:none}
 }
 </style>
 </head>
@@ -399,12 +439,13 @@ footer p{margin:10px 0 0;max-width:56em}
 <main class="wrap" id="top">
 <section class="hero reveal" aria-label="Summary">
   <div>
+    <div class="wordmark" aria-hidden="true">FreeAll</div>
     <div class="eyebrow"><span class="dot"></span>
       <span class="en">Today · Sat, Dec 12, 2026</span>
       <span class="zh">今日 · 2026年12月12日 周六</span>
     </div>
     
-    <h1 class="headline"><span class="en">Checked in</span><span class="zh">签到完成</span><br><span class="grad num" data-count="3">3</span><span class="of num"> / 5</span></h1>
+    <h1 class="headline"><span class="en">Checked in</span><span class="zh">签到完成</span><br><span class="grad num" data-count="3">3</span><span class="of num"> / 4</span></h1>
     <p class="lede"><span class="en">3 things need you.</span><span class="zh">有 <strong>3</strong> 件事需要你处理。</span><span class="en"> Gained per channel:</span><span class="zh"> 各渠道到手：</span>
     </p>
     
@@ -427,12 +468,14 @@ footer p{margin:10px 0 0;max-width:56em}
     </div>
     <div class="cap">
       
-      <span><i style="background:var(--ok)"></i><span class="en">done</span><span class="zh">完成</span> 3</span>
       
-      <span><i style="background:var(--bad)"></i><span class="en">failed</span><span class="zh">失败</span> 1</span>
+      <span><i style="background:#ff7a7a"></i><span class="en">Login expired</span><span class="zh">登录失效</span> 1</span>
       
-      <span><i style="background:var(--warn)"></i><span class="en">needs you</span><span class="zh">需要你</span> 1</span>
+      <span><i style="background:#ffc061"></i><span class="en">Do it by hand</span><span class="zh">需手动</span> 1</span>
       
+      <span><i style="background:#5be3a8"></i><span class="en">Checked in</span><span class="zh">已签到</span> 2</span>
+      
+      <span><i style="background:#7cb4ff"></i><span class="en">Already done</span><span class="zh">今日已领</span> 1</span>
       
     </div>
   </div>
@@ -508,7 +551,7 @@ footer p{margin:10px 0 0;max-width:56em}
 </section>
 <section class="block reveal" id="today">
   <div class="kicker"><span class="kn">02</span><span class="en">Check-ins</span><span class="zh">签到</span></div>
-  <div class="sh"><div><h2><span class="en">Today&#39;s check-ins</span><span class="zh">今日签到</span><span class="count">3/5</span></h2>
+  <div class="sh"><div><h2><span class="en">Today&#39;s check-ins</span><span class="zh">今日签到</span><span class="count">5 <span class="en">channels</span><span class="zh">个渠道</span></span></h2>
     <p><span class="en">Every daily channel you signed up for: what happened, what you gained, balance and streak.</span><span class="zh">你已注册的每个签到渠道：结果、到手多少、余额和连签天数。</span></p></div></div>
   
   
@@ -692,7 +735,7 @@ footer p{margin:10px 0 0;max-width:56em}
             
             <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
           </div>
-          <div class="c-spark"></div>
+          <div class="c-spark"><span class="nospark" title="no balance history">—</span></div>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
         <div class="more">
@@ -727,7 +770,7 @@ footer p{margin:10px 0 0;max-width:56em}
             
             <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
           </div>
-          <div class="c-spark"></div>
+          <div class="c-spark"><span class="nospark" title="no balance history">—</span></div>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
         <div class="more">
@@ -762,7 +805,7 @@ footer p{margin:10px 0 0;max-width:56em}
             
             <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
           </div>
-          <div class="c-spark"></div>
+          <div class="c-spark"><span class="nospark" title="no balance history">—</span></div>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
         <div class="more">
@@ -835,7 +878,7 @@ footer p{margin:10px 0 0;max-width:56em}
             
             <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
           </div>
-          <div class="c-spark"></div>
+          <div class="c-spark"><span class="nospark" title="no balance history">—</span></div>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
         <div class="more">
@@ -943,7 +986,7 @@ footer p{margin:10px 0 0;max-width:56em}
             
             <span class="cd warm"><span class="en">10 days left</span><span class="zh">还剩 10 天</span></span>
           </div>
-          <div class="c-spark"></div>
+          <div class="c-spark"><span class="nospark" title="no balance history">—</span></div>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
         <div class="more">
@@ -978,7 +1021,7 @@ footer p{margin:10px 0 0;max-width:56em}
             
             <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
           </div>
-          <div class="c-spark"></div>
+          <div class="c-spark"><span class="nospark" title="no balance history">—</span></div>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
         <div class="more">
@@ -1016,7 +1059,7 @@ footer p{margin:10px 0 0;max-width:56em}
             
             <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
           </div>
-          <div class="c-spark"></div>
+          <div class="c-spark"><span class="nospark" title="no balance history">—</span></div>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
         <div class="more">
@@ -1089,7 +1132,7 @@ footer p{margin:10px 0 0;max-width:56em}
             
             <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
           </div>
-          <div class="c-spark"></div>
+          <div class="c-spark"><span class="nospark" title="no balance history">—</span></div>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
         <div class="more">
@@ -1164,7 +1207,7 @@ footer p{margin:10px 0 0;max-width:56em}
             
             <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
           </div>
-          <div class="c-spark"></div>
+          <div class="c-spark"><span class="nospark" title="no balance history">—</span></div>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
         <div class="more">
@@ -1196,97 +1239,230 @@ footer p{margin:10px 0 0;max-width:56em}
 <section class="block reveal" id="history">
   <div class="kicker"><span class="kn">05</span><span class="en">Trend</span><span class="zh">趋势</span></div>
   <div class="sh"><div><h2><span class="en">Last 14 days</span><span class="zh">近 14 天</span></h2>
-    <p><span class="en">Only days since tracking began are drawn: 14 days with data so far.</span><span class="zh">只画开始记录之后的日子：目前有 14 天数据。</span></p></div>
+    <p><span class="en">What each channel did each day, and what it brought in: 14 days of data so far.</span><span class="zh">每个渠道每天的结果和到手：目前有 14 天数据。</span></p></div>
     <span class="since"><span class="en">Tracking since</span><span class="zh">开始记录于</span> 2026-11-29</span></div>
   <div class="hist">
     <div class="panel chart">
-      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b><span class="en">Check-ins per day</span><span class="zh">每日签到</span></b><span class="dim small"><span class="en">done / due</span><span class="zh">完成 / 应签</span></span></div>
+      <div class="tlhd"><b><span class="en">Every channel, every day</span><span class="zh">每个渠道 · 每一天</span></b><span class="dim small"><span class="en">one dot per day · right: gained in 14 days</span><span class="zh">每天一个点 · 右侧为 14 天到手</span></span></div>
       
       
-      <div class="bars many" role="img" aria-label="check-ins per day">
+      
+      <div class="tl" role="img" aria-label="check-ins per channel per day">
+        <div class="tlr tlh"><span class="tn"></span>
+          <span class="dh m-hide first"><em><span class="en">start</span><span class="zh">开始</span></em>29</span><span class="dh m-hide">30</span><span class="dh m-hide">1</span><span class="dh m-hide">2</span><span class="dh m-hide">3</span><span class="dh m-hide">4</span><span class="dh m-hide">5</span><span class="dh">6</span><span class="dh">7</span><span class="dh">8</span><span class="dh">9</span><span class="dh">10</span><span class="dh">11</span><span class="dh now">12</span>
+          <span class="tg"></span></div>
         
-        <div class="bcol" title="2026-11-29: 5 ok, 0 failed, 0 other">
-          <div class="bar"><i class="s-ok" style="height:100.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i></div>
-          <div class="bl"><b class="num">5/5</b><span class="dl">11-29</span><span class="ds">29</span></div>
+        <div class="tlr"><span class="tn ell">Kling AI <small><span class="en">monthly</span><span class="zh">每月</span></small></span>
+          
+          <span class="dc m-hide" title="2026-11-29"><i class="dot none" style="--k:0"></i></span>
+          
+          <span class="dc m-hide" title="2026-11-30"><i class="dot none" style="--k:1"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-01"><i class="dot none" style="--k:2"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-02"><i class="dot none" style="--k:3"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-03"><i class="dot none" style="--k:4"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-04"><i class="dot none" style="--k:5"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-05"><i class="dot none" style="--k:6"></i></span>
+          
+          <span class="dc" title="2026-12-06"><i class="dot none" style="--k:7"></i></span>
+          
+          <span class="dc" title="2026-12-07"><i class="dot none" style="--k:8"></i></span>
+          
+          <span class="dc" title="2026-12-08"><i class="dot none" style="--k:9"></i></span>
+          
+          <span class="dc" title="2026-12-09"><i class="dot none" style="--k:10"></i></span>
+          
+          <span class="dc" title="2026-12-10"><i class="dot none" style="--k:11"></i></span>
+          
+          <span class="dc" title="2026-12-11"><i class="dot none" style="--k:12"></i></span>
+          
+          <span class="dc now" title="2026-12-12 · Login expired"><i class="dot " style="--c:#ff7a7a;--k:13"></i></span>
+          
+          <span class="tg"><span class="dim">—</span></span>
         </div>
         
-        <div class="bcol" title="2026-11-30: 4 ok, 0 failed, 0 other">
-          <div class="bar"><i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i></div>
-          <div class="bl"><b class="num">4/4</b><span class="dl">11-30</span><span class="ds">30</span></div>
+        <div class="tlr"><span class="tn ell">Altare</span>
+          
+          <span class="dc m-hide" title="2026-11-29 · Checked in · +14"><i class="dot  gain" style="--c:#5be3a8;--k:0"></i></span>
+          
+          <span class="dc m-hide" title="2026-11-30 · Checked in · +14.67"><i class="dot  gain" style="--c:#5be3a8;--k:1"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-01 · Checked in · +15.34"><i class="dot  gain" style="--c:#5be3a8;--k:2"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-02 · Checked in · +16.01"><i class="dot  gain" style="--c:#5be3a8;--k:3"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-03 · Checked in · +16.68"><i class="dot  gain" style="--c:#5be3a8;--k:4"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-04 · Checked in · +17.35"><i class="dot  gain" style="--c:#5be3a8;--k:5"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-05 · Checked in · +18.02"><i class="dot  gain" style="--c:#5be3a8;--k:6"></i></span>
+          
+          <span class="dc" title="2026-12-06 · Checked in · +18.69"><i class="dot  gain" style="--c:#5be3a8;--k:7"></i></span>
+          
+          <span class="dc" title="2026-12-07 · Checked in · +19.36"><i class="dot  gain" style="--c:#5be3a8;--k:8"></i></span>
+          
+          <span class="dc" title="2026-12-08 · Checked in · +20.03"><i class="dot  gain" style="--c:#5be3a8;--k:9"></i></span>
+          
+          <span class="dc" title="2026-12-09 · Checked in · +20.03"><i class="dot  gain" style="--c:#5be3a8;--k:10"></i></span>
+          
+          <span class="dc" title="2026-12-10 · Checked in · +20.03"><i class="dot  gain" style="--c:#5be3a8;--k:11"></i></span>
+          
+          <span class="dc" title="2026-12-11 · Checked in · +20.03"><i class="dot  gain" style="--c:#5be3a8;--k:12"></i></span>
+          
+          <span class="dc now" title="2026-12-12 · Do it by hand"><i class="dot " style="--c:#ffc061;--k:13"></i></span>
+          
+          <span class="tg"><b class="num">+230.24</b> <small><span class="en">Bolts</span><span class="zh">Bolts</span></small><i class="tu">≈$2.05</i></span>
         </div>
         
-        <div class="bcol" title="2026-12-01: 5 ok, 0 failed, 0 other">
-          <div class="bar"><i class="s-ok" style="height:100.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i></div>
-          <div class="bl"><b class="num">5/5</b><span class="dl">12-01</span><span class="ds">1</span></div>
+        <div class="tlr"><span class="tn ell">Genspark</span>
+          
+          <span class="dc m-hide" title="2026-11-29 · Checked in · +100"><i class="dot  gain" style="--c:#5be3a8;--k:0"></i></span>
+          
+          <span class="dc m-hide" title="2026-11-30 · Checked in · +100"><i class="dot  gain" style="--c:#5be3a8;--k:1"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-01 · Checked in · +100"><i class="dot  gain" style="--c:#5be3a8;--k:2"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-02 · Checked in · +100"><i class="dot  gain" style="--c:#5be3a8;--k:3"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-03 · Checked in · +100"><i class="dot  gain" style="--c:#5be3a8;--k:4"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-04 · Checked in · +100"><i class="dot  gain" style="--c:#5be3a8;--k:5"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-05 · Checked in · +100"><i class="dot  gain" style="--c:#5be3a8;--k:6"></i></span>
+          
+          <span class="dc" title="2026-12-06 · Checked in · +100"><i class="dot  gain" style="--c:#5be3a8;--k:7"></i></span>
+          
+          <span class="dc" title="2026-12-07 · Failed"><i class="dot " style="--c:#ff7a7a;--k:8"></i></span>
+          
+          <span class="dc" title="2026-12-08 · Checked in · +100"><i class="dot  gain" style="--c:#5be3a8;--k:9"></i></span>
+          
+          <span class="dc" title="2026-12-09 · Checked in · +100"><i class="dot  gain" style="--c:#5be3a8;--k:10"></i></span>
+          
+          <span class="dc" title="2026-12-10 · Checked in · +100"><i class="dot  gain" style="--c:#5be3a8;--k:11"></i></span>
+          
+          <span class="dc" title="2026-12-11 · Checked in · +100"><i class="dot  gain" style="--c:#5be3a8;--k:12"></i></span>
+          
+          <span class="dc now" title="2026-12-12 · Checked in · +100"><i class="dot  gain" style="--c:#5be3a8;--k:13"></i></span>
+          
+          <span class="tg"><b class="num">+1,300</b> <small><span class="en">credits</span><span class="zh">积分</span></small><i class="tu">≈$3.25</i></span>
         </div>
         
-        <div class="bcol" title="2026-12-02: 4 ok, 0 failed, 0 other">
-          <div class="bar"><i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i></div>
-          <div class="bl"><b class="num">4/4</b><span class="dl">12-02</span><span class="ds">2</span></div>
+        <div class="tlr"><span class="tn ell">PixAI</span>
+          
+          <span class="dc m-hide" title="2026-11-29 · Checked in · +10,000"><i class="dot  gain" style="--c:#5be3a8;--k:0"></i></span>
+          
+          <span class="dc m-hide" title="2026-11-30 · Checked in · +10,000"><i class="dot  gain" style="--c:#5be3a8;--k:1"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-01 · Checked in · +10,000"><i class="dot  gain" style="--c:#5be3a8;--k:2"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-02 · Checked in · +10,000"><i class="dot  gain" style="--c:#5be3a8;--k:3"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-03 · Checked in · +10,000"><i class="dot  gain" style="--c:#5be3a8;--k:4"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-04 · Checked in · +10,000"><i class="dot  gain" style="--c:#5be3a8;--k:5"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-05 · Checked in · +10,000"><i class="dot  gain" style="--c:#5be3a8;--k:6"></i></span>
+          
+          <span class="dc" title="2026-12-06 · Checked in · +10,000"><i class="dot  gain" style="--c:#5be3a8;--k:7"></i></span>
+          
+          <span class="dc" title="2026-12-07 · Checked in · +10,000"><i class="dot  gain" style="--c:#5be3a8;--k:8"></i></span>
+          
+          <span class="dc" title="2026-12-08 · Checked in · +10,000"><i class="dot  gain" style="--c:#5be3a8;--k:9"></i></span>
+          
+          <span class="dc" title="2026-12-09 · Checked in · +10,000"><i class="dot  gain" style="--c:#5be3a8;--k:10"></i></span>
+          
+          <span class="dc" title="2026-12-10 · Checked in · +10,000"><i class="dot  gain" style="--c:#5be3a8;--k:11"></i></span>
+          
+          <span class="dc" title="2026-12-11 · Checked in · +10,000"><i class="dot  gain" style="--c:#5be3a8;--k:12"></i></span>
+          
+          <span class="dc now" title="2026-12-12 · Checked in · +18,000"><i class="dot  gain" style="--c:#5be3a8;--k:13"></i></span>
+          
+          <span class="tg"><b class="num">+148,000</b> <small><span class="en">credits</span><span class="zh">积分</span></small><i class="tu">≈$3.45</i></span>
         </div>
         
-        <div class="bcol" title="2026-12-03: 4 ok, 1 failed, 0 other">
-          <div class="bar"><i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:20.0%"></i></div>
-          <div class="bl"><b class="num">4/5</b><span class="dl">12-03</span><span class="ds">3</span></div>
+        <div class="tlr"><span class="tn ell">PixVerse</span>
+          
+          <span class="dc m-hide" title="2026-11-29 · Already done"><i class="dot " style="--c:#7cb4ff;--k:0"></i></span>
+          
+          <span class="dc m-hide" title="2026-11-30 · Already done"><i class="dot " style="--c:#7cb4ff;--k:1"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-01 · Already done · +90"><i class="dot  gain" style="--c:#7cb4ff;--k:2"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-02 · Already done"><i class="dot " style="--c:#7cb4ff;--k:3"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-03 · Login expired"><i class="dot " style="--c:#ff7a7a;--k:4"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-04 · Already done"><i class="dot " style="--c:#7cb4ff;--k:5"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-05 · Already done · +90"><i class="dot  gain" style="--c:#7cb4ff;--k:6"></i></span>
+          
+          <span class="dc" title="2026-12-06 · Already done"><i class="dot " style="--c:#7cb4ff;--k:7"></i></span>
+          
+          <span class="dc" title="2026-12-07 · Already done"><i class="dot " style="--c:#7cb4ff;--k:8"></i></span>
+          
+          <span class="dc" title="2026-12-08 · Already done"><i class="dot " style="--c:#7cb4ff;--k:9"></i></span>
+          
+          <span class="dc" title="2026-12-09 · Already done · +90"><i class="dot  gain" style="--c:#7cb4ff;--k:10"></i></span>
+          
+          <span class="dc" title="2026-12-10 · Already done"><i class="dot " style="--c:#7cb4ff;--k:11"></i></span>
+          
+          <span class="dc" title="2026-12-11 · Already done"><i class="dot " style="--c:#7cb4ff;--k:12"></i></span>
+          
+          <span class="dc now" title="2026-12-12 · Already done"><i class="dot " style="--c:#7cb4ff;--k:13"></i></span>
+          
+          <span class="tg"><b class="num">~+270</b> <small><span class="en">credits</span><span class="zh">积分</span></small><i class="tu">≈$1.50</i></span>
         </div>
         
-        <div class="bcol" title="2026-12-04: 4 ok, 0 failed, 0 other">
-          <div class="bar"><i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i></div>
-          <div class="bl"><b class="num">4/4</b><span class="dl">12-04</span><span class="ds">4</span></div>
-        </div>
-        
-        <div class="bcol" title="2026-12-05: 5 ok, 0 failed, 0 other">
-          <div class="bar"><i class="s-ok" style="height:100.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i></div>
-          <div class="bl"><b class="num">5/5</b><span class="dl">12-05</span><span class="ds">5</span></div>
-        </div>
-        
-        <div class="bcol" title="2026-12-06: 4 ok, 0 failed, 0 other">
-          <div class="bar"><i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i></div>
-          <div class="bl"><b class="num">4/4</b><span class="dl">12-06</span><span class="ds">6</span></div>
-        </div>
-        
-        <div class="bcol" title="2026-12-07: 4 ok, 1 failed, 0 other">
-          <div class="bar"><i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:20.0%"></i></div>
-          <div class="bl"><b class="num">4/5</b><span class="dl">12-07</span><span class="ds">7</span></div>
-        </div>
-        
-        <div class="bcol" title="2026-12-08: 4 ok, 0 failed, 0 other">
-          <div class="bar"><i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i></div>
-          <div class="bl"><b class="num">4/4</b><span class="dl">12-08</span><span class="ds">8</span></div>
-        </div>
-        
-        <div class="bcol" title="2026-12-09: 5 ok, 0 failed, 0 other">
-          <div class="bar"><i class="s-ok" style="height:100.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i></div>
-          <div class="bl"><b class="num">5/5</b><span class="dl">12-09</span><span class="ds">9</span></div>
-        </div>
-        
-        <div class="bcol" title="2026-12-10: 4 ok, 0 failed, 0 other">
-          <div class="bar"><i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i></div>
-          <div class="bl"><b class="num">4/4</b><span class="dl">12-10</span><span class="ds">10</span></div>
-        </div>
-        
-        <div class="bcol" title="2026-12-11: 5 ok, 0 failed, 0 other">
-          <div class="bar"><i class="s-ok" style="height:100.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i></div>
-          <div class="bl"><b class="num">5/5</b><span class="dl">12-11</span><span class="ds">11</span></div>
-        </div>
-        
-        <div class="bcol today" title="2026-12-12: 3 ok, 1 failed, 1 other">
-          <div class="bar"><i class="s-ok" style="height:60.0%"></i><i class="s-oth" style="height:20.0%"></i><i class="s-bad" style="height:20.0%"></i></div>
-          <div class="bl"><b class="num">3/5</b><span class="dl">12-12</span><span class="ds">12</span></div>
+        <div class="tlr"><span class="tn ell">Dreamina</span>
+          
+          <span class="dc m-hide" title="2026-11-29 · Checked in · +60"><i class="dot  gain" style="--c:#5be3a8;--k:0"></i></span>
+          
+          <span class="dc m-hide" title="2026-11-30"><i class="dot none" style="--k:1"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-01 · Checked in · +60"><i class="dot  gain" style="--c:#5be3a8;--k:2"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-02"><i class="dot none" style="--k:3"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-03 · Checked in · +60"><i class="dot  gain" style="--c:#5be3a8;--k:4"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-04"><i class="dot none" style="--k:5"></i></span>
+          
+          <span class="dc m-hide" title="2026-12-05 · Checked in · +60"><i class="dot  gain" style="--c:#5be3a8;--k:6"></i></span>
+          
+          <span class="dc" title="2026-12-06"><i class="dot none" style="--k:7"></i></span>
+          
+          <span class="dc" title="2026-12-07 · Checked in · +60"><i class="dot  gain" style="--c:#5be3a8;--k:8"></i></span>
+          
+          <span class="dc" title="2026-12-08"><i class="dot none" style="--k:9"></i></span>
+          
+          <span class="dc" title="2026-12-09 · Checked in · +60"><i class="dot  gain" style="--c:#5be3a8;--k:10"></i></span>
+          
+          <span class="dc" title="2026-12-10"><i class="dot none" style="--k:11"></i></span>
+          
+          <span class="dc" title="2026-12-11 · Checked in · +60"><i class="dot  gain" style="--c:#5be3a8;--k:12"></i></span>
+          
+          <span class="dc now" title="2026-12-12"><i class="dot none" style="--k:13"></i></span>
+          
+          <span class="tg"><b class="num">+420</b> <small><span class="en">credits</span><span class="zh">积分</span></small><i class="tu">≈$0.93</i></span>
         </div>
         
       </div>
-      <div class="legend"><span><i style="background:var(--ok)"></i><span class="en">Done</span><span class="zh">完成</span></span><span><i style="background:var(--warn)"></i><span class="en">Needed you / still open</span><span class="zh">需要你 / 未完成</span></span><span><i style="background:var(--bad)"></i><span class="en">Failed</span><span class="zh">失败</span></span></div>
+      <div class="legend"><span><i style="background:var(--ok)"></i><span class="en">Checked in</span><span class="zh">已签到</span></span><span><i style="background:var(--info)"></i><span class="en">Already claimed</span><span class="zh">今日已领</span></span><span><i style="background:var(--bad)"></i><span class="en">Failed / missed</span><span class="zh">失败 / 漏签</span></span><span><i style="background:var(--warn)"></i><span class="en">Needed you</span><span class="zh">需要你</span></span><span><i class="ring" style="border-color:var(--period)"></i><span class="en">Still open</span><span class="zh">仍可领取</span></span><span><i class="sm"></i><span class="en">No record</span><span class="zh">无记录</span></span></div>
+      <div class="tlnote"><span class="en">Tracking since 2026-11-29.</span><span class="zh">2026-11-29 开始记录。</span> <span class="en">Amounts marked ~ are read from balance rises.</span><span class="zh">带 ~ 的数量按余额增加推算。</span></div>
       
     </div>
     <div class="panel stat">
       <div class="dim small"><span class="en">Completion, last 14 days</span><span class="zh">近 14 天完成率</span></div>
-      <div class="big"><span data-count="94">94</span><small>%</small></div>
-      <div class="dim small" style="margin-top:6px"><span class="en">60 done of 64 due · 3 failed</span><span class="zh">应签 64 次，完成 60 次，失败 3 次</span></div>
+      <div class="big"><span data-count="95">95</span><small>%</small></div>
+      <div class="dim small" style="margin-top:6px"><span class="en">60 done of 63 due · 2 failed</span><span class="zh">应签 63 次，完成 60 次，失败 2 次</span></div>
       <hr>
-      <div class="dim small"><span class="en">Gained in 14 days, per channel</span><span class="zh">14 天各渠道到手</span></div>
-      <ul class="gl" style="margin-top:6px"><li><span class="gn">PixAI</span><span class="ga" style="font-size:18px">+148,000<small><span class="en">credits</span><span class="zh">积分</span></small></span><span class="gu">≈$3.45</span></li><li><span class="gn">Genspark</span><span class="ga" style="font-size:18px">+1,300<small><span class="en">credits</span><span class="zh">积分</span></small></span><span class="gu">≈$3.25</span></li><li><span class="gn">Altare</span><span class="ga" style="font-size:18px">+230.24<small><span class="en">Bolts</span><span class="zh">Bolts</span></small></span><span class="gu">≈$2.05</span></li><li><span class="gn">Dreamina</span><span class="ga" style="font-size:18px">+420<small><span class="en">credits</span><span class="zh">积分</span></small></span><span class="gu">≈$0.93</span></li></ul>
-      <div class="gsum"><span class="muted small"><span class="en">Worth together (estimate)</span><span class="zh">合计估值（估算）</span></span><b class="num">≈$9.68</b></div>
+      <div class="dim small"><span class="en">Worth of 14 days&#39; gains (estimate)</span><span class="zh">14 天到手估值（估算）</span></div>
+      <div class="big money">≈$<span data-count="11.18">11.18</span></div>
+      <div class="dim small" style="margin-top:6px"><span class="en">across 5 channels; each site's credits stay separate</span><span class="zh">来自 5 个渠道；各站积分不互相相加</span></div>
       
     </div>
   </div>
@@ -1606,7 +1782,7 @@ footer p{margin:10px 0 0;max-width:56em}
   function bars(box){box.querySelectorAll('.bar i').forEach(function(i){i.style.transform='scaleY(0)';});requestAnimationFrame(function(){requestAnimationFrame(function(){box.querySelectorAll('.bar i').forEach(function(i,k){i.style.transitionDelay=(k*40)+'ms';i.style.transform='scaleY(1)';});});});}
   var reveals=[].slice.call(document.querySelectorAll('.reveal'));
   function show(el){if(el.classList.contains('in'))return;el.classList.add('in');if(reduce)return;
-    el.querySelectorAll('[data-count]').forEach(countUp);if(el.classList.contains('hero'))orbit();if(el.id==='history')bars(el);}
+    el.querySelectorAll('[data-count]').forEach(countUp);if(el.classList.contains('hero'))orbit();}
   if(reduce||!('IntersectionObserver' in window)){reveals.forEach(function(el){el.classList.add('in');});}
   else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:0.06,rootMargin:'0px 0px -5% 0px'});
     reveals.forEach(function(el){io.observe(el);});}

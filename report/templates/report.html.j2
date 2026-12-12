@@ -8,7 +8,7 @@
 {%- else -%}<span class="en">{{ d }} days left</span><span class="zh">还剩 {{ d }} 天</span>{%- endif -%}
 {%- endmacro -%}
 {%- macro tone(status) -%}
-{%- if status in ("ok", "signed_up", "active") -%}ok{%- elif status == "already" -%}info{%- elif status in ("failed", "login_expired", "blocked", "expired", "missed") -%}bad{%- elif status in ("needs_human", "reminder", "needs_user", "use_soon") -%}warn{%- else -%}idle{%- endif -%}
+{%- if status in ("ok", "signed_up", "active") -%}ok{%- elif status == "already" -%}info{%- elif status in ("failed", "login_expired", "blocked", "expired", "missed") -%}bad{%- elif status in ("needs_human", "reminder", "needs_user", "use_soon") -%}warn{%- elif status == "period" -%}period{%- else -%}idle{%- endif -%}
 {%- endmacro -%}
 {%- macro reqs_html(reqs) -%}{% for r in reqs %}<span class="req{% if r in ('phone','card','id') %} req-h{% endif %}">{{ pair(REQUIREMENT_LABEL[r]) }}</span>{% endfor %}{%- endmacro -%}
 {%- macro usd(v) -%}{% if v is not none %}≈${{ "%.2f"|format(v) if v < 100 else v|num }}{% endif %}{%- endmacro -%}
@@ -20,7 +20,7 @@
 {%- set MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"] -%}
 {%- set y, m, d = today.split("-") -%}
 {%- set s = summary -%}
-{%- set TONE_COLOR = {"ok": "#5be3a8", "info": "#7cb4ff", "bad": "#ff7a7a", "warn": "#ffc061", "idle": "#6b6b78"} -%}
+{%- set TONE_COLOR = {"ok": "#5be3a8", "info": "#7cb4ff", "bad": "#ff7a7a", "warn": "#ffc061", "idle": "#6b6b78", "period": "#b98cff"} -%}
 <!doctype html>
 <html lang="{{ 'zh-CN' if lang == 'zh' else 'en' }}" data-lang="{{ lang or 'en' }}">
 <head>
@@ -34,8 +34,8 @@
 <style>
 :root{
   --bg:#060709;--panel:rgba(255,255,255,.032);--panel2:rgba(255,255,255,.055);--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);
-  --t1:#f5f5f7;--t2:#a9a9b4;--t3:#8c8c98;
-  --ok:#5be3a8;--info:#7cb4ff;--bad:#ff7a7a;--warn:#ffc061;--idle:#9a9aa6;
+  --t1:#f5f5f7;--t2:#bdbdc8;--t3:#a1a1ad;
+  --ok:#5be3a8;--info:#7cb4ff;--bad:#ff7a7a;--warn:#ffc061;--idle:#9a9aa6;--period:#c3a2ff;
   --g1:#7cf5c8;--g2:#6aa8ff;--g3:#b98cff;
   --r:22px;--r2:14px;
   --ease:cubic-bezier(.2,.8,.2,1);
@@ -75,24 +75,26 @@ button,input{font:inherit;color:inherit}
 .hero{padding:76px 0 24px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
 .eyebrow{color:var(--t2);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.wordmark{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:0 0 22px;display:inline-block;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3),var(--g1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s linear infinite}
+@keyframes flow{from{background-position:0% 50%}to{background-position:300% 50%}}
 .headline{font-size:clamp(44px,7vw,92px);line-height:1.04;letter-spacing:-.045em;font-weight:700;margin:18px 0 0}
-.headline .grad{background:linear-gradient(100deg,var(--g1),var(--g2) 45%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.headline .grad{background:linear-gradient(100deg,var(--g1),var(--g2) 30%,var(--g3) 60%,var(--g1));background-size:300% 100%;animation:flow 12s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
 .headline .of{color:var(--t3);font-weight:600}
 .lede{color:var(--t2);font-size:clamp(16px,1.5vw,19px);margin:20px 0 0;max-width:32em}
 .lede strong{color:var(--t1);font-weight:600}
 .gchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .gchip{display:inline-flex;align-items:baseline;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(91,227,168,.08);border:1px solid rgba(91,227,168,.2);font-size:14px;white-space:nowrap}
 .gchip b{color:var(--ok);font-weight:650}
-.gchip i{font-style:normal;color:var(--t2);font-size:12.5px}
-.orbit{position:relative;width:min(340px,100%);aspect-ratio:1;margin-left:auto}
+.gchip i{font-style:normal;color:var(--t2);font-size:13.5px}
+.orbit{position:relative;width:min(340px,100%);aspect-ratio:1;margin-left:auto;margin-bottom:56px}
 .orbit svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
 .orbit circle{fill:none;stroke-linecap:round}
 .orbit .track{stroke:rgba(255,255,255,.05);stroke-width:2}
 .orbit .seg{stroke-width:9;transition:stroke-dashoffset 1.2s var(--ease),opacity .6s}
 .orbit .center{position:absolute;inset:18%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:50%;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.06),transparent 70%)}
 .orbit .big{font-size:clamp(34px,4.4vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1}
-.orbit .sub{color:var(--t2);font-size:12.5px;margin-top:8px;max-width:12em;line-height:1.35}
-.orbit .cap{position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--t2)}
+.orbit .sub{color:var(--t2);font-size:13.5px;margin-top:8px;max-width:12em;line-height:1.35}
+.orbit .cap{position:absolute;left:-20px;right:-20px;top:calc(100% + 14px);display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--t2)}
 .orbit .cap span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .orbit .cap i{width:7px;height:7px;border-radius:50%;display:inline-block}
 /* feature tiles (bento) */
@@ -108,19 +110,19 @@ button,input{font:inherit;color:inherit}
 .tk{color:var(--t2);font-size:13px;font-weight:550;display:flex;justify-content:space-between;gap:10px}
 .tv{font-size:clamp(34px,4vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1.05;margin-top:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tv small{font-size:.42em;color:var(--t2);font-weight:600;letter-spacing:0;margin-left:4px}
-.tf{color:var(--t3);font-size:12.5px;margin-top:8px;overflow-wrap:break-word}
+.tf{color:var(--t3);font-size:13.5px;margin-top:8px;overflow-wrap:break-word}
 .gl{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column}
 .gl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
 .gl li:first-child{border-top:0;padding-top:4px}
 .gl .gn{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gl .ga{font-size:24px;font-weight:700;letter-spacing:-.03em;color:var(--ok);font-variant-numeric:tabular-nums;white-space:nowrap}
-.gl .ga small{font-size:12px;color:var(--t2);font-weight:500;margin-left:4px}
+.gl .ga small{font-size:13px;color:var(--t2);font-weight:500;margin-left:4px}
 .gl .gu{color:var(--t2);font-size:13px;min-width:4.5em;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gsum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;padding-top:14px;border-top:1px solid var(--line2)}
 .gsum b{font-size:22px;letter-spacing:-.02em}
 .mix{display:flex;height:8px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.06);margin-top:16px;gap:2px}
 .mix i{display:block;height:100%}
-.mixl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:12px;color:var(--t2)}
+.mixl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;color:var(--t2)}
 .mixl span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .mixl i{width:8px;height:8px;border-radius:3px;display:inline-block}
 .dots{display:grid;grid-template-columns:repeat(14,minmax(0,14px));gap:4px;margin-top:14px}
@@ -128,27 +130,28 @@ button,input{font:inherit;color:inherit}
 .dots i.on{background:linear-gradient(135deg,var(--g1),var(--g2))}
 /* sections */
 section.block{padding:72px 0 4px;scroll-margin-top:66px}
-.kicker{display:flex;align-items:center;gap:10px;color:var(--t3);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
-.kicker .kn{font-family:var(--mono);color:var(--t2);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;letter-spacing:0;font-size:11.5px}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--t3);font-size:13.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.kicker .kn{font-family:var(--mono);color:var(--t2);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;letter-spacing:0;font-size:12.5px}
 .sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
 .sh h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;margin:0;font-weight:700;line-height:1.12}
 .sh p{color:var(--t2);margin:8px 0 0;font-size:15px;max-width:46em}
 .count{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:13px;color:var(--t2);margin-left:12px;vertical-align:middle;font-weight:600;letter-spacing:0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
 .lift{position:relative;overflow:hidden;transition:transform .45s var(--ease),border-color .3s,background .3s}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid transparent}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .tone-ok{color:var(--ok);background:rgba(91,227,168,.1);border-color:rgba(91,227,168,.2)}
 .tone-info{color:var(--info);background:rgba(124,180,255,.1);border-color:rgba(124,180,255,.2)}
 .tone-bad{color:var(--bad);background:rgba(255,122,122,.1);border-color:rgba(255,122,122,.22)}
 .tone-warn{color:var(--warn);background:rgba(255,192,97,.1);border-color:rgba(255,192,97,.22)}
+.tone-period{color:var(--period);background:rgba(185,140,255,.1);border-color:rgba(185,140,255,.24)}
 .tone-idle{color:var(--idle);background:rgba(255,255,255,.05);border-color:var(--line)}
 .muted{color:var(--t2)}.dim{color:var(--t3)}.small{font-size:13px}
 .link{display:inline-flex;align-items:center;gap:4px;color:var(--info);font-size:13px;font-weight:550;white-space:nowrap}
 .link:hover{text-decoration:underline}
 .btnlink{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:550;white-space:nowrap;transition:background .2s,border-color .2s}
 .btnlink:hover{background:var(--panel2);border-color:rgba(255,255,255,.25)}
-.mono{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
+.mono{font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere}
 .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .clamp2{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .empty{color:var(--t3);padding:26px;text-align:center;border:1px dashed var(--line2);border-radius:var(--r)}
@@ -167,9 +170,10 @@ section.block{padding:72px 0 4px;scroll-margin-top:66px}
 .chan .bar{height:3px;border-radius:3px;margin:-4px 0 16px;background:currentColor;opacity:.9;width:44px}
 .chan .ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .chan .cn{font-weight:650;font-size:17px;letter-spacing:-.01em;min-width:0}
-.chan .cm{color:var(--t3);font-size:12.5px;margin-top:2px}
+.chan .cm{color:var(--t3);font-size:13.5px;margin-top:2px}
 .chan .big{font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .chan .big.pos{color:var(--ok)}
+.chan .inf{color:var(--t3);font-size:13px;margin-top:6px}
 .chan .big small{font-size:13px;color:var(--t2);font-weight:550;letter-spacing:0;margin-left:5px}
 .chan .big.none{font-size:22px;color:var(--t3);font-weight:600}
 .chan .facts2{display:flex;gap:18px;margin-top:12px;font-size:13px;color:var(--t2);flex-wrap:wrap}
@@ -182,7 +186,7 @@ section.block{padding:72px 0 4px;scroll-margin-top:66px}
 .cdt .dn small{font-size:14px;letter-spacing:0;font-weight:600;margin-left:6px;color:var(--t2)}
 .cdt.hot .dn{color:var(--bad)}
 .cdt .nm{font-weight:650;font-size:15.5px;line-height:1.35}
-.cdt .ex{color:var(--t3);font-size:12.5px;margin-top:4px}
+.cdt .ex{color:var(--t3);font-size:13.5px;margin-top:4px}
 .track2{height:4px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
 .track2 i{display:block;height:100%;background:linear-gradient(90deg,var(--warn),var(--bad))}
 /* holdings: category bento */
@@ -194,8 +198,8 @@ section.block{padding:72px 0 4px;scroll-margin-top:66px}
 .cat.wide{grid-column:span 2}
 .cat .cl{font-weight:650;font-size:15px}
 .cat .cv{font-size:26px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
-.cat .cv small{font-size:12.5px;color:var(--t2);font-weight:550;margin-left:4px;letter-spacing:0}
-.cat .cs{color:var(--t3);font-size:12.5px}
+.cat .cv small{font-size:13.5px;color:var(--t2);font-weight:550;margin-left:4px;letter-spacing:0}
+.cat .cs{color:var(--t3);font-size:13.5px}
 /* filters */
 .filters{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -209,8 +213,8 @@ section.block{padding:72px 0 4px;scroll-margin-top:66px}
 /* dense table (holdings + discover) */
 .table{border-radius:var(--r);border:1px solid var(--line);background:var(--panel);overflow:hidden}
 .thead,.trow{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1.1fr) minmax(0,1.1fr) 120px 22px;gap:18px;align-items:center}
-.thead{padding:12px 20px;color:var(--t3);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line)}
-.gsep{padding:12px 20px 8px;color:var(--t2);font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.02);border-top:1px solid var(--line)}
+.thead{padding:12px 20px;color:var(--t3);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.gsep{padding:12px 20px 8px;color:var(--t2);font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.02);border-top:1px solid var(--line)}
 .thead+.gsep{border-top:0}
 details.h{border-top:1px solid var(--line)}
 details.h>summary{list-style:none;cursor:pointer;padding:14px 20px;outline:none;transition:background .2s}
@@ -222,24 +226,25 @@ details.h>summary:focus-visible{box-shadow:inset 0 0 0 2px rgba(124,180,255,.6)}
 .nmcell .n1{font-weight:650;font-size:15px}
 .nmcell .n2{color:var(--t2);font-size:13px;margin-top:1px}
 .bal{font-size:18px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
-.bal small{font-size:12px;color:var(--t2);font-weight:500;margin-left:4px}
+.bal small{font-size:13px;color:var(--t2);font-weight:500;margin-left:4px}
 .bal.soft{font-size:14px;font-weight:550;color:var(--t1)}
 .stcell{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
 .spark{width:120px;height:30px;display:block}
+.nospark{display:inline-block;color:var(--t3);font-size:13px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;font-variant-numeric:tabular-nums}
 .chev{width:18px;height:18px;flex:none;opacity:.45;transition:transform .3s}
 details[open] .chev{transform:rotate(180deg)}
 .more{padding:2px 20px 18px 54px}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:6px 0 0;font-size:13.5px;max-width:760px}
 .facts dt{color:var(--t3)}
 .facts dd{margin:0;overflow-wrap:break-word;min-width:0}
-.req{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);font-size:12px;margin:0 4px 4px 0;color:var(--t2);white-space:nowrap}
+.req{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);font-size:13px;margin:0 4px 4px 0;color:var(--t2);white-space:nowrap}
 .req-h{color:var(--warn);border-color:rgba(255,192,97,.25)}
-.tier{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;font-size:11.5px;font-weight:700;flex:none}
+.tier{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;font-size:12.5px;font-weight:700;flex:none}
 .tier-S{background:linear-gradient(135deg,var(--g1),var(--g2));color:#07080a}
 .tier-A{background:rgba(124,180,255,.16);color:var(--info)}
 .tier-B{background:rgba(255,255,255,.07);color:var(--t2)}
-.tag{font-size:11.5px;color:var(--t3);border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
-.cd{font-size:12.5px;white-space:nowrap}
+.tag{font-size:12.5px;color:var(--t3);border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
+.cd{font-size:13.5px;white-space:nowrap}
 .cd.hot{color:var(--bad)}.cd.warm{color:var(--warn)}.cd.cool{color:var(--t3)}
 .showall{display:flex;justify-content:center;padding:14px;border-top:1px solid var(--line)}
 .collapsed .xtra{display:none}
@@ -247,7 +252,7 @@ details[open] .chev{transform:rotate(180deg)}
 /* discover rows */
 .drow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,.9fr);gap:18px;align-items:center;padding:14px 20px;border-top:1px solid var(--line);transition:background .2s}
 .drow:hover{background:rgba(255,255,255,.025)}
-.dthead{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,.9fr);gap:18px;padding:12px 20px;color:var(--t3);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.dthead{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,.9fr);gap:18px;padding:12px 20px;color:var(--t3);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .dval{font-size:17px;font-weight:650;letter-spacing:-.02em;white-space:nowrap}
 /* history */
 .hist{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
@@ -260,17 +265,44 @@ details[open] .chev{transform:rotate(180deg)}
 .bar .s-bad{background:var(--bad)}
 .bar .s-oth{background:var(--warn)}
 .bcol.today .bar{box-shadow:0 0 0 1px rgba(124,180,255,.55)}
-.bl{font-size:11.5px;color:var(--t3);text-align:center;font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap}
-.bl b{display:block;color:var(--t2);font-weight:600;font-size:12px}
+.bl{font-size:12.5px;color:var(--t3);text-align:center;font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap}
+.bl b{display:block;color:var(--t2);font-weight:600;font-size:13px}
 .bl .ds{display:none}
 @media (max-width:1100px){.bars.many{gap:6px}.bars.many .bl b,.bars.many .bl .dl{display:none}.bars.many .bl .ds{display:inline}}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--t2);margin-top:16px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--t2);margin-top:16px}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
-.since{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--t2);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.since{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--t2);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 .stat{padding:24px;min-width:0}
 .stat .big{font-size:64px;font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
 .stat .big small{font-size:22px;color:var(--t2);margin-left:2px}
 .stat hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.tlhd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.tl{margin-top:20px;display:flex;flex-direction:column;gap:2px}
+.tlr{display:grid;grid-template-columns:minmax(96px,150px) repeat(14,minmax(0,1fr)) minmax(118px,auto);align-items:center;gap:0 2px;min-height:40px;border-radius:10px}
+.tlr:not(.tlh):hover{background:rgba(255,255,255,.03)}
+.tlh{min-height:30px;color:var(--t3);font-size:13px;font-variant-numeric:tabular-nums}
+.tn{font-weight:600;font-size:14px;padding-left:6px;min-width:0}
+.tn small{color:var(--period);font-weight:600;font-size:12.5px;margin-left:2px}
+.dh{text-align:center;position:relative;line-height:1}
+.dh.now{color:var(--t1);font-weight:700}
+.dh em{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);font-style:normal;font-size:12.5px;color:var(--g1);white-space:nowrap}
+.dc{height:40px;display:flex;align-items:center;justify-content:center}
+.dc.pre,.dh.pre{background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 4px,transparent 4px 8px)}
+.dh.pre{color:rgba(255,255,255,.35)}
+.dc.now,.dh.now{background:rgba(124,180,255,.07)}
+.dot{display:block;width:14px;height:14px;border-radius:50%;background:var(--c);transition:transform .5s var(--ease);transition-delay:calc(var(--k,0) * 35ms + 150ms)}
+.dot.gain{width:18px;height:18px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent),0 0 16px color-mix(in srgb,var(--c) 45%,transparent)}
+.dot.hollow{background:transparent;border:2px solid var(--c)}
+.dot.none{width:4px;height:4px;background:rgba(255,255,255,.18)}
+.js .reveal:not(.in) .dot{transform:scale(0)}
+.tg{text-align:right;white-space:nowrap;padding-right:6px;font-size:14px;min-width:0}
+.tg b{color:var(--ok);font-weight:700}
+.tg small{color:var(--t2);font-size:13px}
+.tg .tu{display:block;font-style:normal;color:var(--t3);font-size:13px}
+.legend i.ring{background:transparent;border:2px solid;border-radius:50%;width:10px;height:10px}
+.legend i.sm{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.3)}
+.tlnote{color:var(--t2);font-size:13.5px;margin-top:12px}
+.stat .big.money{font-size:44px;margin-top:6px}
 /* onboarding */
 .obh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:center;padding:26px 28px}
 .obh .big{font-size:76px;font-weight:700;letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums}
@@ -305,7 +337,7 @@ details[open] .chev{transform:rotate(180deg)}
 .btn{border:0;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;cursor:pointer;background:linear-gradient(90deg,var(--g1),var(--g2));color:#07080a;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(106,168,255,.25)}
 .btn.ghost{background:var(--panel2);color:var(--t1);border:1px solid var(--line2)}
-pre#snippet{display:none;background:#000;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;max-width:100%}
+pre#snippet{display:none;background:#000;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:13.5px;max-width:100%}
 footer{padding:56px 0 64px;color:var(--t3);font-size:13px;border-top:1px solid var(--line);margin-top:80px}
 footer .brand{font-size:15px;color:var(--t2)}
 footer p{margin:10px 0 0;max-width:56em}
@@ -384,6 +416,14 @@ footer p{margin:10px 0 0;max-width:56em}
   .tm{width:64px;padding:6px 6px}
   .chart,.stat{padding:20px}
   .bars{gap:10px;min-height:150px}
+  .tlr{grid-template-columns:minmax(70px,1fr) repeat(7,minmax(20px,24px)) minmax(96px,auto);gap:0 1px}
+  .tn{font-size:13.5px;padding-left:2px}
+  .tn small{display:block;margin:0}
+  .tg{font-size:13.5px;padding:0 2px 0 8px}
+  .tg small{font-size:13px}
+  .dot.gain{width:16px;height:16px}
+  .m-hide{display:none!important}
+  .tg .tu{display:none}
 }
 </style>
 </head>
@@ -423,6 +463,7 @@ footer p{margin:10px 0 0;max-width:56em}
 {#- ============================== HERO ============================== #}
 <section class="hero reveal" aria-label="Summary">
   <div>
+    <div class="wordmark" aria-hidden="true">FreeAll</div>
     <div class="eyebrow"><span class="dot"></span>
       <span class="en">{% if is_past %}Daily report{% else %}Today{% endif %} · {{ WD_EN[weekday] }}, {{ MON[m|int - 1] }} {{ d|int }}, {{ y }}</span>
       <span class="zh">{% if is_past %}日报{% else %}今日{% endif %} · {{ y }}年{{ m|int }}月{{ d|int }}日 {{ WD_ZH[weekday] }}</span>
@@ -432,10 +473,11 @@ footer p{margin:10px 0 0;max-width:56em}
     <p class="lede">
       {%- if s.needs %}<span class="en">{{ s.needs }} thing{{ 's' if s.needs != 1 }} need{{ 's' if s.needs == 1 }} you{% if s.missed %}, and {{ s.missed|length }} channel{{ 's' if s.missed|length != 1 }} missed {{ 'that day' if is_past else 'today' }}{% endif %}.</span><span class="zh">有 <strong>{{ s.needs }}</strong> 件事需要你处理{% if s.missed %}，{{ s.missed|length }} 个渠道当天漏签{% endif %}。</span>
       {%- else %}<span class="en">Nothing needs you{% if s.missed %}; {{ s.missed|length }} missed{% endif %}.</span><span class="zh">没有需要你处理的事{% if s.missed %}；{{ s.missed|length }} 个漏签{% endif %}。</span>{% endif %}
+      {%- if s.period_open %}<span class="en"> {{ s.period_open|join(", ") }}: this month's claim is still open.</span><span class="zh">{{ s.period_open|join("、") }} 本月领取仍可做，不算漏签。</span>{% endif %}
       {%- if s.gained %}<span class="en"> Gained per channel:</span><span class="zh"> 各渠道到手：</span>{% endif %}
     </p>
     {% if s.gained %}
-    <div class="gchips">{% for g in s.gained %}<span class="gchip">{{ g.name }} <b class="num">+{{ g.amount|num }}</b> {{ unit(g.unit) }}{% if g.usd is not none %} <i>{{ usd(g.usd) }}</i>{% endif %}</span>{% endfor %}</div>
+    <div class="gchips">{% for g in s.gained %}<span class="gchip">{{ g.name }} <b class="num">+{{ g.amount|num }}</b> {{ unit(g.unit) }}{% if g.usd is not none %} <i>{{ usd(g.usd) }}</i>{% endif %}{% if g.inferred %} <i title="from the balance rise">{{ t("· from balance","· 按余额推算") }}</i>{% endif %}</span>{% endfor %}</div>
     {% endif %}
     {% else %}
     <h1 class="headline"><span class="en">Welcome to</span><span class="zh">欢迎使用</span><br><span class="grad">FreeAll</span></h1>
@@ -462,14 +504,10 @@ footer p{margin:10px 0 0;max-width:56em}
       {% endif %}
     </div>
     {% if n %}<div class="cap">
-      {% set ok_n = today_rows|selectattr("status","in",["ok","already"])|list|length %}
-      {% if ok_n %}<span><i style="background:var(--ok)"></i>{{ t("done","完成") }} {{ ok_n }}</span>{% endif %}
-      {% set bad_n = today_rows|selectattr("status","in",["failed","login_expired","missed"])|list|length %}
-      {% if bad_n %}<span><i style="background:var(--bad)"></i>{% if is_past %}{{ t("failed / missed","失败/漏签") }}{% else %}{{ t("failed","失败") }}{% endif %} {{ bad_n }}</span>{% endif %}
-      {% set w_n = today_rows|selectattr("status","in",["needs_human","reminder"])|list|length %}
-      {% if w_n %}<span><i style="background:var(--warn)"></i>{{ t("needs you","需要你") }} {{ w_n }}</span>{% endif %}
-      {% set p_n = today_rows|selectattr("status","equalto","pending")|list|length %}
-      {% if p_n %}<span><i style="background:#6b6b78"></i>{{ t("open","未完成") }} {{ p_n }}</span>{% endif %}
+      {% set seen = namespace(v=[]) %}
+      {% for r in today_rows %}{% if r.status not in seen.v %}{% set seen.v = seen.v + [r.status] %}
+      <span><i style="background:{{ TONE_COLOR[tone(r.status)] }}"></i>{{ pair(r.label) }} {{ today_rows|selectattr("status","equalto",r.status)|list|length }}</span>
+      {% endif %}{% endfor %}
     </div>{% endif %}
   </div>
 </section>
@@ -536,8 +574,8 @@ footer p{margin:10px 0 0;max-width:56em}
 {#- ============================== TODAY ============================== #}
 <section class="block reveal" id="today">
   {{ kicker("02", "Check-ins", "签到") }}
-  <div class="sh"><div><h2>{% if is_past %}<span class="en">Check-ins on {{ MON[m|int - 1] }} {{ d|int }}</span><span class="zh">{{ m|int }}月{{ d|int }}日签到</span>{% else %}{{ t("Today's check-ins","今日签到") }}{% endif %}<span class="count">{{ s.ok }}/{{ s.total }}</span></h2>
-    <p>{{ t("Every daily channel you signed up for: what happened, what you gained, balance and streak.","你已注册的每个签到渠道：结果、到手多少、余额和连签天数。") }}{% if is_past %} {{ t("“Missed” means it was due that day and never done.","“漏签”表示当天该签但没签。") }}{% endif %}</p></div></div>
+  <div class="sh"><div><h2>{% if is_past %}<span class="en">Check-ins on {{ MON[m|int - 1] }} {{ d|int }}</span><span class="zh">{{ m|int }}月{{ d|int }}日签到</span>{% else %}{{ t("Today's check-ins","今日签到") }}{% endif %}<span class="count">{{ today_rows|length }} {{ t("channels","个渠道") }}</span></h2>
+    <p>{{ t("Every daily channel you signed up for: what happened, what you gained, balance and streak.","你已注册的每个签到渠道：结果、到手多少、余额和连签天数。") }}{% if is_past %} {{ t("“Missed” means it was due that day and never done.","“漏签”表示当天该签但没签。") }}{% endif %}{% if s.period_open %} {{ t("A monthly claim counts as missed only once its month is over.","每月领取的渠道到月底仍未领才算漏签。") }}{% endif %}</p></div></div>
   {% if today_rows %}
   {% set nr = today_rows|length %}
   <div class="chans hscroll" style="--cols:{{ 3 if nr in (3, 5, 6, 9) else (2 if nr in (1, 2) else 4) }}">
@@ -549,7 +587,7 @@ footer p{margin:10px 0 0;max-width:56em}
         <div style="min-width:0"><div class="cn ell">{{ r.name }}</div><div class="cm ell">{% if r.time %}{{ r.time }} · {% endif %}{% if r.via == "human" %}{{ t("by you","你本人") }} · {% endif %}{{ pair(GROUPS[r.group][:2]) }}</div></div>
         <span class="pill tone-{{ tn }}">{{ pair(r.label) }}</span>
       </div>
-      {% if r.gained %}<div class="big pos">+{{ r.gained|num }}<small>{{ unit(r.unit) }}</small></div>
+      {% if r.gained %}<div class="big pos">+{{ r.gained|num }}<small>{{ unit(r.unit) }}</small></div>{% if r.gained_inferred %}<div class="inf">{{ t("Read from the balance rise (the site shows no amount)","按余额增加推算（站点未单独显示）") }}</div>{% endif %}
       {% elif r.balance is not none %}<div class="big">{{ r.balance|num }}<small>{{ unit(r.unit) }}</small></div>
       {% else %}<div class="big none">—</div>{% endif %}
       {% if (r.gained and r.balance is not none) or r.streak %}
@@ -639,7 +677,7 @@ footer p{margin:10px 0 0;max-width:56em}
             {% elif a.account_status != "active" %}<span class="pill tone-{{ tone(a.account_status) }}">{{ pair(ACCOUNT_LABEL.get(a.account_status, (a.account_status, a.account_status))) }}</span>{% endif %}
             <span class="cd {{ 'hot' if a.days_left is not none and a.days_left <= 2 else ('warm' if ending else 'cool') }}">{{ countdown(a.days_left) if a.expires_date else countdown(none) }}</span>
           </div>
-          <div class="c-spark">{% if a.spark %}<svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-label="balance trend">{% if not a.spark_flat %}<polygon points="3,32 {{ a.spark }} 117,32" fill="url(#fa-area)"/>{% endif %}<polyline points="{{ a.spark }}" fill="none" stroke="url(#fa-spark)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>{% endif %}</div>
+          <div class="c-spark">{% if not a.spark %}<span class="nospark" title="{{ 'one reading so far' if a.spark_n == 1 else 'no balance history' }}">{% if a.spark_n == 1 %}{{ t("New","新") }}{% else %}—{% endif %}</span>{% else %}<svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-label="balance trend">{% if not a.spark_flat %}<polygon points="3,32 {{ a.spark }} 117,32" fill="url(#fa-area)"/>{% endif %}<polyline points="{{ a.spark }}" fill="none" stroke="url(#fa-spark)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>{% endif %}</div>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
         <div class="more">
@@ -675,22 +713,29 @@ footer p{margin:10px 0 0;max-width:56em}
 <section class="block reveal" id="history">
   {{ kicker("05", "Trend", "趋势") }}
   <div class="sh"><div><h2>{{ t("Last 14 days","近 14 天") }}</h2>
-    <p>{% if history.first %}<span class="en">Only days since tracking began are drawn: {{ history.recorded }} day{{ 's' if history.recorded != 1 }} with data so far.</span><span class="zh">只画开始记录之后的日子：目前有 {{ history.recorded }} 天数据。</span>{% else %}{{ t("Fills in as you check in each day.","每天签到后这里会逐渐填满。") }}{% endif %}</p></div>
+    <p>{% if history.first %}<span class="en">What each channel did each day, and what it brought in: {{ history.recorded }} day{{ 's' if history.recorded != 1 }} of data so far.</span><span class="zh">每个渠道每天的结果和到手：目前有 {{ history.recorded }} 天数据。</span>{% else %}{{ t("Fills in as you check in each day.","每天签到后这里会逐渐填满。") }}{% endif %}</p></div>
     {% if history.first %}<span class="since">{{ t("Tracking since","开始记录于") }} {{ history.first }}</span>{% endif %}</div>
   <div class="hist">
     <div class="panel chart">
-      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b>{{ t("Check-ins per day","每日签到") }}</b><span class="dim small">{{ t("done / due","完成 / 应签") }}</span></div>
-      {% if hdays %}
-      {% set peak = (hdays|map(attribute="total")|max) or 1 %}
-      <div class="bars{% if hdays|length > 7 %} many{% endif %}" role="img" aria-label="check-ins per day">
-        {% for dd in hdays %}
-        <div class="bcol{% if loop.last and not is_past %} today{% endif %}" title="{{ dd.date }}: {{ dd.ok }} ok, {{ dd.failed }} failed, {{ dd.other }} other">
-          <div class="bar"><i class="s-ok" style="height:{{ (dd.ok / peak * 100)|round(1) }}%"></i><i class="s-oth" style="height:{{ (dd.other / peak * 100)|round(1) }}%"></i><i class="s-bad" style="height:{{ (dd.failed / peak * 100)|round(1) }}%"></i></div>
-          <div class="bl"><b class="num">{{ dd.ok }}/{{ dd.total }}</b><span class="dl">{{ dd.label }}</span><span class="ds">{{ dd.date[8:]|int }}</span></div>
+      <div class="tlhd"><b>{{ t("Every channel, every day","每个渠道 · 每一天") }}</b><span class="dim small">{{ t("one dot per day · right: gained in 14 days","每天一个点 · 右侧为 14 天到手") }}</span></div>
+      {% set tl = history.timeline %}
+      {% set tf = history.tracked_from if history.tracked_from is not none else 99 %}
+      {% if tl %}
+      <div class="tl" role="img" aria-label="check-ins per channel per day">
+        <div class="tlr tlh"><span class="tn"></span>
+          {% for dd in history.days %}<span class="dh{% if loop.index0 < 7 %} m-hide{% endif %}{% if loop.index0 < tf %} pre{% endif %}{% if loop.index0 == tf %} first{% endif %}{% if loop.last and not is_past %} now{% endif %}">{% if loop.index0 == tf %}<em>{{ t("start","开始") }}</em>{% endif %}{{ dd.date[8:]|int }}</span>{% endfor %}
+          <span class="tg"></span></div>
+        {% for row in tl %}
+        <div class="tlr"><span class="tn ell">{{ row.name }}{% if row.periodic %} <small>{{ t("monthly","每月") }}</small>{% endif %}</span>
+          {% for c in row.cells %}{% set k = loop.index0 %}
+          <span class="dc{% if k < 7 %} m-hide{% endif %}{% if k < tf %} pre{% endif %}{% if loop.last and not is_past %} now{% endif %}" title="{{ c.date }}{% if c.label %} · {{ c.label[1] if lang == 'zh' else c.label[0] }}{% endif %}{% if c.gained %} · +{{ c.gained|num }}{% endif %}">{% if c.status %}<i class="dot {{ 'hollow' if c.status in ('pending','period') else '' }}{{ ' gain' if c.gained else '' }}" style="--c:{{ TONE_COLOR[tone(c.status)] }};--k:{{ k }}"></i>{% else %}<i class="dot none" style="--k:{{ k }}"></i>{% endif %}</span>
+          {% endfor %}
+          <span class="tg">{% if row.gain %}<b class="num">{% if row.gain.inferred %}~{% endif %}+{{ row.gain.amount|num }}</b> <small>{{ unit(row.gain.unit) }}</small>{% if row.gain.usd is not none %}<i class="tu">{{ usd(row.gain.usd) }}</i>{% endif %}{% else %}<span class="dim">—</span>{% endif %}</span>
         </div>
         {% endfor %}
       </div>
-      <div class="legend"><span><i style="background:var(--ok)"></i>{{ t("Done","完成") }}</span><span><i style="background:var(--warn)"></i>{{ t("Needed you / still open","需要你 / 未完成") }}</span><span><i style="background:var(--bad)"></i>{{ t("Failed","失败") }}</span></div>
+      <div class="legend"><span><i style="background:var(--ok)"></i>{{ t("Checked in","已签到") }}</span><span><i style="background:var(--info)"></i>{{ t("Already claimed","今日已领") }}</span><span><i style="background:var(--bad)"></i>{{ t("Failed / missed","失败 / 漏签") }}</span><span><i style="background:var(--warn)"></i>{{ t("Needed you","需要你") }}</span><span><i class="ring" style="border-color:var(--period)"></i>{{ t("Still open","仍可领取") }}</span><span><i class="sm"></i>{{ t("No record","无记录") }}</span></div>
+      {% if history.first %}<div class="tlnote">{% if tf > 0 %}<span class="en">Tracking began {{ history.first }}; earlier days are shaded.</span><span class="zh">{{ history.first }} 开始记录，之前的日子以阴影表示。</span>{% else %}<span class="en">Tracking since {{ history.first }}.</span><span class="zh">{{ history.first }} 开始记录。</span>{% endif %}{% if history.gained|selectattr("inferred")|list %} <span class="en">Amounts marked ~ are read from balance rises.</span><span class="zh">带 ~ 的数量按余额增加推算。</span>{% endif %}</div>{% endif %}
       {% else %}
       <div class="empty" style="margin-top:18px">{{ t("No check-ins recorded yet.","还没有签到记录。") }}</div>
       {% endif %}
@@ -699,10 +744,10 @@ footer p{margin:10px 0 0;max-width:56em}
       <div class="dim small">{{ t("Completion, last 14 days","近 14 天完成率") }}</div>
       <div class="big"><span data-count="{{ history.rate }}">{{ history.rate }}</span><small>%</small></div>
       <div class="dim small" style="margin-top:6px"><span class="en">{{ history.ok }} done of {{ history.expected }} due · {{ history.failed }} failed</span><span class="zh">应签 {{ history.expected }} 次，完成 {{ history.ok }} 次，失败 {{ history.failed }} 次</span></div>
-      {% if history.gained %}<hr>
-      <div class="dim small">{{ t("Gained in 14 days, per channel","14 天各渠道到手") }}</div>
-      <ul class="gl" style="margin-top:6px">{% for g in history.gained %}<li><span class="gn">{{ g.name }}</span><span class="ga" style="font-size:18px">+{{ g.amount|num }}<small>{{ unit(g.unit) }}</small></span><span class="gu">{{ usd(g.usd) if g.usd is not none else "—" }}</span></li>{% endfor %}</ul>
-      {% if history.gained_usd is not none %}<div class="gsum"><span class="muted small">{% if history.gained_usd_complete %}{{ t("Worth together (estimate)","合计估值（估算）") }}{% else %}{{ t("Worth, priced channels only","合计估值（仅含有估值的渠道）") }}{% endif %}</span><b class="num">{{ usd(history.gained_usd) }}</b></div>{% endif %}
+      {% if history.gained_usd is not none %}<hr>
+      <div class="dim small">{% if history.gained_usd_complete %}{{ t("Worth of 14 days' gains (estimate)","14 天到手估值（估算）") }}{% else %}{{ t("Worth, priced channels only","估值（仅含有估值的渠道）") }}{% endif %}</div>
+      <div class="big money">≈$<span data-count="{{ history.gained_usd }}">{{ "%.2f"|format(history.gained_usd) }}</span></div>
+      <div class="dim small" style="margin-top:6px"><span class="en">across {{ history.gained|length }} channel{{ 's' if history.gained|length != 1 }}; each site's credits stay separate</span><span class="zh">来自 {{ history.gained|length }} 个渠道；各站积分不互相相加</span></div>
       {% endif %}
     </div>
   </div>
@@ -852,7 +897,7 @@ footer p{margin:10px 0 0;max-width:56em}
   function bars(box){box.querySelectorAll('.bar i').forEach(function(i){i.style.transform='scaleY(0)';});requestAnimationFrame(function(){requestAnimationFrame(function(){box.querySelectorAll('.bar i').forEach(function(i,k){i.style.transitionDelay=(k*40)+'ms';i.style.transform='scaleY(1)';});});});}
   var reveals=[].slice.call(document.querySelectorAll('.reveal'));
   function show(el){if(el.classList.contains('in'))return;el.classList.add('in');if(reduce)return;
-    el.querySelectorAll('[data-count]').forEach(countUp);if(el.classList.contains('hero'))orbit();if(el.id==='history')bars(el);}
+    el.querySelectorAll('[data-count]').forEach(countUp);if(el.classList.contains('hero'))orbit();}
   if(reduce||!('IntersectionObserver' in window)){reveals.forEach(function(el){el.classList.add('in');});}
   else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:0.06,rootMargin:'0px 0px -5% 0px'});
     reveals.forEach(function(el){io.observe(el);});}
