@@ -108,3 +108,14 @@ def test_list_has_group_cadence_region():
     r = runner.invoke(app, ["list", "--group", "llm-api", "--json"])
     rows = json.loads(r.output)
     assert rows and all(x["group"] == "llm-api" and x["cadence"] and x["region"] for x in rows)
+
+
+def test_rerunning_init_keeps_disabled_channels_off():
+    runner.invoke(app, ["init", "--yes", "--region", "US", "--json"])
+    cfg = cfgmod.load()
+    cfg["channels"]["pixai"]["enabled"] = False
+    cfgmod.save(cfg)
+    runner.invoke(app, ["init", "--yes", "--region", "US", "--json"])
+    assert cfgmod.load()["channels"]["pixai"]["enabled"] is False
+    runner.invoke(app, ["init", "--yes", "--region", "US", "--enable", "pixai", "--json"])
+    assert cfgmod.load()["channels"]["pixai"]["enabled"] is True

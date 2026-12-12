@@ -155,7 +155,11 @@ def init(
         chosen = {o.id for o in elig if o.category == "daily-checkin"}
     else:
         chosen = set(_csv(choice)) & ids
+    explicit = set(_csv(enable)) if enable not in (None, "checkins", "all") else set()
     for cid in chosen:
+        ch = cfg.setdefault("channels", {}).get(cid)
+        if ch is not None and ch.get("enabled") is False and cid not in explicit:
+            continue  # re-running init never turns back on a channel you switched off
         cfgmod.channel(cfg, cid)["enabled"] = True
     p = cfgmod.save(cfg)
     by_cat = {c: [o.id for o in elig if o.category == c] for c in cat.CATEGORIES}
