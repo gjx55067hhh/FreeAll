@@ -2,6 +2,7 @@ id: pixverse
 name: PixVerse
 vendor: PixVerse
 category: daily-checkin
+group: image-video
 tier: B
 what: AI video generator
 what_zh: AI 视频生成

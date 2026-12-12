@@ -2,6 +2,7 @@ id: aws-free-plan-200
 name: AWS Free Plan up to $200
 vendor: Amazon Web Services
 category: one-time
+group: cloud
 tier: S
 what: AWS incl. Bedrock, EC2, Lambda
 what_zh: 亚马逊云（含 Bedrock）

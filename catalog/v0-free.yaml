@@ -2,6 +2,7 @@ id: v0-free
 name: v0 Free
 vendor: Vercel
 category: evergreen
+group: coding
 tier: B
 what: Vercel's AI UI / front-end generator
 what_zh: Vercel AI 前端生成

@@ -2,6 +2,7 @@ id: civitai-blue-buzz
 name: Civitai Blue Buzz
 vendor: Civitai
 category: daily-checkin
+group: image-video
 tier: B
 what: Model hub with an on-site image/video generator
 what_zh: 模型社区 + 在线图片/视频生成

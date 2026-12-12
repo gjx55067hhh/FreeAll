@@ -2,6 +2,7 @@ id: suno-free
 name: Suno Free
 vendor: Suno
 category: evergreen
+group: voice-audio
 tier: B
 what: Leading AI music generator
 what_zh: 顶级 AI 音乐生成

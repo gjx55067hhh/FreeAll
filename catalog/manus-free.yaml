@@ -2,6 +2,7 @@ id: manus-free
 name: Manus Free
 vendor: Manus
 category: evergreen
+group: agents
 tier: B
 what: General-purpose autonomous AI agent
 what_zh: 通用 AI 智能体

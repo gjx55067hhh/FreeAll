@@ -2,6 +2,7 @@ id: google-flow
 name: Google Flow
 vendor: Google
 category: evergreen
+group: image-video
 tier: A
 what: Google's Veo video + Nano Banana image studio
 what_zh: 谷歌 Veo 视频/图片创作

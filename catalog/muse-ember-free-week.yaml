@@ -2,6 +2,7 @@ id: muse-ember-free-week
 name: Meta Muse Ember 1.1 free week
 vendor: Meta
 category: one-time
+group: llm-api
 tier: A
 what: Meta's new 1M-context model, free for a launch week
 what_zh: Meta 新模型 Muse Ember 1.1 限时免费周

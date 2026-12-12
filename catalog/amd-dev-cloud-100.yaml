@@ -2,6 +2,7 @@ id: amd-dev-cloud-100
 name: AMD AI Developer Program credit
 vendor: AMD
 category: one-time
+group: cloud
 tier: A
 what: AMD Instinct GPU cloud for developers
 what_zh: AMD Instinct GPU 云

@@ -2,6 +2,7 @@ id: groq-free
 name: Groq free plan
 vendor: Groq
 category: evergreen
+group: llm-api
 tier: B
 what: Ultra-fast LLM inference API
 what_zh: 超快 LLM 推理 API

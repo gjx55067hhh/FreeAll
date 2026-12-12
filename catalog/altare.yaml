@@ -2,6 +2,7 @@ id: altare
 name: Altare
 vendor: Altare
 category: daily-checkin
+group: cloud
 tier: B
 what: Free always-on cloud containers and app/game-server hosting
 what_zh: 永久免费云主机/容器

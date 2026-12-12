@@ -2,6 +2,7 @@ id: e2b-100
 name: E2B $100
 vendor: E2B
 category: one-time
+group: cloud
 tier: A
 what: Secure cloud sandboxes for AI agents to run code
 what_zh: AI 智能体代码沙箱云

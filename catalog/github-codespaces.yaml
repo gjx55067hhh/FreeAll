@@ -2,6 +2,7 @@ id: github-codespaces
 name: GitHub Codespaces
 vendor: GitHub (Microsoft)
 category: evergreen
+group: dev-tools
 tier: A
 what: Cloud dev environments in the browser
 what_zh: 浏览器里的云端开发机

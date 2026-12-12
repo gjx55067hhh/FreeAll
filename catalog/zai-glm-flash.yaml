@@ -2,6 +2,7 @@ id: zai-glm-flash
 name: Z.ai GLM Flash models
 vendor: Zhipu AI
 category: evergreen
+group: llm-api
 tier: A
 what: Zhipu GLM API (international) with free Flash models
 what_zh: 智谱 GLM 国际版 API（Flash 系列免费）

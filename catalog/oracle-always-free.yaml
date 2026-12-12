@@ -2,6 +2,7 @@ id: oracle-always-free
 name: Oracle Cloud Always Free
 vendor: Oracle
 category: evergreen
+group: cloud
 tier: S
 what: Lifetime free cloud VMs, storage and databases
 what_zh: 永久免费云主机

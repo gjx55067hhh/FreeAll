@@ -2,6 +2,7 @@ id: fortytwo-free
 name: Fortytwo free tier
 vendor: Fortytwo
 category: evergreen
+group: llm-api
 tier: A
 what: OpenAI-compatible LLM API with free :free models
 what_zh: OpenAI 兼容大模型 API（:free 免费模型）

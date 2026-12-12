@@ -2,6 +2,7 @@ id: kaggle-gpu
 name: Kaggle Notebooks GPU
 vendor: Google
 category: evergreen
+group: cloud
 tier: S
 what: Free GPU/TPU Jupyter notebooks
 what_zh: 免费 GPU/TPU 云笔记本

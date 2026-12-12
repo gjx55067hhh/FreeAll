@@ -2,6 +2,7 @@ id: krea-free
 name: Krea Free
 vendor: Krea
 category: evergreen
+group: image-video
 tier: B
 what: Real-time AI image and video generator
 what_zh: 实时 AI 图片/视频生成

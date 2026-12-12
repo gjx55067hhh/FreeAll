@@ -2,6 +2,7 @@ id: gemini-api-free
 name: Gemini API free tier
 vendor: Google
 category: evergreen
+group: llm-api
 tier: S
 what: Google's Gemini models via AI Studio API key
 what_zh: 谷歌 Gemini 大模型 API 免费档

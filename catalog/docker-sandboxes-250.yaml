@@ -2,6 +2,7 @@ id: docker-sandboxes-250
 name: Docker Sandboxes $250
 vendor: Docker
 category: one-time
+group: cloud
 tier: S
 what: Cloud microVM sandboxes for coding agents
 what_zh: Docker 编程智能体云沙箱

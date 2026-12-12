@@ -2,6 +2,7 @@ id: voyage-ai-tokens
 name: Voyage AI free tokens
 vendor: Voyage AI (MongoDB)
 category: one-time
+group: search-data
 tier: A
 what: Top-ranked embedding and rerank models
 what_zh: 顶级向量/重排模型 API

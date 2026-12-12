@@ -2,6 +2,7 @@ id: volcengine-ark
 name: Volcengine Ark new-user quota
 vendor: ByteDance Volcengine
 category: one-time
+group: llm-api
 tier: A
 what: ByteDance Doubao model API platform
 what_zh: 火山方舟（豆包大模型 API）

@@ -2,6 +2,7 @@ id: elevenlabs-free
 name: ElevenLabs Free
 vendor: ElevenLabs
 category: evergreen
+group: voice-audio
 tier: B
 what: Leading AI voice, TTS, dubbing and music platform
 what_zh: 顶级 AI 配音/语音/音乐

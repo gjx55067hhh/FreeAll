@@ -2,6 +2,7 @@ id: cloud9-jetbrains-codes
 name: Cloud9 x JetBrains hackathon codes
 vendor: JetBrains / Devpost
 category: one-time
+group: events
 tier: A
 what: Online hackathon; every registrant gets JetBrains licences
 what_zh: 线上黑客松，报名即送 JetBrains 授权

@@ -2,6 +2,7 @@ id: runway-welcome
 name: Runway welcome credits
 vendor: Runway
 category: one-time
+group: image-video
 tier: B
 what: Leading AI video generation suite (Gen-4)
 what_zh: 顶级 AI 视频（Gen 系列）

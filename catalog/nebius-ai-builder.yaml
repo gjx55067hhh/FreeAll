@@ -2,6 +2,7 @@ id: nebius-ai-builder
 name: Nebius AI Builder Program
 vendor: Nebius
 category: one-time
+group: llm-api
 tier: A
 what: Open-model inference API and GPU cloud
 what_zh: 开源模型推理/GPU 云

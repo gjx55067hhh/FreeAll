@@ -2,6 +2,7 @@ id: heygen-free
 name: HeyGen Free plan
 vendor: HeyGen
 category: evergreen
+group: image-video
 tier: B
 what: AI avatar and talking-head video generator
 what_zh: AI 数字人视频生成

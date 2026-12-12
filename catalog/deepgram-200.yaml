@@ -2,6 +2,7 @@ id: deepgram-200
 name: Deepgram $200
 vendor: Deepgram
 category: one-time
+group: voice-audio
 tier: S
 what: Speech-to-text, TTS and voice-agent API
 what_zh: 语音转文字/TTS/语音智能体 API

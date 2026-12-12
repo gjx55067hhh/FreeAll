@@ -2,6 +2,7 @@ id: jetbrains-noncommercial
 name: JetBrains IDEs non-commercial
 vendor: JetBrains
 category: evergreen
+group: dev-tools
 tier: S
 what: 'Professional IDEs: WebStorm, Rider, CLion, RustRover, DataGrip...'
 what_zh: JetBrains 全家 IDE 非商用免费

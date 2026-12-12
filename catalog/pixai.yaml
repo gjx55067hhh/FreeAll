@@ -2,6 +2,7 @@ id: pixai
 name: PixAI
 vendor: PixAI
 category: daily-checkin
+group: image-video
 tier: B
 what: Anime-style AI image generator
 what_zh: 二次元 AI 绘图

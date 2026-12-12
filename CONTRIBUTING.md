@@ -7,12 +7,17 @@ Thanks for helping! The catalog is only as good as what goes into it, so the bar
 An offer gets in only if **all** of these are true:
 
 1. **Official and public.** It's announced on the vendor's own site, docs or official channel, and anyone eligible can claim it. No leaked codes, referral farming, resellers or "DM me" deals.
-2. **High value.** It comes from a leading or well-known product, **or** it's worth roughly ≥ $10/month (≥ $50 one-time).
-   We skip small, unknown vendors even when the numbers look big.
+2. **High value.** It's worth roughly ≥ $10/month (≥ $50 one-time), **or** it comes from a category-leading product
+   and gives real recurring value (≥ ~$3/month, or a one-time grant ≥ ~$10). We skip small, unknown vendors even
+   when the numbers look big, and trivial grants from big names.
 3. **Claimable by an individual.** No company registration needed. Student-only, invite-only and prize-only items stay out.
 4. **Not crypto.** No airdrops, tokens or wallets.
 
-Tiers: **S** ≥ $50/mo or ≥ $200 one-time, or category-defining · **A** ≥ $10/mo or ≥ $50 one-time · **B** leading product, smaller value.
+Tiers: **S** ≥ $50/mo or ≥ $200 one-time, or category-defining · **A** ≥ $10/mo or ≥ $50 one-time · **B** category-leading product with real recurring value.
+
+Every offer also gets a product `group`: `llm-api`, `image-video`, `voice-audio`, `coding` (coding agents & app
+builders), `agents` (AI agents & assistants), `cloud` (cloud, compute & hosting), `dev-tools`, `events` (hackathon &
+event credits) or `search-data`. The report and README tables are organized by it.
 
 ## Red lines (PRs that cross them are closed)
 
@@ -25,7 +30,7 @@ Tiers: **S** ≥ $50/mo or ≥ $200 one-time, or category-defining · **A** ≥ 
 ## Adding an offer
 
 1. Copy an existing file in `catalog/` to `catalog/<id>.yaml` (lowercase, hyphenated). Fill in every field,
-   especially `requirements`, `regions`, `source_url` (the official page), `verified` (today) and `expires`.
+   especially `group`, `requirements`, `regions`, `source_url` (the official page), `verified` (today) and `expires`.
 2. Add `sop/<id>.md` with the steps. Mark human-only steps clearly.
 3. Run:
    ```bash

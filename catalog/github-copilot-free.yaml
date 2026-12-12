@@ -2,6 +2,7 @@ id: github-copilot-free
 name: GitHub Copilot Free
 vendor: GitHub (Microsoft)
 category: evergreen
+group: coding
 tier: A
 what: AI pair programmer in VS Code, JetBrains and GitHub
 what_zh: GitHub 官方 AI 写代码助手

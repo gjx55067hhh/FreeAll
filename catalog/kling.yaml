@@ -2,6 +2,7 @@ id: kling
 name: Kling AI
 vendor: Kuaishou
 category: daily-checkin
+group: image-video
 tier: B
 what: Kuaishou's AI video and image generator
 what_zh: 快手可灵 AI 视频/图片

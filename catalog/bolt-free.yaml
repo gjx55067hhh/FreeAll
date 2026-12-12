@@ -2,6 +2,7 @@ id: bolt-free
 name: Bolt.new Free
 vendor: StackBlitz
 category: evergreen
+group: coding
 tier: B
 what: Chat-to-app full-stack builder in the browser
 what_zh: 浏览器里对话生成全栈 App

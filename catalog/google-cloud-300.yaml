@@ -2,6 +2,7 @@ id: google-cloud-300
 name: Google Cloud $300 trial
 vendor: Google
 category: one-time
+group: cloud
 tier: S
 what: Google Cloud incl. Vertex AI / Gemini
 what_zh: 谷歌云（含 Vertex AI / Gemini）

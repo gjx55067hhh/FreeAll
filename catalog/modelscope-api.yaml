@@ -2,6 +2,7 @@ id: modelscope-api
 name: ModelScope API-Inference
 vendor: Alibaba ModelScope
 category: evergreen
+group: llm-api
 tier: A
 what: Free OpenAI-compatible API for Qwen, DeepSeek, GLM, Kimi...
 what_zh: 魔搭社区免费模型推理 API

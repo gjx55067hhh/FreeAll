@@ -2,6 +2,7 @@ id: nvidia-nim-free
 name: NVIDIA NIM free endpoints
 vendor: NVIDIA
 category: evergreen
+group: llm-api
 tier: A
 what: OpenAI-compatible hosted endpoints for top open models
 what_zh: NVIDIA 托管开源模型 API（免费端点）

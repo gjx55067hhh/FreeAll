@@ -2,6 +2,7 @@ id: openrouter-free
 name: OpenRouter free models
 vendor: OpenRouter
 category: evergreen
+group: llm-api
 tier: A
 what: One API for hundreds of LLMs, incl. ':free' variants
 what_zh: 统一的大模型路由 API（含免费模型）

@@ -2,6 +2,7 @@ id: genspark
 name: Genspark
 vendor: Genspark
 category: daily-checkin
+group: agents
 tier: B
 what: AI super-agent workspace (research, slides, sheets)
 what_zh: AI 超级智能体工作台
