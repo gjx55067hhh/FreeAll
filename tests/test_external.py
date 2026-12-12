@@ -167,14 +167,17 @@ def test_report_shows_held_items_ending_soon_and_counts_only_todays_work():
     ext.record(state, cat.get("kling"), "ok", at="2026-12-01T10:00:00+08:00")  # monthly, done this month
     ctx = report.build_context(cfg, state, now=now)
     assert [u["id"] for u in ctx["use_soon"]] == ["deepgram-200"] and ctx["use_soon"][0]["days"] == 8
-    assert ctx["summary"]["total"] == 1 and ctx["summary"]["pending"] == ["pixai"]
+    assert ctx["summary"]["total"] == 1 and ctx["summary"]["pending"] == ["PixAI"]
+    ext.track(state, cfg, cat.get("e2b-100"), account_status="needs_user", note="Verify a card")
+    assert report.build_context(cfg, state, now=now)["summary"]["attention"] == 1
     html = report.render(ctx)
     assert "me@example.com" in html and "Use it before it ends" in html
 
 
 def test_report_out_directory_writes_dated_and_latest(tmp_path):
-    out = j(runner.invoke(app, ["report", "--out", str(tmp_path / "rep"), "--json"]))
+    out = j(runner.invoke(app, ["report", "--out", str(tmp_path / "rep"), "--lang", "zh", "--json"]))
     assert out["path"].endswith(".html") and (tmp_path / "rep" / "latest.html").exists()
+    assert 'data-lang="zh"' in (tmp_path / "rep" / "latest.html").read_text(encoding="utf-8")
 
 
 def test_timezone_decides_today(monkeypatch):

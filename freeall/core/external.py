@@ -219,7 +219,7 @@ def plan(
                 "due": d.due,
                 "reason": d.reason,
                 "next_at": d.next_at.isoformat(timespec="minutes") if d.next_at else None,
-                "url": getattr(ad, "checkin_url", "") or getattr(ad, "DAILY_URL", "") or o.url,
+                "url": chs.get("where") or getattr(ad, "checkin_url", "") or o.url,
                 "cadence": chk.get("cadence", "daily"),
                 "reset": chk.get("reset"),
                 "cooldown_hours": chk.get("cooldown_hours"),

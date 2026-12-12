@@ -14,6 +14,7 @@ class Altare(Adapter):
     id = "altare"
     kind = "stub"
     selectors_verified = True  # nothing to verify: no automation
+    checkin_url = DAILY_URL  # where the human claims; shown by `freeall plan`
 
     def checkin(self, ctx: Context) -> Result:
         return Result("reminder", f"Open {DAILY_URL} and press the daily claim yourself (automation is not allowed).")

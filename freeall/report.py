@@ -105,7 +105,7 @@ def build_context(
     summary = {
         "ok": sum(1 for r in today_rows if r["status"] in {"ok", "already"}),
         "total": len(todays),
-        "pending": sorted(todays - {r["id"] for r in today_rows}),
+        "pending": sorted(by_id[c].name for c in todays - {r["id"] for r in today_rows}),
         "failed": sum(1 for r in today_rows if r["status"] in {"failed", "login_expired"}),
         "human": sum(1 for r in today_rows if r["status"] in {"needs_human", "reminder"}),
         "gained": dict(gained),
@@ -183,6 +183,10 @@ def build_context(
         for t in state.get("todos", [])
         if not t.get("done")
     ]
+    # anything that needs the user: failed or human check-ins today, plus open to-dos on other channels
+    attention = {r["id"] for r in today_rows if r["status"] in {"failed", "login_expired", "needs_human", "reminder"}}
+    attention |= {t["channel"] for t in human}
+    summary["attention"] = len(attention)
     fresh_cut = today - dt.timedelta(days=14)
     soon = {e["id"] for e in expiring}
     new = [
@@ -237,6 +241,7 @@ def build_context(
         "schedule": {"time": cfg["schedule"]["time"], "installed": cfg["schedule"].get("installed")},
         "catalog_count": len([o for o in offers if not o.is_expired(today)]),
         "eligible_count": len(elig),
+        "lang": None,  # default page language (en / zh); None = follow the browser
         "serve": None,  # filled by `freeall serve`: {"token": ..., "endpoint": ...}
     }
 
@@ -257,7 +262,12 @@ def render(context: dict[str, Any]) -> str:
     return tpl.render(
         **context,
         context_json=json.dumps(
-            {"settings": context["settings"], "time": context["schedule"]["time"], "serve": context["serve"]},
+            {
+                "settings": context["settings"],
+                "time": context["schedule"]["time"],
+                "serve": context["serve"],
+                "lang": context.get("lang"),
+            },
             ensure_ascii=False,
         ),
     )

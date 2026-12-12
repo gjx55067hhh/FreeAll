@@ -541,6 +541,7 @@ def report_cmd(
         None, "--out", help="Output HTML file, or a directory (gets report-<date>.html + latest.html)."
     ),
     png: Path | None = typer.Option(None, "--png", help="Also save a full-page PNG (needs Playwright)."),
+    lang: str | None = typer.Option(None, "--lang", help="Default language of the page: en | zh (viewer can switch)."),
     demo: bool = typer.Option(False, "--demo", help="Render with fake demo data."),
     open_: bool = typer.Option(False, "--open", help="Open in the browser."),
     as_json: bool = typer.Option(False, "--json"),
@@ -552,6 +553,10 @@ def report_cmd(
     else:
         cfg, state = cfgmod.load(), st.load()
         ctx = report.build_context(cfg, state)
+    if lang:
+        if lang not in {"en", "zh"}:
+            raise typer.BadParameter("--lang must be en or zh")
+        ctx["lang"] = lang
     p = report.write(ctx, out)
     shot = None
     if png is not None:

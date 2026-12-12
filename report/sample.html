@@ -45,7 +45,9 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:la
 .asset.bad{border-color:var(--bad)}
 .todo{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.todo:last-child{border-bottom:0}
 .dot{width:8px;height:8px;border-radius:50%;margin-top:8px;flex:none}.d-bad{background:var(--bad)}.d-warn{background:var(--warn)}.d-new{background:var(--accent)}
-.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.note{font-size:12.5px}
+.as-pending{background:var(--line);color:var(--muted)}.as-needs_user,.as-blocked{background:var(--warn-soft);color:var(--warn)}.as-expired,.as-closed{background:var(--line);color:var(--muted)}
 h3{font-size:13px;color:var(--muted);margin:4px 0 4px;text-transform:uppercase;letter-spacing:.04em}
 .set{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
 .set:last-child{border-bottom:0}
@@ -80,7 +82,7 @@ td.hide-sm,th.hide-sm{display:none}}
   <div class="stat"><b>4/6</b><span><span class="en">check-ins done today</span><span class="zh">今日签到完成</span></span></div>
   <div class="stat"><b>+18,100</b>
     <span><span class="en">gained today</span><span class="zh">今日新增</span> (credits)</span></div>
-  <div class="stat"><b>2</b><span><span class="en">need attention</span><span class="zh">需要处理</span></span></div>
+  <div class="stat"><b>3</b><span><span class="en">need attention</span><span class="zh">需要处理</span></span></div>
   <div class="stat"><b>2</b><span><span class="en">best streak (days)</span><span class="zh">最长连签（天）</span></span></div>
 </div>
 
@@ -121,87 +123,131 @@ td.hide-sm,th.hide-sm{display:none}}
   <td class="num">—</td><td class="hide-sm muted">Daily Login already Claimed</td></tr>
   </tbody></table>
   
+  
 </section>
 
 <section id="assets">
-  <h2><span class="en">My assets</span><span class="zh">我的资产</span> <small>11 <span class="en">channels</span><span class="zh">个渠道</span></small></h2>
+  <h2><span class="en">My assets</span><span class="zh">我的资产</span> <small>11 <span class="en">held</span><span class="zh">项</span></small></h2>
+  
+  <h3><span class="en">One-time claims</span><span class="zh">一次性领取</span> <span class="muted">· 1</span></h3>
   <div class="grid">
   
   <div class="asset">
-    <div><span class="tier tS">S</span><a href="https://console.deepgram.com/signup" target="_blank" rel="noopener"><b>Deepgram $200</b></a></div>
+    <div><span class="tier tS">S</span><a href="https://console.deepgram.com/signup" target="_blank" rel="noopener"><b>Deepgram $200</b></a>
+      </div>
     <div class="bal">200 <small>USD</small></div>
     <div class="muted"><span class="en">Speech-to-text, TTS and voice-agent API</span><span class="zh">语音转文字/TTS/语音智能体 API</span></div>
-    <div class="muted"><span class="en">Value</span><span class="zh">价值</span> $200</div>
+    
+    
+    <div class="muted">$200</div>
+  </div>
   </div>
   
+  <h3><span class="en">Daily check-ins</span><span class="zh">每日签到</span> <span class="muted">· 6</span></h3>
+  <div class="grid">
+  
   <div class="asset">
-    <div><span class="tier tB">B</span><a href="https://altare.gg" target="_blank" rel="noopener"><b>Altare</b></a></div>
+    <div><span class="tier tB">B</span><a href="https://altare.gg" target="_blank" rel="noopener"><b>Altare</b></a>
+      </div>
     <div class="bal">58.67 <small>Bolts</small></div>
     <div class="muted"><span class="en">Free always-on cloud containers and app/game-server hosting</span><span class="zh">永久免费云主机/容器</span></div>
-    <div class="muted"><span class="en">Value</span><span class="zh">价值</span> ≈$4/mo</div>
+    
+    
+    <div class="muted">≈$4/mo</div>
   </div>
   
   <div class="asset">
-    <div><span class="tier tB">B</span><a href="https://dreamina.capcut.com" target="_blank" rel="noopener"><b>Dreamina</b></a></div>
+    <div><span class="tier tB">B</span><a href="https://dreamina.capcut.com" target="_blank" rel="noopener"><b>Dreamina</b></a>
+      </div>
     <div class="bal">120 <small>credits</small></div>
     <div class="muted"><span class="en">CapCut&#39;s AI image and video generator (international Jimeng)</span><span class="zh">剪映国际版 AI 图片/视频（海外即梦）</span></div>
-    <div class="muted"><span class="en">Value</span><span class="zh">价值</span> ≈$8/mo</div>
+    
+    
+    <div class="muted">≈$8/mo</div>
   </div>
   
   <div class="asset">
-    <div><span class="tier tB">B</span><a href="https://www.genspark.ai" target="_blank" rel="noopener"><b>Genspark</b></a></div>
+    <div><span class="tier tB">B</span><a href="https://www.genspark.ai" target="_blank" rel="noopener"><b>Genspark</b></a>
+      </div>
     <div class="bal">300 <small>credits</small></div>
     <div class="muted"><span class="en">AI super-agent workspace (research, slides, sheets)</span><span class="zh">AI 超级智能体工作台</span></div>
-    <div class="muted"><span class="en">Expires</span><span class="zh">到期</span>: 24 h after grant · <span class="en">Value</span><span class="zh">价值</span> ≈$7.5/mo</div>
+    
+    
+    <div class="muted"><span class="en">Ends</span><span class="zh">到期</span>: 24 h after grant · <span class="en">as of</span><span class="zh">更新于</span> 12-12 09:12 · ≈$7.5/mo</div>
   </div>
   
   <div class="asset bad">
-    <div><span class="tier tB">B</span><a href="https://kling.ai" target="_blank" rel="noopener"><b>Kling AI</b></a></div>
+    <div><span class="tier tB">B</span><a href="https://kling.ai" target="_blank" rel="noopener"><b>Kling AI</b></a>
+      </div>
     <div class="bal"><span class="pill s-login_expired"><span class="en">Login expired</span><span class="zh">登录失效</span></span></div>
     <div class="muted"><span class="en">Kuaishou&#39;s AI video and image generator</span><span class="zh">快手可灵 AI 视频/图片</span></div>
-    <div class="muted"><span class="en">Value</span><span class="zh">价值</span> ≈$3/mo</div>
+    
+    
+    <div class="muted">≈$3/mo</div>
   </div>
   
   <div class="asset">
-    <div><span class="tier tB">B</span><a href="https://pixai.art" target="_blank" rel="noopener"><b>PixAI</b></a></div>
+    <div><span class="tier tB">B</span><a href="https://pixai.art" target="_blank" rel="noopener"><b>PixAI</b></a>
+      </div>
     <div class="bal">33,000 <small>credits</small></div>
     <div class="muted"><span class="en">Anime-style AI image generator</span><span class="zh">二次元 AI 绘图</span></div>
-    <div class="muted"><span class="en">Value</span><span class="zh">价值</span> ≈$7/mo</div>
+    
+    
+    <div class="muted"><span class="en">as of</span><span class="zh">更新于</span> 12-12 09:12 · ≈$7/mo</div>
   </div>
   
   <div class="asset">
-    <div><span class="tier tB">B</span><a href="https://app.pixverse.ai" target="_blank" rel="noopener"><b>PixVerse</b></a></div>
+    <div><span class="tier tB">B</span><a href="https://app.pixverse.ai" target="_blank" rel="noopener"><b>PixVerse</b></a>
+      </div>
     <div class="bal">60 <small>credits</small></div>
     <div class="muted"><span class="en">AI video generator</span><span class="zh">AI 视频生成</span></div>
-    <div class="muted"><span class="en">Expires</span><span class="zh">到期</span>: end of day · <span class="en">Value</span><span class="zh">价值</span> ≈$5/mo</div>
+    
+    
+    <div class="muted"><span class="en">Ends</span><span class="zh">到期</span>: end of day · <span class="en">as of</span><span class="zh">更新于</span> 12-12 09:12 · ≈$5/mo</div>
+  </div>
   </div>
   
+  <h3><span class="en">Evergreen free tiers</span><span class="zh">长期免费额度</span> <span class="muted">· 4</span></h3>
+  <div class="grid">
+  
   <div class="asset">
-    <div><span class="tier tA">A</span><a href="https://dash.cloudflare.com" target="_blank" rel="noopener"><b>Cloudflare Workers AI</b></a></div>
+    <div><span class="tier tA">A</span><a href="https://dash.cloudflare.com" target="_blank" rel="noopener"><b>Cloudflare Workers AI</b></a>
+      </div>
     <div class="bal">10,000 <small>Neurons/day</small></div>
     <div class="muted"><span class="en">Serverless AI inference API at the edge</span><span class="zh">Cloudflare 无服务器 AI 推理 API</span></div>
-    <div class="muted"><span class="en">Value</span><span class="zh">价值</span> ≈$10/mo</div>
+    
+    
+    <div class="muted">≈$10/mo</div>
   </div>
   
   <div class="asset">
-    <div><span class="tier tA">A</span><a href="https://github.com/features/copilot/plans" target="_blank" rel="noopener"><b>GitHub Copilot Free</b></a></div>
+    <div><span class="tier tA">A</span><a href="https://github.com/features/copilot/plans" target="_blank" rel="noopener"><b>GitHub Copilot Free</b></a>
+      </div>
     <div class="bal">2,000 <small>completions/mo</small></div>
     <div class="muted"><span class="en">AI pair programmer in VS Code, JetBrains and GitHub</span><span class="zh">GitHub 官方 AI 写代码助手</span></div>
-    <div class="muted"><span class="en">Value</span><span class="zh">价值</span> $10/mo</div>
+    
+    
+    <div class="muted">$10/mo</div>
   </div>
   
   <div class="asset">
-    <div><span class="tier tA">A</span><a href="https://openrouter.ai/models?max_price=0" target="_blank" rel="noopener"><b>OpenRouter free models</b></a></div>
+    <div><span class="tier tA">A</span><a href="https://openrouter.ai/models?max_price=0" target="_blank" rel="noopener"><b>OpenRouter free models</b></a>
+      </div>
     <div class="bal">50 <small>free req/day</small></div>
     <div class="muted"><span class="en">One API for hundreds of LLMs, incl. &#39;:free&#39; variants</span><span class="zh">统一的大模型路由 API（含免费模型）</span></div>
-    <div class="muted"><span class="en">Value</span><span class="zh">价值</span> ≈$10/mo</div>
+    
+    
+    <div class="muted">≈$10/mo</div>
   </div>
   
   <div class="asset">
-    <div><span class="tier tB">B</span><a href="https://manus.im" target="_blank" rel="noopener"><b>Manus Free</b></a></div>
+    <div><span class="tier tB">B</span><a href="https://manus.im" target="_blank" rel="noopener"><b>Manus Free</b></a>
+      </div>
     <div class="bal">300 <small>credits/day</small></div>
     <div class="muted"><span class="en">General-purpose autonomous AI agent</span><span class="zh">通用 AI 智能体</span></div>
-    <div class="muted"><span class="en">Value</span><span class="zh">价值</span> ≈$7.5/mo</div>
+    
+    
+    <div class="muted">≈$7.5/mo</div>
   </div>
   </div>
   
@@ -214,9 +260,11 @@ td.hide-sm,th.hide-sm{display:none}}
       <div class="todo"><span class="dot d-bad"></span><div><b>Kling AI</b><div class="muted">Session expired: run `freeall login kling`</div></div></div>
       <div class="todo"><span class="dot d-bad"></span><div><b>E2B $100</b><div class="muted">Add and verify your payment card to unlock the credit</div></div></div>
       </div>
-    <div><h3><span class="en">Expiring soon</span><span class="zh">即将截止</span></h3>
+    <div><h3><span class="en">Use it before it ends</span><span class="zh">你手里快到期的</span></h3>
+      <div class="empty"><span class="en">Nothing you hold ends in the next 3 weeks.</span><span class="zh">未来 3 周没有到期的。</span></div></div>
+    <div><h3><span class="en">Claim before it closes</span><span class="zh">快截止、还没领</span></h3>
       <div class="todo"><span class="dot d-warn"></span><div><a href="https://openrouter.ai/meta/muse-ember-1.1:free" target="_blank" rel="noopener"><b>Meta Muse Ember 1.1 free week</b></a>
-      <div class="muted"><span class="en">$0 calls on OpenRouter (meta/muse-ember-1.1:free) and Meta API during launch week</span><span class="zh">上线周内 OpenRouter / Meta API 免费调用</span></div><div class="muted"><b>3</b> <span class="en">days left</span><span class="zh">天后截止</span> (2026-12-15)</div></div></div>
+      <div class="muted"><span class="en">$0 calls on OpenRouter (meta/muse-ember-1.1:free) and Meta API during launch week</span><span class="zh">上线周内 OpenRouter / Meta API 免费调用</span></div><div class="muted"><b>2</b> <span class="en">days left</span><span class="zh">天后截止</span> (2026-12-14)</div></div></div>
       </div>
     <div><h3><span class="en">New offers for you</span><span class="zh">适合你的新福利</span></h3>
       <div class="todo"><span class="dot d-new"></span><div><span class="tier tS">S</span><a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener"><b>Gemini API free tier</b></a>
@@ -227,14 +275,14 @@ td.hide-sm,th.hide-sm{display:none}}
       <div class="muted"><span class="en">About 30 GPU-hours per week (P100/T4) plus TPU quota in Kaggle Notebooks</span><span class="zh">每周约 30 小时免费 GPU（P100/T4）+ TPU 配额</span></div><div class="muted">≈$40/mo · <code>freeall claim kaggle-gpu</code></div></div></div>
       <div class="todo"><span class="dot d-new"></span><div><span class="tier tA">A</span><a href="https://cloud9.devpost.com" target="_blank" rel="noopener"><b>Cloud9 x JetBrains hackathon codes</b></a>
       <div class="muted"><span class="en">1 All Products Pack code + 1 AI Ultimate code (2 months each) per registrant, while supplies last</span><span class="zh">每位报名者 All Products Pack + AI Ultimate 各 2 个月（送完即止）</span></div><div class="muted">≈$120 · <code>freeall claim cloud9-jetbrains-codes</code></div></div></div>
+      <div class="todo"><span class="dot d-new"></span><div><span class="tier tA">A</span><a href="https://platform.fortytwo.network" target="_blank" rel="noopener"><b>Fortytwo free tier</b></a>
+      <div class="muted"><span class="en">Free tier on :free models: 3M input + 1M output tokens per day, 10 RPM / 250 requests per hour, no card</span><span class="zh">免费档：每天 300 万输入 + 100 万输出 token，10 RPM / 每小时 250 次，无需绑卡</span></div><div class="muted">≈$15/mo · <code>freeall claim fortytwo-free</code></div></div></div>
       <div class="todo"><span class="dot d-new"></span><div><span class="tier tA">A</span><a href="https://github.com/codespaces" target="_blank" rel="noopener"><b>GitHub Codespaces</b></a>
       <div class="muted"><span class="en">120 core-hours (60 h on 2-core) and 15 GB storage per month for personal accounts</span><span class="zh">个人账号每月 120 核时（2 核机器 60 小时）+ 15GB 存储</span></div><div class="muted">≈$12/mo · <code>freeall claim github-codespaces</code></div></div></div>
       <div class="todo"><span class="dot d-new"></span><div><span class="tier tA">A</span><a href="https://flow.google.com" target="_blank" rel="noopener"><b>Google Flow</b></a>
       <div class="muted"><span class="en">50 credits per day (about 5 Veo 3.1 Lite clips), no rollover</span><span class="zh">每天 50 积分（约 5 条 Veo 3.1 Lite 视频），不累积</span></div><div class="muted">≈$15/mo · <code>freeall claim google-flow</code></div></div></div>
       <div class="todo"><span class="dot d-new"></span><div><span class="tier tA">A</span><a href="https://build.nvidia.com" target="_blank" rel="noopener"><b>NVIDIA NIM free endpoints</b></a>
       <div class="muted"><span class="en">Dozens of &#39;Free Endpoint&#39; models (Kimi, GLM, Nemotron...) at ~40 RPM for prototyping, no token billing</span><span class="zh">数十个免费端点模型（Kimi/GLM/Nemotron 等），约 40 RPM，原型开发不计 token</span></div><div class="muted">≈$20/mo · <code>freeall claim nvidia-nim-free</code></div></div></div>
-      <div class="todo"><span class="dot d-new"></span><div><span class="tier tA">A</span><a href="https://dash.voyageai.com" target="_blank" rel="noopener"><b>Voyage AI free tokens</b></a>
-      <div class="muted"><span class="en">First 200M tokens free per model (voyage-4 family, code, rerank, multimodal)</span><span class="zh">每个模型前 2 亿 token 免费</span></div><div class="muted">≈$100 · <code>freeall claim voyage-ai-tokens</code></div></div></div>
       </div>
   </div>
 </section>
@@ -251,6 +299,13 @@ td.hide-sm,th.hide-sm{display:none}}
     </div></div>
     <input type="time" class="c-time" value="" title="per-channel time (optional)">
     <label class="sw"><input type="checkbox" class="c-on" checked ><i></i></label>
+  </div>
+  
+  <div class="set" data-id="civitai-blue-buzz"><div><b>Civitai Blue Buzz</b>
+    <div class="muted"><span class="en">Resets</span><span class="zh">重置</span> 00:00 UTC
+    </div></div>
+    <input type="time" class="c-time" value="" title="per-channel time (optional)">
+    <label class="sw"><input type="checkbox" class="c-on"  ><i></i></label>
   </div>
   
   <div class="set" data-id="dreamina"><div><b>Dreamina</b>
@@ -295,17 +350,17 @@ td.hide-sm,th.hide-sm{display:none}}
   <pre id="snippet"></pre>
 </section>
 
-<footer><span class="en">Catalog</span><span class="zh">目录</span>: 43 <span class="en">active offers</span><span class="zh">项有效福利</span> · 31 <span class="en">eligible for you</span><span class="zh">项适合你</span> ·
+<footer><span class="en">Catalog</span><span class="zh">目录</span>: 46 <span class="en">active offers</span><span class="zh">项有效福利</span> · 34 <span class="en">eligible for you</span><span class="zh">项适合你</span> ·
 <span class="en">Official public offers only. One person, one account. Phone, card, ID and captcha are always done by you.</span><span class="zh">只收录官方公开福利；一人一号；手机、银行卡、实名、验证码一律由你本人完成。</span>
 <br><span class="en">Everything in this report stays on your machine.</span><span class="zh">本报告所有数据都只在你本机。</span></footer>
 </div>
-<script id="ctx" type="application/json">{"settings": [{"id": "altare", "name": "Altare", "enabled": true, "time": "", "eligible": true, "tos": "forbidden", "cadence": "daily", "cooldown": null, "reset": "00:00 UTC"}, {"id": "dreamina", "name": "Dreamina", "enabled": true, "time": "14:10", "eligible": true, "tos": "unknown", "cadence": "cooldown", "cooldown": 24, "reset": ""}, {"id": "genspark", "name": "Genspark", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "daily", "cooldown": null, "reset": "24h rolling"}, {"id": "kling", "name": "Kling AI", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "monthly", "cooldown": null, "reset": "1st of month"}, {"id": "pixai", "name": "PixAI", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "daily", "cooldown": null, "reset": "00:00 UTC"}, {"id": "pixverse", "name": "PixVerse", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "daily", "cooldown": null, "reset": "00:00 UTC"}], "time": "09:10", "serve": null}</script>
+<script id="ctx" type="application/json">{"settings": [{"id": "altare", "name": "Altare", "enabled": true, "time": "", "eligible": true, "tos": "forbidden", "cadence": "daily", "cooldown": null, "reset": "00:00 UTC"}, {"id": "civitai-blue-buzz", "name": "Civitai Blue Buzz", "enabled": false, "time": "", "eligible": true, "tos": "unknown", "cadence": "daily", "cooldown": null, "reset": "00:00 UTC"}, {"id": "dreamina", "name": "Dreamina", "enabled": true, "time": "14:10", "eligible": true, "tos": "unknown", "cadence": "cooldown", "cooldown": 24, "reset": ""}, {"id": "genspark", "name": "Genspark", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "daily", "cooldown": null, "reset": "24h rolling"}, {"id": "kling", "name": "Kling AI", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "monthly", "cooldown": null, "reset": "1st of month"}, {"id": "pixai", "name": "PixAI", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "daily", "cooldown": null, "reset": "00:00 UTC"}, {"id": "pixverse", "name": "PixVerse", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "daily", "cooldown": null, "reset": "00:00 UTC"}], "time": "09:10", "serve": null, "lang": null}</script>
 <script>
 (function(){
   var ctx = JSON.parse(document.getElementById('ctx').textContent);
   var root = document.documentElement;
   var saved = null; try { saved = localStorage.getItem('freeall-lang'); } catch(e) {}
-  var lang = saved || ((navigator.language||'').toLowerCase().indexOf('zh')===0 ? 'zh' : 'en');
+  var lang = saved || ctx.lang || ((navigator.language||'').toLowerCase().indexOf('zh')===0 ? 'zh' : 'en');
   function setLang(l){ root.dataset.lang = l; root.lang = l==='zh'?'zh-CN':'en'; try{localStorage.setItem('freeall-lang', l);}catch(e){} }
   setLang(lang);
   document.getElementById('lang').onclick = function(){ setLang(root.dataset.lang==='zh'?'en':'zh'); };

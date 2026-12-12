@@ -1,6 +1,6 @@
 {%- macro t(en, zh) -%}<span class="en">{{ en }}</span><span class="zh">{{ zh }}</span>{%- endmacro -%}
 <!doctype html>
-<html lang="en" data-lang="en">
+<html lang="{{ 'zh-CN' if lang == 'zh' else 'en' }}" data-lang="{{ lang or 'en' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -83,7 +83,7 @@ td.hide-sm,th.hide-sm{display:none}}
   <div class="stat"><b>{{ summary.ok }}/{{ summary.total }}</b><span>{{ t("check-ins done today","今日签到完成") }}</span></div>
   <div class="stat"><b>{% if summary.gained %}{% for u, v in summary.gained.items() %}+{{ v|num }}{% if not loop.last %} · {% endif %}{% endfor %}{% else %}—{% endif %}</b>
     <span>{{ t("gained today","今日新增") }}{% if summary.gained %} ({{ summary.gained.keys()|join(", ") }}){% endif %}</span></div>
-  <div class="stat"><b>{{ summary.failed + summary.human }}</b><span>{{ t("need attention","需要处理") }}</span></div>
+  <div class="stat"><b>{{ summary.attention }}</b><span>{{ t("need attention","需要处理") }}</span></div>
   <div class="stat"><b>{{ summary.best_streak or "—" }}</b><span>{{ t("best streak (days)","最长连签（天）") }}</span></div>
 </div>
 
@@ -113,7 +113,7 @@ td.hide-sm,th.hide-sm{display:none}}
       {% if a.account_status and a.account_status != "active" %}<span class="pill as-{{ a.account_status }}">{{ t(ACCOUNT_LABEL[a.account_status][0], ACCOUNT_LABEL[a.account_status][1]) }}</span>{% endif %}</div>
     <div class="bal">{% if a.login_expired %}<span class="pill s-login_expired">{{ t("Login expired","登录失效") }}</span>{% elif a.balance is not none %}{{ a.balance|num }} <small>{{ a.unit or "" }}</small>{% else %}<small>{{ t(a.offer, a.offer_zh) }}</small>{% endif %}</div>
     <div class="muted">{{ t(a.what, a.what_zh) }}</div>
-    {% if a.account %}<div class="muted">👤 {{ a.account }}</div>{% endif %}
+    {% if a.account %}<div class="muted">{{ t("Account","账号") }}: {{ a.account }}</div>{% endif %}
     {% if a.note %}<div class="muted note">{{ a.note }}</div>{% endif %}
     <div class="muted">{% if a.expires %}{{ t("Ends","到期") }}: {{ a.expires }} · {% endif %}{% if a.as_of %}{{ t("as of","更新于") }} {{ a.as_of }} · {% endif %}{{ a.value }}</div>
   </div>
@@ -173,7 +173,7 @@ td.hide-sm,th.hide-sm{display:none}}
   var ctx = JSON.parse(document.getElementById('ctx').textContent);
   var root = document.documentElement;
   var saved = null; try { saved = localStorage.getItem('freeall-lang'); } catch(e) {}
-  var lang = saved || ((navigator.language||'').toLowerCase().indexOf('zh')===0 ? 'zh' : 'en');
+  var lang = saved || ctx.lang || ((navigator.language||'').toLowerCase().indexOf('zh')===0 ? 'zh' : 'en');
   function setLang(l){ root.dataset.lang = l; root.lang = l==='zh'?'zh-CN':'en'; try{localStorage.setItem('freeall-lang', l);}catch(e){} }
   setLang(lang);
   document.getElementById('lang').onclick = function(){ setLang(root.dataset.lang==='zh'?'en':'zh'); };
