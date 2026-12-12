@@ -162,6 +162,7 @@ section.block{padding:72px 0 4px;scroll-margin-top:66px}
 .act .at{color:var(--t2);font-size:14px;overflow-wrap:break-word;min-width:0}
 /* today: channel tiles */
 .chans{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+@media (min-width:1081px){.chans{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}}
 .chan{padding:20px 20px 18px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);min-width:0}
 .chan .bar{height:3px;border-radius:3px;margin:-4px 0 16px;background:currentColor;opacity:.9;width:44px}
 .chan .ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -538,7 +539,8 @@ footer p{margin:10px 0 0;max-width:56em}
   <div class="sh"><div><h2>{% if is_past %}<span class="en">Check-ins on {{ MON[m|int - 1] }} {{ d|int }}</span><span class="zh">{{ m|int }}月{{ d|int }}日签到</span>{% else %}{{ t("Today's check-ins","今日签到") }}{% endif %}<span class="count">{{ s.ok }}/{{ s.total }}</span></h2>
     <p>{{ t("Every daily channel you signed up for: what happened, what you gained, balance and streak.","你已注册的每个签到渠道：结果、到手多少、余额和连签天数。") }}{% if is_past %} {{ t("“Missed” means it was due that day and never done.","“漏签”表示当天该签但没签。") }}{% endif %}</p></div></div>
   {% if today_rows %}
-  <div class="chans hscroll">
+  {% set nr = today_rows|length %}
+  <div class="chans hscroll" style="--cols:{{ 3 if nr in (3, 5, 6, 9) else (2 if nr in (1, 2) else 4) }}">
     {% for r in today_rows %}
     {% set tn = tone(r.status) %}
     <div class="chan lift st" style="--i:{{ loop.index0 }}">

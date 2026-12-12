@@ -310,7 +310,15 @@ def handle(msg: dict[str, Any]) -> dict[str, Any] | None:
                 data = HANDLERS[name](params.get("arguments") or {})
                 result = {"content": [{"type": "text", "text": json.dumps(data, ensure_ascii=False, default=str)}]}
             except Exception as e:  # tool errors are results, not protocol errors
-                result = {"content": [{"type": "text", "text": f"{type(e).__name__}: {e}"}], "isError": True}
+                from ..errors import FreeAllError
+
+                if isinstance(e, FreeAllError):
+                    text = json.dumps(e.to_json(), ensure_ascii=False)
+                elif isinstance(e, ValueError):
+                    text = json.dumps({"status": "error", "error": "invalid", "message": str(e)}, ensure_ascii=False)
+                else:
+                    text = f"{type(e).__name__}: {e}"
+                result = {"content": [{"type": "text", "text": text}], "isError": True}
         else:
             return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32601, "message": f"method not found: {method}"}}
     except Exception as e:

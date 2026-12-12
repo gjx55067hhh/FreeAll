@@ -139,6 +139,7 @@ section.block{padding:72px 0 4px;scroll-margin-top:66px}
 .act .at{color:var(--t2);font-size:14px;overflow-wrap:break-word;min-width:0}
 /* today: channel tiles */
 .chans{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+@media (min-width:1081px){.chans{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}}
 .chan{padding:20px 20px 18px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);min-width:0}
 .chan .bar{height:3px;border-radius:3px;margin:-4px 0 16px;background:currentColor;opacity:.9;width:44px}
 .chan .ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -510,7 +511,8 @@ footer p{margin:10px 0 0;max-width:56em}
   <div class="sh"><div><h2><span class="en">Today&#39;s check-ins</span><span class="zh">今日签到</span><span class="count">3/5</span></h2>
     <p><span class="en">Every daily channel you signed up for: what happened, what you gained, balance and streak.</span><span class="zh">你已注册的每个签到渠道：结果、到手多少、余额和连签天数。</span></p></div></div>
   
-  <div class="chans hscroll">
+  
+  <div class="chans hscroll" style="--cols:3">
     
     
     <div class="chan lift st" style="--i:0">
