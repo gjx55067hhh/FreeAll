@@ -10,7 +10,6 @@ import webbrowser
 from pathlib import Path
 from typing import Any
 
-import click
 import typer
 import yaml
 from typer.core import TyperGroup
@@ -29,13 +28,22 @@ EXIT_NEEDS_HUMAN = 3
 
 
 def _click_exc(name: str) -> tuple[type[BaseException], ...]:
-    """The click exception class `name`, from click and from the copy newer typer releases vendor."""
+    """The click exception class `name`, from click and/or the copy newer typer releases vendor (which then
+    don't install click at all)."""
     found: list[type[BaseException]] = []
-    mods: list[Any] = [click.exceptions]
+    mods: list[Any] = []
+    with contextlib.suppress(ImportError):
+        import click.exceptions as plain  # type: ignore[import-not-found,unused-ignore]
+
+        mods.append(plain)
     with contextlib.suppress(ImportError):
         import typer._click.exceptions as vendored  # type: ignore[import-not-found,unused-ignore]
 
         mods.append(vendored)
+    with contextlib.suppress(ImportError):
+        import typer.exceptions as typer_exc  # type: ignore[import-not-found,unused-ignore]
+
+        mods.append(typer_exc)
     for m in mods:
         cls = getattr(m, name, None)
         if isinstance(cls, type) and cls not in found:
