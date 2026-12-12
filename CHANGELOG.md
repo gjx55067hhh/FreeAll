@@ -5,6 +5,21 @@ All notable changes to FreeAll. Format: [Keep a Changelog](https://keepachangelo
 ## [Unreleased]
 
 ### Added
+- Newcomer flow: `freeall doctor [--agent] [--browser]` checks the environment and prints ordered next steps
+  (MCP setup for Claude Code, Codex, Cursor, Gemini CLI); `init --agent --browser`.
+- Sign-up queue `freeall onboard list|next|mark` with states pending / signed_up / failed (reason, back-off 1 d then
+  3 d, gives up after 3) / needs_human (steps) / skipped. `claim` writes the same states. A check-in channel is only
+  due once its sign-up is `signed_up`.
+- `freeall schedule --propose` (default 09:10, catch-up, retry cap, cooldown second pass, evening sweep for
+  agent-run schedules) and `--agent-managed`; failed check-ins stop after `schedule.max_attempts` (3) a day.
+- Catalog: product `group` on every offer (LLM APIs, AI image & video, voice & audio, coding agents & app builders,
+  AI agents & assistants, cloud/compute & hosting, developer tools, hackathon & event credits, search & data), each
+  with a one-line intro; cadence and region in `list`/`show`/MCP; README tables by group with cadence and region.
+- Report redesign: branded dark single-file page with logo, hero summary (check-ins, gained, holdings value,
+  streak), needs-you, today, use-before-it-ends countdowns, holdings by group with sparklines, onboarding progress,
+  14-day history chart, discover, settings; filters, search, expandable cards, zh/EN toggle, count-up and reveal
+  animations that respect reduced motion; no external requests (CSP). `report --date` renders a past day.
+- MCP tools `doctor`, `onboard`, `onboard_mark`, `schedule_propose`; `report` takes `date` and `lang`.
 - External-agent path: `freeall plan`, `record`, `track`, `import`, `accounts`, and MCP tools `plan`, `record`,
   `track`. Agents with their own browser do the check-in; FreeAll keeps state and builds the report.
 - Secret guard: `record`/`track`/`import` refuse values that look like API keys, tokens, passwords or redeem codes.

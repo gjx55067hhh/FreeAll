@@ -1,111 +1,138 @@
 # AGENTS.md: running FreeAll for your user
 
-You are an AI agent (Claude Code, Cursor, Codex, a hosted browser agent, …) and your user has asked you to "run FreeAll".
-Follow this end to end. Use `--json` on every command and act on its output.
+You are an AI agent (Claude Code, Codex, Cursor, Gemini CLI, a hosted browser agent, any MCP client) and your user
+asked you to "run FreeAll". Follow this end to end. Use `--json` on every command and act on its output.
+The flow is always: **0 doctor/init → 1 onboard → 2 schedule → 3 daily check-in + report.**
 
-## 0. Ground rules you must follow
+## Ground rules you must follow
 
-- **Official public offers only. One person, one account.** Never create a second account for the same
-  person, and never use borrowed, virtual or made-up identities.
+- **Official public offers only. One person, one account.** Never create a second account for the same person,
+  and never use borrowed, virtual or made-up identities.
 - **Never bypass captchas, risk controls, KYC or rate limits.**
-- **The human does phone, card, ID, captcha and OAuth approval. Always.** When a command returns
-  `needs_human` (exit code `3`), tell your user exactly which step is theirs, wait until they say it's done,
-  then re-run the same command. Never ask the user to type a card number or ID into chat.
-- **Respect `tos: forbidden`.** For those channels FreeAll only returns a `reminder`. Pass the link to your
-  user. Don't drive the site yourself through another tool.
-- Everything stays on the user's machine. Don't copy `~/.freeall` anywhere.
+- **The human does phone, card, ID, captcha and OAuth approval. Always.** When a step needs one of these, tell
+  your user exactly what is theirs, wait until they say it's done, then continue. Never ask them to type a card
+  number or ID into chat.
+- **Respect `tos: forbidden`** (`human_only: true` in `plan`). Remind the user with the link; don't click it yourself
+  unless the user has explicitly accepted that risk for that site.
+- **Never pass secret values to FreeAll** (keys, tokens, passwords, redeem codes). It refuses them; use
+  `--credential-ref "<password-manager item>"` instead. Everything stays on the user's machine.
 
-## 1. Install
+Exit codes: `0` ok · `1` error (message in JSON) · `2` `needs_input`: ask the user the `question`, then run `then` ·
+`3` `needs_human`: the user must do a step.
 
-```bash
-pip install "freeall[browser]" && playwright install chromium
-# from a clone: pip install -e ".[browser]"
-freeall --version
-```
-
-## 2. Set up (ask the user, then pass the answers as flags)
-
-Ask your user these in one message:
-1. *"Which email(s) do you use to sign up for things?"* (stored only on this machine)
-2. *"Which country are you in?"*
-3. *"Besides email, which of these are you OK providing yourself: GitHub login, Google login, phone number, card verification, real-name ID?"*
+## 0. Doctor and setup
 
 ```bash
-freeall init --yes --email you@example.com --region US --accept email,github,google,phone --json
+pip install "freeall[browser]"                 # from a clone: pip install -e ".[browser]"
+freeall doctor --json                          # checks + ordered steps; follow `next`
 ```
 
-The output lists the eligible offers by category and which check-in channels are now enabled.
-
-## 3. Claim
+Ask your user, in one message (doctor's `ask_user` fields carry the wording):
+1. *Which agent are you using, and should I use my own browser or FreeAll's local Playwright browser?*
+2. *Which email do you sign up with, which country and timezone are you in?*
+3. *Besides email, which can you provide yourself: GitHub login, Google login, phone, card verification, real-name ID?*
 
 ```bash
-freeall list --eligible --json          # show the user the S/A offers first
-freeall claim --all --json              # or: freeall claim <id> --json
+freeall init --yes --agent claude-code --browser agent \
+  --email you@example.com --region US --timezone America/New_York --accept email,github,google --json
+freeall doctor --json                          # re-check; fix anything with "required": true and "ok": false
 ```
 
-For each result:
-- `ok`: done. Daily check-in channels are enabled automatically.
-- `reminder`: the user does it by hand. Give them the URL and the SOP (`freeall show <id>`).
-- `needs_human`: relay `message` and `human_steps` (phone / card / id / captcha / oauth / login), wait, then re-run.
-- `failed`: retry once. If it fails again, report it and suggest an *Offer broken* issue.
+`--browser playwright` needs `python -m playwright install chromium` (doctor says so). `--browser agent` means you
+do the clicking and FreeAll keeps the books. `doctor --agent <name>` also returns `mcp_setup` (optional).
 
-The first time a browser channel runs, have the user run `freeall login <id>` and sign in themselves in the window that opens.
-
-## 4. Schedule the daily check-in: ask for the time first
-
-Ask: **"What time should I run your daily check-in? The default is 09:10. Is that OK?"**
-Then:
+## 1. Onboard: sign up, one offer at a time
 
 ```bash
-freeall schedule --time 09:10 --json            # their answer
-# optional per-channel times, e.g. a channel with a 24 h cooldown:
-freeall schedule --time 09:10 --channel dreamina=14:10 --json
+freeall onboard next --json      # offer: what you get, value, requirements, human_steps, region, cadence, url, sop
 ```
 
-If you run `freeall schedule --json` with no `--time` and no terminal, it returns `needs_input` (exit `2`)
-with the question to ask. The user can change the time later with `freeall serve` (Settings panel) or by
-telling you.
-
-## 5. Daily loop and report
-
-The scheduler runs `freeall checkin --due` on its own. When the user asks "how did today go?":
+Show the user the offer (name, what they get, what it needs). If `human_steps` is not empty, say which steps are
+theirs before you start. Then sign up with **their** account only and report the outcome:
 
 ```bash
-freeall report --json        # path + summary + to-dos
+freeall onboard mark <id> --status signed_up --account you@example.com --json
+freeall onboard mark <id> --status failed --reason "Verification email never arrived" --json
+freeall onboard mark <id> --status needs_human --steps phone,card --reason "Verify phone in settings" --json
+freeall onboard mark <id> --status skipped --json      # the user doesn't want it
 ```
 
-Give a short summary: check-ins done, credits gained, anything that needs them (expired logins, human
-steps), offers expiring soon and new offers they're eligible for. Offer to open the HTML report.
+Repeat `onboard next` until it returns `"status": "done"`. Rules the queue applies for you:
+- `failed` needs a reason. It comes back in `next` after 1 day, then 3 days; after 3 failures it waits until the user
+  resets it (`--status pending`). Tell the user what failed and why.
+- `needs_human` stays in the user's to-do list (and the report's "Needs you") until you mark it `signed_up`.
+- A daily check-in channel only becomes due once its sign-up is `signed_up`. Offers you record with `track`
+  count as signed up.
+- With `--browser playwright`, `freeall claim <id> --json` does the sign-up in FreeAll's browser and writes the same
+  states; on exit `3` relay `human_steps`, wait, re-run.
 
-If a channel reports `login_expired`, ask the user to run `freeall login <id>`, or run it yourself if you
-can show them the window. Never try to get around a login.
+Useful: `freeall onboard list --json` (all states and counts), `freeall list --eligible --json` (the catalog).
 
-## 5b. Agents with their own browser (no Playwright)
-
-If you can browse yourself (a hosted browser agent, computer use), skip FreeAll's adapters and keep the books
-with FreeAll instead. Each day:
+## 2. Schedule: propose, ask, install
 
 ```bash
-freeall plan --json                 # channels[].due, url, account, manual_click, human_only, notes
+freeall schedule --propose --json      # exit 2: proposal + question
 ```
 
-For every channel with `due: true`:
-- `human_only: true` (site forbids automation): remind your user with the URL. When they say it's done, run
-  `freeall record <id> --status ok --via human`.
-- otherwise sign in with the listed `account` only, claim, read the balance, then
-  `freeall record <id> --status ok|already|failed|needs_user --gained N --balance N --unit credits --streak N --note "..."`.
-  Use `needs_user` for any phone, card, ID, captcha or approval step and say what is needed in `--note`.
+Ask the `question` (default **"Shall I run your daily check-in every day at 09:10 (your local time)?"**). Then:
 
-Keep account facts current with `freeall track <id> --account … --account-status active|pending|needs_user|blocked|expired --expires YYYY-MM-DD --balance N --where URL`.
-Batch many rows with `freeall import file.json` (`{"accounts": [...], "results": [...]}`). Never pass a secret
-value: FreeAll refuses keys, tokens, passwords and redeem codes; pass `--credential-ref` with a password-manager
-reference instead. Then `freeall report --out DIR --png DIR/today.png --json` and summarize it for your user.
+```bash
+freeall schedule --time 09:10 --yes --json                   # playwright: installs cron / launchd / Task Scheduler
+freeall schedule --time 09:10 --agent-managed --json         # agent: you schedule the listed runs yourself
+```
 
-## 6. MCP alternative
+Defaults: an hourly catch-up (missed runs while the machine slept, cooldown channels, retries), at most 3 failed
+attempts per channel per day. In agent mode the proposal lists the runs to create in your own scheduler: the main
+run, a second pass when a cooldown channel opens later (e.g. Dreamina), and a 20:10 sweep.
 
-If your client speaks MCP, register `{"command": "freeall-mcp"}` and use the `list_offers`, `claim`,
-`checkin`, `plan`, `record`, `track` and `report` tools. They follow the same rules.
+## 3. Every day
 
-## Exit codes
+FreeAll's browser (`--browser playwright`): the schedule runs `freeall checkin --due`, which also writes the report.
 
-`0` ok · `1` error · `2` needs an answer from the user (`needs_input`) · `3` needs a human step (`needs_human`).
+Your own browser (`--browser agent`), at each scheduled run:
+
+```bash
+freeall plan --json        # channels[]: id, due, reason, url, account, credential_ref, human_only, manual_click, notes
+```
+
+For every channel with `due: true`: sign in with the listed `account` only, claim, read the balance, then
+
+```bash
+freeall record <id> --status ok|already|failed|needs_user|login_expired --gained N --balance N --unit credits \
+  --streak N --note "what happened" --json
+```
+
+`needs_user` for any phone, card, ID, captcha or approval step (say what in `--note`). `human_only` channels: remind
+the user; when they say it's done, `record <id> --status ok --via human`. Channels with `due: false` say why in
+`reason` (done today, cooldown until …, sign-up failed …, failed 3x today).
+
+Then the report:
+
+```bash
+freeall report --out ~/.freeall/reports --lang zh --png ~/.freeall/reports/today.png --json
+```
+
+Summarize for the user in a few lines: check-ins done / total, what was gained, everything in `needs_you`, things in
+`todo.use_soon`, and onboarding counts. Offer the HTML (one offline file) or the PNG.
+
+Keep holdings current with `freeall track <id> --account … --account-status active|pending|needs_user|blocked|expired
+--expires YYYY-MM-DD --balance N --where URL`. Batch many rows with `freeall import file.json`
+(`{"accounts": [...], "results": [...]}`). An offer that isn't in the public catalog (hackathon perk, invite) goes
+in `FREEALL_HOME/catalog/<id>.yaml` (same schema; check with `freeall catalog validate --local`).
+
+## When to ask the human
+
+| Situation | Do |
+|---|---|
+| `needs_input` (exit 2) | Ask the returned question; run the returned `then` with their answer |
+| Phone, card, ID, captcha, OAuth approval, email code you can't read | Ask them to do it; mark `needs_human` / record `needs_user` meanwhile |
+| A sign-up failed twice | Tell them the reason; ask whether to keep trying or skip |
+| `login_expired` | Ask them to sign in again (or run `freeall login <id>` with them watching) |
+| `human_only` channel due | Send the link; record what they report |
+| Anything that costs money | Ask first. FreeAll offers are free; a card check is the user's call |
+
+## MCP
+
+Register `{"command": "freeall-mcp"}` (doctor prints the exact command per agent). Tools: `doctor`, `onboard`,
+`onboard_mark`, `schedule_propose`, `list_offers`, `claim`, `checkin`, `plan`, `record`, `track`, `report`. Same
+rules and states as the CLI.
