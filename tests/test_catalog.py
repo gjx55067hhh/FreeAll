@@ -27,10 +27,11 @@ def test_every_offer_has_an_https_official_source_and_sop():
 
 
 def test_validator_catches_bad_offer(tmp_path):
-    good = yaml.safe_load((ROOT / "catalog" / "deepgram-200.yaml").read_text())
-    (tmp_path / "schema.json").write_text((ROOT / "catalog" / "schema.json").read_text())
+    good = yaml.safe_load((ROOT / "catalog" / "deepgram-200.yaml").read_text(encoding="utf-8"))
+    schema_text = (ROOT / "catalog" / "schema.json").read_text(encoding="utf-8")
+    (tmp_path / "schema.json").write_text(schema_text, encoding="utf-8")
     bad = dict(good, id="wrong-name", tier="Z", url="http://insecure.example")
-    (tmp_path / "deepgram-200.yaml").write_text(yaml.safe_dump(bad))
+    (tmp_path / "deepgram-200.yaml").write_text(yaml.safe_dump(bad, allow_unicode=True), encoding="utf-8")
     rep = cat.validate(tmp_path, ROOT / "sop")
     text = "\n".join(rep.errors)
     assert "must match file name" in text
