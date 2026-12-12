@@ -170,6 +170,9 @@ def test_report_shows_held_items_ending_soon_and_counts_only_todays_work():
     assert ctx["summary"]["total"] == 1 and ctx["summary"]["pending"] == ["PixAI"]
     ext.track(state, cfg, cat.get("e2b-100"), account_status="needs_user", note="Verify a card")
     assert report.build_context(cfg, state, now=now)["summary"]["attention"] == 1
+    ext.track(state, cfg, cat.get("runway-welcome"), expires="2026-12-01")
+    later = {a["id"]: a for a in report.build_context(cfg, state, now=now)["assets"]}
+    assert later["runway-welcome"]["account_status"] == "expired"
     html = report.render(ctx)
     assert "me@example.com" in html and "Use it before it ends" in html
 

@@ -119,6 +119,10 @@ def build_context(
             continue
         o, chs = by_id[cid], state.get("channels", {}).get(cid, {})
         as_of = chs.get("as_of") or chs.get("last_ok")
+        status = chs.get("account_status") or ("active" if cid in enabled else None)
+        ends = _as_date(chs.get("expires") or o.expires)
+        if ends is not None and ends < today and status in {None, "active", "pending"}:
+            status = "expired"  # past its end date: shown as expired until you update or drop it
         assets.append(
             {
                 "id": cid,
@@ -127,7 +131,7 @@ def build_context(
                 "what_zh": o.what_zh,
                 "url": chs.get("where") or o.url,
                 "account": chs.get("account"),
-                "account_status": chs.get("account_status") or ("active" if cid in enabled else None),
+                "account_status": status,
                 "note": chs.get("note"),
                 "as_of": local(as_of).strftime("%m-%d %H:%M") if as_of else None,
                 "local": o.local,
