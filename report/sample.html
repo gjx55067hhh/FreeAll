@@ -2,395 +2,1567 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="FreeAll 0.1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src http://127.0.0.1:* http://localhost:*">
 <title>FreeAll · 2026-12-12</title>
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--ink:#16181d;--muted:#6b7280;--line:#e7e5df;--accent:#0f766e;--accent-soft:#e6f4f1;
---warn:#b45309;--warn-soft:#fdf3e3;--bad:#b42318;--bad-soft:#fdecea;--ok:#15803d;--ok-soft:#e9f7ee;--radius:14px}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a20;--ink:#eceef2;--muted:#9aa1ad;--line:#262a33;
---accent:#2dd4bf;--accent-soft:#11302c;--warn:#fbbf24;--warn-soft:#33270f;--bad:#f87171;--bad-soft:#3a1816;--ok:#4ade80;--ok-soft:#12301d}}
-*{box-sizing:border-box}html,body{margin:0}
-body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-[data-lang=en] .zh,[data-lang=zh] .en{display:none}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0f766e,#22c55e);display:grid;place-items:center;
-color:#fff;font-weight:800;letter-spacing:-.5px}
-h1{font-size:20px;margin:0;letter-spacing:-.2px}.sub{color:var(--muted);font-size:13px}
-.lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
-nav a{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
-.stat b{display:block;font-size:24px;letter-spacing:-.5px}.stat span{color:var(--muted);font-size:12.5px}
-section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 8px;margin-bottom:18px}
-h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
-h2 small{color:var(--muted);font-weight:500;font-size:12.5px}
-table{width:100%;border-collapse:collapse}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
-td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap}.muted{color:var(--muted);font-size:13px}
-.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
-.s-ok,.s-already{background:var(--ok-soft);color:var(--ok)}.s-failed,.s-login_expired{background:var(--bad-soft);color:var(--bad)}
-.s-needs_human,.s-reminder{background:var(--warn-soft);color:var(--warn)}.s-skipped,.s-not_supported{background:var(--line);color:var(--muted)}
-.tier{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:12px;font-weight:800;margin-right:6px}
-.tS{background:#fde68a;color:#78350f}.tA{background:var(--accent-soft);color:var(--accent)}.tB{background:var(--line);color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding-bottom:10px}
-.asset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
-.asset .bal{font-size:20px;font-weight:700;letter-spacing:-.3px}.asset .bal small{font-size:12px;color:var(--muted);font-weight:500}
-.asset.bad{border-color:var(--bad)}
-.todo{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.todo:last-child{border-bottom:0}
-.dot{width:8px;height:8px;border-radius:50%;margin-top:8px;flex:none}.d-bad{background:var(--bad)}.d-warn{background:var(--warn)}.d-new{background:var(--accent)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
-.note{font-size:12.5px}
-.as-pending{background:var(--line);color:var(--muted)}.as-needs_user,.as-blocked{background:var(--warn-soft);color:var(--warn)}.as-expired,.as-closed{background:var(--line);color:var(--muted)}
-h3{font-size:13px;color:var(--muted);margin:4px 0 4px;text-transform:uppercase;letter-spacing:.04em}
-.set{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
-.set:last-child{border-bottom:0}
-input[type=time]{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:inherit}
-.sw{position:relative;width:42px;height:24px;display:inline-block}.sw input{opacity:0;width:0;height:0}
-.sw i{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:.2s;cursor:pointer}
-.sw i:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
-.sw input:checked+i{background:var(--accent)}.sw input:checked+i:before{transform:translateX(18px)}
-.sw input:disabled+i{opacity:.4;cursor:not-allowed}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 12px}
-pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12.5px;display:none}
-.empty{color:var(--muted);padding:6px 0 14px}
-footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:24px}
-@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}
-td.hide-sm,th.hide-sm{display:none}}
+:root{
+  --bg:#07080a;--bg2:#0d0f13;--card:rgba(255,255,255,.035);--card2:rgba(255,255,255,.06);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --t1:#f5f5f7;--t2:#a8a8b3;--t3:#8e8e99;
+  --ok:#5be3a8;--info:#7cb4ff;--bad:#ff7a7a;--warn:#ffc061;--idle:#9a9aa6;
+  --g1:#7cf5c8;--g2:#6aa8ff;--g3:#b98cff;
+  --r:20px;--r2:14px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--t1);font-family:var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;line-height:1.5;font-size:15px;overflow-x:hidden}
+[data-lang="zh"] .en,[data-lang="en"] .zh{display:none!important}
+[data-lang="zh"] body{line-break:strict;word-break:normal}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+.bg{position:absolute;left:0;right:0;top:0;height:1500px;z-index:-1;pointer-events:none;overflow:hidden;background:
+  radial-gradient(900px 520px at 12% -8%,rgba(106,168,255,.16),transparent 60%),
+  radial-gradient(700px 480px at 92% 4%,rgba(185,140,255,.13),transparent 62%),
+  radial-gradient(800px 600px at 50% 110%,rgba(124,245,200,.07),transparent 60%),
+  transparent}
+.bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:3px 3px;mask-image:linear-gradient(180deg,#000,transparent 60%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 60%)}
+body{position:relative}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+/* top bar */
+.top{position:sticky;top:0;z-index:10;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);background:rgba(7,8,10,.72);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{width:28px;height:28px;flex:none}
+.brand b{background:linear-gradient(90deg,#fff,#cfd6e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:7px 12px;border-radius:999px;color:var(--t2);font-size:13.5px;transition:color .2s,background .2s;white-space:nowrap}
+.nav a:hover{color:var(--t1);background:var(--card2)}
+.lang{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;transition:background .2s,border-color .2s;white-space:nowrap}
+.lang:hover{background:var(--card2);border-color:rgba(255,255,255,.24)}
+/* hero */
+.hero{padding:64px 0 28px}
+.eyebrow{color:var(--t2);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"h ring" "l ring";column-gap:28px;align-items:center;margin-top:18px}
+.hero-grid .h{grid-area:h;align-self:end}.hero-grid .l{grid-area:l;align-self:start}.hero-grid .ringbox{grid-area:ring}
+.headline{font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0}
+.headline .grad{background:linear-gradient(100deg,var(--g1),var(--g2) 45%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.headline .of{color:var(--t3);font-weight:600}
+.lede{color:var(--t2);font-size:clamp(16px,1.6vw,19px);margin:18px 0 0;max-width:34em}
+.lede strong{color:var(--t1);font-weight:600}
+.ringbox{display:flex;justify-content:center}
+.ring{width:min(300px,72vw);aspect-ratio:1;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .big{font-size:clamp(44px,6vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.ring .sub{color:var(--t2);font-size:13px;margin-top:6px}
+.ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+.ring .track{stroke:rgba(255,255,255,.07)}
+.ring .arc{stroke:url(#fa-ring);transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.metric{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 18px;min-width:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.metric:hover{transform:translateY(-3px);border-color:var(--line2)}
+.metric .k{color:var(--t2);font-size:13px;font-weight:500}
+.metric .v{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.03em;margin-top:6px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.metric .v small{font-size:.5em;color:var(--t2);font-weight:600;letter-spacing:0;margin-left:3px}
+.metric .f{color:var(--t3);font-size:12.5px;margin-top:6px;overflow-wrap:break-word}
+/* sections */
+section.block{padding:44px 0 8px;scroll-margin-top:70px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.sh h2{font-size:clamp(24px,2.8vw,32px);letter-spacing:-.025em;margin:0;font-weight:700;line-height:1.15}
+.sh p{color:var(--t2);margin:6px 0 0;font-size:14.5px;max-width:42em}
+.count{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:13px;color:var(--t2);margin-left:10px;vertical-align:middle;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;min-width:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+.card:hover{transform:translateY(-2px);border-color:var(--line2);background:rgba(255,255,255,.05)}
+.card .name{font-weight:650;font-size:16px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;min-width:0}
+.card .name span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.muted{color:var(--t2)}
+.dim{color:var(--t3)}
+.small{font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tone-ok{color:var(--ok);background:rgba(91,227,168,.1);border-color:rgba(91,227,168,.2)}
+.tone-info{color:var(--info);background:rgba(124,180,255,.1);border-color:rgba(124,180,255,.2)}
+.tone-bad{color:var(--bad);background:rgba(255,122,122,.1);border-color:rgba(255,122,122,.22)}
+.tone-warn{color:var(--warn);background:rgba(255,192,97,.1);border-color:rgba(255,192,97,.22)}
+.tone-idle{color:var(--idle);background:rgba(255,255,255,.05);border-color:var(--line)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.between>:first-child{min-width:0}
+.msg{color:var(--t2);font-size:13.5px;margin-top:10px;overflow-wrap:break-word}
+.kv{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+.kv div{min-width:0}
+.kv .l{color:var(--t3);font-size:12px}
+.kv .n{font-size:20px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kv .n.pos{color:var(--ok)}
+.kv .n small{font-size:12px;color:var(--t2);font-weight:500;margin-left:3px}
+.link{display:inline-flex;align-items:center;gap:4px;color:var(--info);font-size:13px;font-weight:500;white-space:nowrap}
+.link:hover{text-decoration:underline}
+.mono{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
+.edge{position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0}
+.edge.tone-ok{background:var(--ok)}.edge.tone-bad{background:var(--bad)}.edge.tone-warn{background:var(--warn)}.edge.tone-info{background:var(--info)}.edge.tone-idle{background:var(--idle)}
+/* needs */
+.needs .card{padding-left:22px}
+.allclear{display:flex;align-items:center;gap:14px;padding:22px;border-radius:var(--r);border:1px solid rgba(91,227,168,.2);background:linear-gradient(90deg,rgba(91,227,168,.08),transparent)}
+/* soon */
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.soon .card{display:flex;gap:16px;align-items:center}
+.days{flex:none;width:64px;height:64px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,192,97,.1);border:1px solid rgba(255,192,97,.25);color:var(--warn)}
+.days.hot{background:rgba(255,122,122,.12);border-color:rgba(255,122,122,.3);color:var(--bad)}
+.days b{font-size:24px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.days i{font-style:normal;font-size:11px;margin-top:3px;opacity:.9}
+/* filters */
+.filters{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--t2);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.chip:hover{color:var(--t1);border-color:var(--line2)}
+.chip[aria-pressed="true"]{color:#07080a;background:linear-gradient(90deg,var(--g1),var(--g2));border-color:transparent;font-weight:600}
+.search{position:relative;max-width:420px}
+.search input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px 11px 38px;font-size:14px;outline:none;transition:border-color .2s,background .2s}
+.search input:focus{border-color:rgba(124,180,255,.5);background:rgba(255,255,255,.05)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;opacity:.6}
+.group{margin-top:30px}
+.group:first-of-type{margin-top:0}
+.gh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.gh h3{margin:0;font-size:19px;letter-spacing:-.015em;font-weight:650}
+.gh .intro{color:var(--t2);font-size:13.5px;margin-top:2px}
+.gh .gv{color:var(--t2);font-size:13px;white-space:nowrap}
+/* holdings card */
+details.card{padding:0}
+details.card>summary{list-style:none;cursor:pointer;padding:18px 18px 16px;display:block;border-radius:var(--r);outline:none}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary:focus-visible{box-shadow:0 0 0 2px rgba(124,180,255,.6)}
+.what{color:var(--t2);font-size:13.5px;margin-top:4px;overflow-wrap:break-word}
+.hfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px}
+.bal{font-size:22px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.bal small{font-size:12px;color:var(--t2);font-weight:500;margin-left:4px}
+.spark{width:120px;height:32px;flex:none}
+.chev{width:18px;height:18px;flex:none;opacity:.5;transition:transform .3s}
+details[open] .chev{transform:rotate(180deg)}
+.more{padding:0 18px 18px;border-top:1px solid var(--line);margin-top:2px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:14px 0 0;font-size:13.5px}
+.facts dt{color:var(--t3)}
+.facts dd{margin:0;overflow-wrap:break-word;min-width:0}
+.req{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--card2);border:1px solid var(--line);font-size:12px;margin:0 4px 4px 0;color:var(--t2);white-space:nowrap}
+.req-h{color:var(--warn);border-color:rgba(255,192,97,.25)}
+.tier{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;font-size:11.5px;font-weight:700;flex:none}
+.tier-S{background:linear-gradient(135deg,var(--g1),var(--g2));color:#07080a}
+.tier-A{background:rgba(124,180,255,.16);color:var(--info)}
+.tier-B{background:rgba(255,255,255,.07);color:var(--t2)}
+.tag{font-size:11.5px;color:var(--t3);border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
+.cd{font-size:12.5px;white-space:nowrap}
+.cd.hot{color:var(--bad)}.cd.warm{color:var(--warn)}.cd.cool{color:var(--t3)}
+.empty{color:var(--t3);padding:26px;text-align:center;border:1px dashed var(--line2);border-radius:var(--r)}
+/* history */
+.hist{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.chart{padding:22px 22px 14px}
+.bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:8px;height:170px;align-items:end;margin-top:18px}
+.bar{display:flex;flex-direction:column-reverse;height:100%;border-radius:8px;background:rgba(255,255,255,.035);overflow:hidden;position:relative}
+.bar i{display:block;width:100%;transform-origin:bottom;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.bar .s-ok{background:linear-gradient(180deg,var(--g1),rgba(91,227,168,.55))}
+.bar .s-bad{background:var(--bad)}
+.bar .s-oth{background:var(--warn)}
+.bar.today{box-shadow:0 0 0 1px rgba(124,180,255,.55)}
+.xl{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:8px;margin-top:8px;font-size:11px;color:var(--t3);text-align:center;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--t2);margin-top:12px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:baseline}
+.stat{padding:22px}
+.stat .big{font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.stat .big small{font-size:18px;color:var(--t2);margin-left:2px}
+.stat hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+/* onboarding */
+.seg{display:flex;height:12px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.06);margin:14px 0 12px}
+.seg i{display:block;height:100%}
+.seg .s1{background:linear-gradient(90deg,var(--g1),var(--ok))}.seg .s2{background:var(--bad)}.seg .s3{background:var(--warn)}.seg .s4{background:rgba(255,255,255,.18)}
+.ob{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ob .card{padding:14px 16px}
+.ob .n{font-size:28px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.ob .lb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--t2);margin-top:4px;white-space:nowrap}
+.ob .lb::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.ob .lb span{color:var(--t2)}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card)}
+.li>div:first-child{min-width:0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.cols h4{margin:0 0 2px;font-size:14px;color:var(--t2);font-weight:600}
+/* settings */
+.set{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.set:last-of-type{border-bottom:0}
+input[type=time]{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color-scheme:dark;font-variant-numeric:tabular-nums}
+.sw{position:relative;width:46px;height:28px;flex:none}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw i{position:absolute;inset:0;border-radius:999px;background:rgba(255,255,255,.12);transition:background .25s;cursor:pointer}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sw input:checked+i{background:linear-gradient(90deg,var(--g1),var(--g2))}
+.sw input:checked+i::after{transform:translateX(18px)}
+.sw input:disabled+i{opacity:.35;cursor:not-allowed}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;cursor:pointer;background:linear-gradient(90deg,var(--g1),var(--g2));color:#07080a;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(106,168,255,.25)}
+.btn.ghost{background:var(--card2);color:var(--t1);border:1px solid var(--line2)}
+pre#snippet{display:none;background:#000;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;max-width:100%}
+footer{padding:56px 0 64px;color:var(--t3);font-size:13px;border-top:1px solid var(--line);margin-top:56px}
+footer .brand{font-size:15px;color:var(--t2)}
+footer p{margin:10px 0 0;max-width:52em}
+/* motion */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.hidden{display:none!important}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+/* responsive */
+@media (max-width:980px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hist{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .nav{display:none}
+  .lang{margin-left:auto}
+  .hero{padding-top:36px}
+  .hero-grid{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h ring" "l l";column-gap:12px}
+  .ringbox{justify-content:flex-end;align-self:center}
+  .ring{width:136px}
+  .ring .big{font-size:34px}
+  .ring .sub{font-size:11px;max-width:90px;line-height:1.3}
+  .ring circle{stroke-width:9}
+}
+@media (max-width:520px){
+  body{font-size:14.5px}
+  .headline{font-size:40px}
+  .more-d.collapsed .dsc:nth-child(n+7){display:none}
+  .wrap{padding:0 18px}
+  .grid,.soon{grid-template-columns:1fr}
+  .metrics{gap:10px;margin-top:28px}
+  .metric{padding:16px 14px 14px}
+  .ob{gap:6px}
+  .ob .card{padding:12px 8px;text-align:center}
+  .ob .n{font-size:22px}
+  .ob .lb{justify-content:center;font-size:11.5px;gap:4px}
+  .ob .lb::before{display:none}
+  .bars,.xl{gap:4px}
+  .bars{height:130px}
+  .xl .wd{display:none}
+  .set{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+  .set .c-time{grid-column:1}
+  .chart,.stat{padding:18px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="brand"><div class="logo">F</div>
-    <div><h1><span class="en">Your free-offer report</span><span class="zh">你的福利日报</span></h1>
-    <div class="sub">2026-12-12 · <span class="en">generated</span><span class="zh">生成于</span> 2026-12-12 09:12 · FreeAll 0.1.0</div></div></div>
-  <button class="lang" id="lang" type="button">中文 / EN</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="fa-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cf5c8"/><stop offset=".55" stop-color="#6aa8ff"/><stop offset="1" stop-color="#b98cff"/></linearGradient>
+    <linearGradient id="fa-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cf5c8"/><stop offset=".5" stop-color="#6aa8ff"/><stop offset="1" stop-color="#b98cff"/></linearGradient>
+    <linearGradient id="fa-spark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6aa8ff"/><stop offset="1" stop-color="#7cf5c8"/></linearGradient>
+    <linearGradient id="fa-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cf5c8" stop-opacity=".22"/><stop offset="1" stop-color="#7cf5c8" stop-opacity="0"/></linearGradient>
+    <symbol id="fa-logo" viewBox="0 0 32 32">
+      <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#fa-g)"/>
+      <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".35"/>
+      <path d="M11.2 23.2V9.6h9.6M11.2 16.2h7" fill="none" stroke="#07080a" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M23.6 17.6l1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1z" fill="#07080a"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="FreeAll"><svg aria-hidden="true"><use href="#fa-logo"/></svg><b>FreeAll</b></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#today"><span class="en">Today</span><span class="zh">今日</span></a>
+      <a href="#holdings"><span class="en">Holdings</span><span class="zh">我的资产</span></a>
+      <a href="#history"><span class="en">History</span><span class="zh">趋势</span></a>
+      <a href="#onboarding"><span class="en">Onboarding</span><span class="zh">注册进度</span></a>
+      <a href="#discover"><span class="en">Discover</span><span class="zh">发现</span></a>
+      <a href="#settings"><span class="en">Settings</span><span class="zh">设置</span></a>
+    </nav>
+    <button class="lang" id="lang" type="button" aria-label="Switch language / 切换语言"><span class="en">中文</span><span class="zh">EN</span></button>
+  </div>
 </header>
-<nav><a href="#today"><span class="en">Today</span><span class="zh">今日</span></a><a href="#assets"><span class="en">My assets</span><span class="zh">我的资产</span></a>
-<a href="#todo"><span class="en">To-do</span><span class="zh">待办</span></a><a href="#settings"><span class="en">Settings</span><span class="zh">设置</span></a></nav>
 
-<div class="stats">
-  <div class="stat"><b>4/6</b><span><span class="en">check-ins done today</span><span class="zh">今日签到完成</span></span></div>
-  <div class="stat"><b>+18,100</b>
-    <span><span class="en">gained today</span><span class="zh">今日新增</span> (credits)</span></div>
-  <div class="stat"><b>3</b><span><span class="en">need attention</span><span class="zh">需要处理</span></span></div>
-  <div class="stat"><b>2</b><span><span class="en">best streak (days)</span><span class="zh">最长连签（天）</span></span></div>
-</div>
-
-<section id="today">
-  <h2><span class="en">Today</span><span class="zh">今日签到</span> <small><span class="en">daily check-ins</span><span class="zh">每日签到</span></small></h2>
-  
-  <table><thead><tr><th><span class="en">Channel</span><span class="zh">平台</span></th><th><span class="en">Status</span><span class="zh">状态</span></th><th class="num"><span class="en">Gained</span><span class="zh">新增</span></th>
-  <th class="num"><span class="en">Streak</span><span class="zh">连签</span></th><th class="hide-sm"><span class="en">Note</span><span class="zh">说明</span></th></tr></thead><tbody>
-  
-  <tr><td><a href="https://kling.ai" target="_blank" rel="noopener">Kling AI</a> <span class="muted">09:12</span></td>
-  <td><span class="pill s-login_expired"><span class="en">Login expired</span><span class="zh">登录失效</span></span></td>
-  <td class="num">—</td>
-  <td class="num">—</td><td class="hide-sm muted">Session expired: run `freeall login kling`</td></tr>
-  
-  <tr><td><a href="https://altare.gg" target="_blank" rel="noopener">Altare</a> <span class="muted">09:12</span></td>
-  <td><span class="pill s-reminder"><span class="en">Do it by hand</span><span class="zh">需手动</span></span></td>
-  <td class="num">—</td>
-  <td class="num">—</td><td class="hide-sm muted">Open the daily rewards page and press claim yourself (automation is not allowed).</td></tr>
-  
-  <tr><td><a href="https://www.genspark.ai" target="_blank" rel="noopener">Genspark</a> <span class="muted">09:12</span></td>
-  <td><span class="pill s-ok"><span class="en">Checked in</span><span class="zh">已签到</span></span></td>
-  <td class="num">+100 <span class="muted">credits</span></td>
-  <td class="num">—</td><td class="hide-sm muted">visited (auto-granted on login)</td></tr>
-  
-  <tr><td><a href="https://pixai.art" target="_blank" rel="noopener">PixAI</a> <span class="muted">09:12</span></td>
-  <td><span class="pill s-ok"><span class="en">Checked in</span><span class="zh">已签到</span></span></td>
-  <td class="num">+18,000 <span class="muted">credits</span></td>
-  <td class="num">2</td><td class="hide-sm muted">claimed</td></tr>
-  
-  <tr><td><a href="https://dreamina.capcut.com" target="_blank" rel="noopener">Dreamina</a> <span class="muted">09:12</span></td>
-  <td><span class="pill s-already"><span class="en">Already done</span><span class="zh">今日已领</span></span></td>
-  <td class="num">—</td>
-  <td class="num">—</td><td class="hide-sm muted">cooldown: claimable at 2026-12-12T15:20+08:00</td></tr>
-  
-  <tr><td><a href="https://app.pixverse.ai" target="_blank" rel="noopener">PixVerse</a> <span class="muted">09:12</span></td>
-  <td><span class="pill s-already"><span class="en">Already done</span><span class="zh">今日已领</span></span></td>
-  <td class="num">—</td>
-  <td class="num">—</td><td class="hide-sm muted">Daily Login already Claimed</td></tr>
-  </tbody></table>
-  
-  
+<main class="wrap" id="top">
+<section class="hero reveal" aria-label="Summary">
+  <div class="eyebrow"><span class="dot"></span>
+    <span class="en">Today · Sat, Dec 12, 2026</span>
+    <span class="zh">今日 · 2026年12月12日 周六</span>
+  </div>
+  <div class="hero-grid">
+      
+      <h1 class="headline h"><span class="en">Checked in</span><span class="zh">签到完成</span><br><span class="grad" data-count="3">3</span><span class="of"> / 5</span></h1>
+      <p class="lede l"><span class="en">You gained </span><span class="zh">今天到手 </span><strong>+18,100 credits</strong><span class="en">.</span><span class="zh">。</span><span class="en"> 3 things need you.</span><span class="zh">有 3 件事需要你处理。</span>
+      </p>
+      
+    <div class="ringbox" aria-hidden="true">
+      <div class="ring">
+        <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100" stroke-dashoffset="40.0" data-pct="60.0"/></svg>
+        <div class="center"><div class="big"><span data-count="60">60</span><small style="font-size:.45em;color:var(--t2)">%</small></div><div class="sub"><span class="en">of today&#39;s check-ins</span><span class="zh">今日签到完成率</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="metrics">
+    <div class="metric">
+      <div class="k"><span class="en">Gained today</span><span class="zh">今日到手</span></div>
+      
+      <div class="v">+<span data-count="18100.0">18,100</span><small>credits</small></div>
+      <div class="f"><span class="en">from daily check-ins</span><span class="zh">来自每日签到</span></div>
+    </div>
+    <div class="metric">
+      <div class="k"><span class="en">Holdings value</span><span class="zh">资产价值</span></div>
+      <div class="v">≈$<span data-count="120.0">120</span><small><span class="en">/mo</span><span class="zh">/月</span></small></div>
+      <div class="f">+ $200 <span class="en">one-time credits</span><span class="zh">一次性额度</span> · 14 <span class="en">active</span><span class="zh">项有效</span></div>
+    </div>
+    <div class="metric">
+      <div class="k"><span class="en">Best streak</span><span class="zh">最长连签</span></div>
+      <div class="v"><span data-count="14">14</span><small><span class="en">days</span><span class="zh">天</span></small></div>
+      <div class="f">PixAI</div>
+    </div>
+    <div class="metric">
+      <div class="k"><span class="en">Needs you</span><span class="zh">需要你</span></div>
+      <div class="v" style="color:var(--warn)"><span data-count="3">3</span></div>
+      <div class="f"><a class="link" href="#needs"><span class="en">See what to do ↓</span><span class="zh">查看待办 ↓</span></a></div>
+    </div>
+  </div>
 </section>
 
-<section id="assets">
-  <h2><span class="en">My assets</span><span class="zh">我的资产</span> <small>11 <span class="en">held</span><span class="zh">项</span></small></h2>
+<section class="block needs reveal" id="needs">
+  <div class="sh"><div><h2><span class="en">Needs you</span><span class="zh">需要你处理</span><span class="count">3</span></h2>
+    <p><span class="en">Steps only you can do: sign-ins, phone, card or ID checks, and claims a site doesn&#39;t allow agents to click.</span><span class="zh">只有你本人能做的步骤：重新登录、手机/银行卡/实名验证，以及禁止代点的领取。</span></p></div></div>
   
-  <h3><span class="en">One-time claims</span><span class="zh">一次性领取</span> <span class="muted">· 1</span></h3>
   <div class="grid">
-  
-  <div class="asset">
-    <div><span class="tier tS">S</span><a href="https://console.deepgram.com/signup" target="_blank" rel="noopener"><b>Deepgram $200</b></a>
-      </div>
-    <div class="bal">200 <small>USD</small></div>
-    <div class="muted"><span class="en">Speech-to-text, TTS and voice-agent API</span><span class="zh">语音转文字/TTS/语音智能体 API</span></div>
     
     
-    <div class="muted">$200</div>
-  </div>
-  </div>
-  
-  <h3><span class="en">Daily check-ins</span><span class="zh">每日签到</span> <span class="muted">· 6</span></h3>
-  <div class="grid">
-  
-  <div class="asset">
-    <div><span class="tier tB">B</span><a href="https://altare.gg" target="_blank" rel="noopener"><b>Altare</b></a>
-      </div>
-    <div class="bal">58.67 <small>Bolts</small></div>
-    <div class="muted"><span class="en">Free always-on cloud containers and app/game-server hosting</span><span class="zh">永久免费云主机/容器</span></div>
+    <div class="card"><span class="edge tone-bad"></span>
+      <div class="between"><div class="name"><span class="t">Kling AI</span></div>
+        <span class="pill tone-bad"><span class="en">Sign in again</span><span class="zh">重新登录</span></span></div>
+      <div class="msg">Session expired: sign in again</div>
+      <div style="margin-top:12px"><a class="link" href="https://kling.ai" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+    </div>
     
     
-    <div class="muted">≈$4/mo</div>
-  </div>
-  
-  <div class="asset">
-    <div><span class="tier tB">B</span><a href="https://dreamina.capcut.com" target="_blank" rel="noopener"><b>Dreamina</b></a>
-      </div>
-    <div class="bal">120 <small>credits</small></div>
-    <div class="muted"><span class="en">CapCut&#39;s AI image and video generator (international Jimeng)</span><span class="zh">剪映国际版 AI 图片/视频（海外即梦）</span></div>
+    <div class="card"><span class="edge tone-warn"></span>
+      <div class="between"><div class="name"><span class="t">Altare</span></div>
+        <span class="pill tone-warn"><span class="en">Claim by hand</span><span class="zh">手动领取</span></span></div>
+      <div class="msg">Open the daily rewards page and press claim yourself (automation is not allowed).</div>
+      <div style="margin-top:12px"><a class="link" href="https://altare.gg" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+    </div>
     
     
-    <div class="muted">≈$8/mo</div>
-  </div>
-  
-  <div class="asset">
-    <div><span class="tier tB">B</span><a href="https://www.genspark.ai" target="_blank" rel="noopener"><b>Genspark</b></a>
-      </div>
-    <div class="bal">300 <small>credits</small></div>
-    <div class="muted"><span class="en">AI super-agent workspace (research, slides, sheets)</span><span class="zh">AI 超级智能体工作台</span></div>
+    <div class="card"><span class="edge tone-warn"></span>
+      <div class="between"><div class="name"><span class="t">Kaggle Notebooks GPU</span></div>
+        <span class="pill tone-warn"><span class="en">Your step</span><span class="zh">需要你操作</span></span></div>
+      <div class="msg">Verify your phone number in Kaggle settings to unlock GPUs</div>
+      <div style="margin-top:12px"><a class="link" href="https://www.kaggle.com/code" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+    </div>
     
-    
-    <div class="muted"><span class="en">Ends</span><span class="zh">到期</span>: 24 h after grant · <span class="en">as of</span><span class="zh">更新于</span> 12-12 09:12 · ≈$7.5/mo</div>
-  </div>
-  
-  <div class="asset bad">
-    <div><span class="tier tB">B</span><a href="https://kling.ai" target="_blank" rel="noopener"><b>Kling AI</b></a>
-      </div>
-    <div class="bal"><span class="pill s-login_expired"><span class="en">Login expired</span><span class="zh">登录失效</span></span></div>
-    <div class="muted"><span class="en">Kuaishou&#39;s AI video and image generator</span><span class="zh">快手可灵 AI 视频/图片</span></div>
-    
-    
-    <div class="muted">≈$3/mo</div>
-  </div>
-  
-  <div class="asset">
-    <div><span class="tier tB">B</span><a href="https://pixai.art" target="_blank" rel="noopener"><b>PixAI</b></a>
-      </div>
-    <div class="bal">33,000 <small>credits</small></div>
-    <div class="muted"><span class="en">Anime-style AI image generator</span><span class="zh">二次元 AI 绘图</span></div>
-    
-    
-    <div class="muted"><span class="en">as of</span><span class="zh">更新于</span> 12-12 09:12 · ≈$7/mo</div>
-  </div>
-  
-  <div class="asset">
-    <div><span class="tier tB">B</span><a href="https://app.pixverse.ai" target="_blank" rel="noopener"><b>PixVerse</b></a>
-      </div>
-    <div class="bal">60 <small>credits</small></div>
-    <div class="muted"><span class="en">AI video generator</span><span class="zh">AI 视频生成</span></div>
-    
-    
-    <div class="muted"><span class="en">Ends</span><span class="zh">到期</span>: end of day · <span class="en">as of</span><span class="zh">更新于</span> 12-12 09:12 · ≈$5/mo</div>
-  </div>
-  </div>
-  
-  <h3><span class="en">Evergreen free tiers</span><span class="zh">长期免费额度</span> <span class="muted">· 4</span></h3>
-  <div class="grid">
-  
-  <div class="asset">
-    <div><span class="tier tA">A</span><a href="https://dash.cloudflare.com" target="_blank" rel="noopener"><b>Cloudflare Workers AI</b></a>
-      </div>
-    <div class="bal">10,000 <small>Neurons/day</small></div>
-    <div class="muted"><span class="en">Serverless AI inference API at the edge</span><span class="zh">Cloudflare 无服务器 AI 推理 API</span></div>
-    
-    
-    <div class="muted">≈$10/mo</div>
-  </div>
-  
-  <div class="asset">
-    <div><span class="tier tA">A</span><a href="https://github.com/features/copilot/plans" target="_blank" rel="noopener"><b>GitHub Copilot Free</b></a>
-      </div>
-    <div class="bal">2,000 <small>completions/mo</small></div>
-    <div class="muted"><span class="en">AI pair programmer in VS Code, JetBrains and GitHub</span><span class="zh">GitHub 官方 AI 写代码助手</span></div>
-    
-    
-    <div class="muted">$10/mo</div>
-  </div>
-  
-  <div class="asset">
-    <div><span class="tier tA">A</span><a href="https://openrouter.ai/models?max_price=0" target="_blank" rel="noopener"><b>OpenRouter free models</b></a>
-      </div>
-    <div class="bal">50 <small>free req/day</small></div>
-    <div class="muted"><span class="en">One API for hundreds of LLMs, incl. &#39;:free&#39; variants</span><span class="zh">统一的大模型路由 API（含免费模型）</span></div>
-    
-    
-    <div class="muted">≈$10/mo</div>
-  </div>
-  
-  <div class="asset">
-    <div><span class="tier tB">B</span><a href="https://manus.im" target="_blank" rel="noopener"><b>Manus Free</b></a>
-      </div>
-    <div class="bal">300 <small>credits/day</small></div>
-    <div class="muted"><span class="en">General-purpose autonomous AI agent</span><span class="zh">通用 AI 智能体</span></div>
-    
-    
-    <div class="muted">≈$7.5/mo</div>
-  </div>
   </div>
   
 </section>
 
-<section id="todo">
-  <h2><span class="en">To-do</span><span class="zh">待办</span></h2>
+<section class="block reveal" id="today">
+  <div class="sh"><div><h2><span class="en">Today&#39;s check-ins</span><span class="zh">今日签到</span><span class="count">3/5</span></h2>
+    <p><span class="en">Every daily channel you signed up for: what happened, what you gained, your balance and streak.</span><span class="zh">你已注册的每个签到渠道：结果、到手多少、当前余额和连签天数。</span></p></div></div>
+  
+  <div class="grid">
+    
+    
+    <div class="card"><span class="edge tone-bad"></span>
+      <div class="between">
+        <div><div class="name"><span class="t">Kling AI</span></div><div class="dim small"><span class="en">AI image &amp; video</span><span class="zh">AI 图片与视频</span> · 09:12</div></div>
+        <span class="pill tone-bad"><span class="en">Login expired</span><span class="zh">登录失效</span></span>
+      </div>
+      
+      <div class="msg">Session expired: sign in again</div>
+    </div>
+    
+    
+    <div class="card"><span class="edge tone-warn"></span>
+      <div class="between">
+        <div><div class="name"><span class="t">Altare</span></div><div class="dim small"><span class="en">Cloud, compute &amp; hosting</span><span class="zh">云计算、算力与托管</span> · 09:12</div></div>
+        <span class="pill tone-warn"><span class="en">Do it by hand</span><span class="zh">需手动</span></span>
+      </div>
+      
+      <div class="msg">Open the daily rewards page and press claim yourself (automation is not allowed).</div>
+    </div>
+    
+    
+    <div class="card"><span class="edge tone-ok"></span>
+      <div class="between">
+        <div><div class="name"><span class="t">Genspark</span></div><div class="dim small"><span class="en">AI agents &amp; assistants</span><span class="zh">AI 智能体与助手</span> · 09:12</div></div>
+        <span class="pill tone-ok"><span class="en">Checked in</span><span class="zh">已签到</span></span>
+      </div>
+      
+      <div class="kv">
+        <div><div class="l"><span class="en">Gained</span><span class="zh">到手</span></div><div class="n pos">+100<small>credits</small></div></div>
+        <div><div class="l"><span class="en">Balance</span><span class="zh">余额</span></div><div class="n">300<small>credits</small></div></div>
+        
+      </div>
+      
+      <div class="msg">Daily Gift (granted on login)</div>
+    </div>
+    
+    
+    <div class="card"><span class="edge tone-ok"></span>
+      <div class="between">
+        <div><div class="name"><span class="t">PixAI</span></div><div class="dim small"><span class="en">AI image &amp; video</span><span class="zh">AI 图片与视频</span> · 09:12</div></div>
+        <span class="pill tone-ok"><span class="en">Checked in</span><span class="zh">已签到</span></span>
+      </div>
+      
+      <div class="kv">
+        <div><div class="l"><span class="en">Gained</span><span class="zh">到手</span></div><div class="n pos">+18,000<small>credits</small></div></div>
+        <div><div class="l"><span class="en">Balance</span><span class="zh">余额</span></div><div class="n">148,000<small>credits</small></div></div>
+        <div><div class="l"><span class="en">Streak</span><span class="zh">连签</span></div><div class="n">14<small><span class="en">days</span><span class="zh">天</span></small></div></div>
+      </div>
+      
+      <div class="msg">Daily 10,000 + 7-day bonus</div>
+    </div>
+    
+    
+    <div class="card"><span class="edge tone-info"></span>
+      <div class="between">
+        <div><div class="name"><span class="t">PixVerse</span></div><div class="dim small"><span class="en">AI image &amp; video</span><span class="zh">AI 图片与视频</span> · 09:12</div></div>
+        <span class="pill tone-info"><span class="en">Already done</span><span class="zh">今日已领</span></span>
+      </div>
+      
+      <div class="kv">
+        
+        <div><div class="l"><span class="en">Balance</span><span class="zh">余额</span></div><div class="n">60<small>credits</small></div></div>
+        
+      </div>
+      
+      <div class="msg">Daily login already claimed</div>
+    </div>
+    
+  </div>
+  
+</section>
+
+
+<section class="block reveal" id="soon">
+  <div class="sh"><div><h2><span class="en">Use it before it ends</span><span class="zh">到期前用掉</span><span class="count">1</span></h2>
+    <p><span class="en">Credits and perks you hold that run out within three weeks.</span><span class="zh">你手里三周内到期的额度和福利。</span></p></div></div>
+  <div class="soon">
+    
+    <a class="card" href="https://console.deepgram.com/signup" target="_blank" rel="noopener noreferrer">
+      <div class="days"><b>10</b><i><span class="en">days</span><span class="zh">天</span></i></div>
+      <div style="min-width:0"><div class="name"><span class="t">Deepgram $200</span></div>
+        <div class="dim small"><span class="en">Ends</span><span class="zh">到期</span> 2026-12-22 · 200 USD</div></div>
+    </a>
+    
+  </div>
+</section>
+
+
+<section class="block reveal" id="holdings">
+  <div class="sh"><div><h2><span class="en">Holdings</span><span class="zh">我的资产</span><span class="count">14</span></h2>
+    <p><span class="en">Everything you hold, by product type. Tap a card for the account, where to use it and what it needs.</span><span class="zh">你持有的全部福利，按产品类型分组。点开卡片查看账号、使用入口和要求。</span></p></div></div>
+  
+  <div class="filters">
+    <div class="chips" role="group" aria-label="Group" data-filter="hgroup">
+      <button class="chip" type="button" data-v="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span></button>
+      <button class="chip" type="button" data-v="llm-api" aria-pressed="false"><span class="en">LLM APIs</span><span class="zh">大模型 API</span></button><button class="chip" type="button" data-v="image-video" aria-pressed="false"><span class="en">AI image &amp; video</span><span class="zh">AI 图片与视频</span></button><button class="chip" type="button" data-v="voice-audio" aria-pressed="false"><span class="en">Voice &amp; audio</span><span class="zh">语音与音频</span></button><button class="chip" type="button" data-v="coding" aria-pressed="false"><span class="en">Coding agents &amp; app builders</span><span class="zh">编程智能体与应用生成</span></button><button class="chip" type="button" data-v="agents" aria-pressed="false"><span class="en">AI agents &amp; assistants</span><span class="zh">AI 智能体与助手</span></button><button class="chip" type="button" data-v="cloud" aria-pressed="false"><span class="en">Cloud, compute &amp; hosting</span><span class="zh">云计算、算力与托管</span></button><button class="chip" type="button" data-v="dev-tools" aria-pressed="false"><span class="en">Developer tools</span><span class="zh">开发者工具</span></button>
+    </div>
+    <div class="chips" role="group" aria-label="Status" data-filter="hstatus">
+      <button class="chip" type="button" data-v="all" aria-pressed="true"><span class="en">Any status</span><span class="zh">全部状态</span></button>
+      <button class="chip" type="button" data-v="active" aria-pressed="false"><span class="en">Active</span><span class="zh">有效</span></button>
+      <button class="chip" type="button" data-v="attention" aria-pressed="false"><span class="en">Needs you</span><span class="zh">需要你</span></button>
+      <button class="chip" type="button" data-v="ending" aria-pressed="false"><span class="en">Ending soon</span><span class="zh">即将到期</span></button>
+      <button class="chip" type="button" data-v="expired" aria-pressed="false"><span class="en">Expired</span><span class="zh">已过期</span></button>
+    </div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" placeholder="Search holdings" data-ph-en="Search holdings" data-ph-zh="搜索资产" aria-label="Search"></label>
+  </div>
+  
+  <div class="group" data-group="llm-api">
+    <div class="gh"><div><h3><span class="en">LLM APIs</span><span class="zh">大模型 API</span></h3><div class="intro"><span class="en">Call frontier and open models from your own code: chat, reasoning, long context.</span><span class="zh">在自己的代码里调用前沿与开源大模型：对话、推理、长上下文。</span></div></div>
+      <div class="gv">≈$40<span class="en">/mo</span><span class="zh">/月</span></div></div>
+    <div class="grid">
+      
+      
+      
+      <details class="card h" data-group="llm-api" data-status="active" data-ending="0" data-search="gemini api free tier gemini-api-free google&#39;s gemini models via ai studio api key 谷歌 gemini 大模型 api 免费档 demo@example.com google">
+        <summary>
+          <div class="between">
+            <div><div class="name"><span class="tier tier-S">S</span><span class="t">Gemini API free tier</span></div>
+              <div class="what"><span class="en">Google&#39;s Gemini models via AI Studio API key</span><span class="zh">谷歌 Gemini 大模型 API 免费档</span></div></div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="hfoot">
+            <div style="min-width:0">
+              <div class="bal" style="font-size:16px"><span class="en">≈$20/mo</span><span class="zh">≈$20/月</span></div>
+              <div class="row" style="margin-top:6px;gap:8px">
+                
+                <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+              </div>
+            </div>
+            
+          </div>
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Free rate-limited access to Gemini Flash / Flash-Lite and Gemma models with an AI Studio key</span><span class="zh">AI Studio Key 免费调用 Gemini Flash / Flash-Lite / Gemma（限速）</span></dd>
+            <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$20/mo</span><span class="zh">≈$20/月</span></dd>
+            <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
+            <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Evergreen</span><span class="zh">长期免费</span></dd>
+            <dt><span class="en">Needs</span><span class="zh">需要</span></dt><dd><span class="req"><span class="en">Google</span><span class="zh">谷歌账号</span></span></dd>
+            <dt><span class="en">Region</span><span class="zh">地区</span></dt><dd><span class="en">Global (not CN)</span><span class="zh">全球（不含 CN）</span></dd>
+            
+            
+            
+            <dt><span class="en">Note</span><span class="zh">备注</span></dt><dd>Flash-Lite and Gemma volume on the free tier</dd>
+            <dt><span class="en">Verified</span><span class="zh">核实</span></dt><dd>2026-12-11</dd>
+          </dl>
+          <div style="margin-top:14px"><a class="link" href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+        </div>
+      </details>
+      
+      
+      
+      <details class="card h" data-group="llm-api" data-status="active" data-ending="0" data-search="cloudflare workers ai cloudflare-workers-ai serverless ai inference api at the edge cloudflare 无服务器 ai 推理 api demo@example.com cloudflare">
+        <summary>
+          <div class="between">
+            <div><div class="name"><span class="tier tier-A">A</span><span class="t">Cloudflare Workers AI</span></div>
+              <div class="what"><span class="en">Serverless AI inference API at the edge</span><span class="zh">Cloudflare 无服务器 AI 推理 API</span></div></div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="hfoot">
+            <div style="min-width:0">
+              <div class="bal">10,000<small>Neurons/day</small></div>
+              
+              <div class="row" style="margin-top:6px;gap:8px">
+                
+                <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+              </div>
+            </div>
+            
+          </div>
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">10,000 Neurons per day free on the Workers Free plan (resets 00:00 UTC), plus Workers free requests</span><span class="zh">每天 10,000 Neurons 免费额度（UTC 0 点重置）+ Workers 免费套餐</span></dd>
+            <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$10/mo</span><span class="zh">≈$10/月</span></dd>
+            <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
+            <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Evergreen</span><span class="zh">长期免费</span></dd>
+            <dt><span class="en">Needs</span><span class="zh">需要</span></dt><dd><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span></dd>
+            <dt><span class="en">Region</span><span class="zh">地区</span></dt><dd><span class="en">Global</span><span class="zh">全球</span></dd>
+            
+            
+            
+            
+            <dt><span class="en">Verified</span><span class="zh">核实</span></dt><dd>2026-12-11</dd>
+          </dl>
+          <div style="margin-top:14px"><a class="link" href="https://dash.cloudflare.com" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+        </div>
+      </details>
+      
+      
+      
+      <details class="card h" data-group="llm-api" data-status="active" data-ending="0" data-search="openrouter free models openrouter-free one api for hundreds of llms, incl. &#39;:free&#39; variants 统一的大模型路由 api（含免费模型） demo@example.com openrouter">
+        <summary>
+          <div class="between">
+            <div><div class="name"><span class="tier tier-A">A</span><span class="t">OpenRouter free models</span></div>
+              <div class="what"><span class="en">One API for hundreds of LLMs, incl. &#39;:free&#39; variants</span><span class="zh">统一的大模型路由 API（含免费模型）</span></div></div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="hfoot">
+            <div style="min-width:0">
+              <div class="bal">50<small>free req/day</small></div>
+              
+              <div class="row" style="margin-top:6px;gap:8px">
+                
+                <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+              </div>
+            </div>
+            
+          </div>
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Free &#39;:free&#39; models at 20 RPM and 50 requests/day (1,000/day after ever buying $10 of credit)</span><span class="zh">免费模型每天 50 次（累计充值 10 美元后 1,000 次/天），20 RPM</span></dd>
+            <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$10/mo</span><span class="zh">≈$10/月</span></dd>
+            <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
+            <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Evergreen</span><span class="zh">长期免费</span></dd>
+            <dt><span class="en">Needs</span><span class="zh">需要</span></dt><dd><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span></dd>
+            <dt><span class="en">Region</span><span class="zh">地区</span></dt><dd><span class="en">Global</span><span class="zh">全球</span></dd>
+            
+            
+            
+            
+            <dt><span class="en">Verified</span><span class="zh">核实</span></dt><dd>2026-12-11</dd>
+          </dl>
+          <div style="margin-top:14px"><a class="link" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+        </div>
+      </details>
+      
+    </div>
+  </div>
+  
+  <div class="group" data-group="image-video">
+    <div class="gh"><div><h3><span class="en">AI image &amp; video</span><span class="zh">AI 图片与视频</span></h3><div class="intro"><span class="en">Generate images and video clips from text or a reference picture.</span><span class="zh">用文字或参考图生成图片和视频。</span></div></div>
+      <div class="gv">≈$23<span class="en">/mo</span><span class="zh">/月</span></div></div>
+    <div class="grid">
+      
+      
+      
+      <details class="card h" data-group="image-video" data-status="active" data-ending="0" data-search="dreamina dreamina capcut&#39;s ai image and video generator (international jimeng) 剪映国际版 ai 图片/视频（海外即梦） demo@example.com capcut (bytedance)">
+        <summary>
+          <div class="between">
+            <div><div class="name"><span class="tier tier-B">B</span><span class="t">Dreamina</span></div>
+              <div class="what"><span class="en">CapCut&#39;s AI image and video generator (international Jimeng)</span><span class="zh">剪映国际版 AI 图片/视频（海外即梦）</span></div></div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="hfoot">
+            <div style="min-width:0">
+              <div class="bal">420<small>credits</small></div>
+              
+              <div class="row" style="margin-top:6px;gap:8px">
+                
+                <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+              </div>
+            </div>
+            <svg class="spark" viewBox="0 0 120 32" aria-label="balance trend"><polygon points="3,32 3.0,29.0 22.0,24.7 41.0,20.3 60.0,16.0 79.0,11.7 98.0,7.3 117.0,3.0 117,32" fill="url(#fa-area)"/><polyline points="3.0,29.0 22.0,24.7 41.0,20.3 60.0,16.0 79.0,11.7 98.0,7.3 117.0,3.0" fill="none" stroke="url(#fa-spark)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          </div>
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Daily free credits (about 120/day in the US; amount varies by region); claimable 24 h after the previous claim; expire end of day</span><span class="zh">每日免费积分（美区约 120，各地区不同），距上次领取满 24 小时可再领，当日过期</span></dd>
+            <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$8/mo</span><span class="zh">≈$8/月</span></dd>
+            <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
+            <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Every 24 h</span><span class="zh">每 24 小时</span></dd>
+            <dt><span class="en">Needs</span><span class="zh">需要</span></dt><dd><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span></dd>
+            <dt><span class="en">Region</span><span class="zh">地区</span></dt><dd><span class="en">Global</span><span class="zh">全球</span></dd>
+            
+            
+            <dt><span class="en">Last claimed</span><span class="zh">上次领取</span></dt><dd>12-11 09:12</dd>
+            
+            <dt><span class="en">Verified</span><span class="zh">核实</span></dt><dd>2026-12-11</dd>
+          </dl>
+          <div style="margin-top:14px"><a class="link" href="https://dreamina.capcut.com" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+        </div>
+      </details>
+      
+      
+      
+      <details class="card h" data-group="image-video" data-status="attention" data-ending="0" data-search="kling ai kling kuaishou&#39;s ai video and image generator 快手可灵 ai 视频/图片 demo@example.com kuaishou">
+        <summary>
+          <div class="between">
+            <div><div class="name"><span class="tier tier-B">B</span><span class="t">Kling AI</span></div>
+              <div class="what"><span class="en">Kuaishou&#39;s AI video and image generator</span><span class="zh">快手可灵 AI 视频/图片</span></div></div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="hfoot">
+            <div style="min-width:0">
+              <div class="bal" style="font-size:16px"><span class="en">≈$3/mo</span><span class="zh">≈$3/月</span></div>
+              <div class="row" style="margin-top:6px;gap:8px">
+                <span class="pill tone-bad"><span class="en">Login expired</span><span class="zh">登录失效</span></span>
+                
+                <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+              </div>
+            </div>
+            
+          </div>
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Free accounts get one login credit pack per month (daily login credits are for paid plans)</span><span class="zh">免费账号每月可领一次登录积分（每日登录积分仅限付费会员）</span></dd>
+            <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$3/mo</span><span class="zh">≈$3/月</span></dd>
+            <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
+            <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Monthly</span><span class="zh">每月</span></dd>
+            <dt><span class="en">Needs</span><span class="zh">需要</span></dt><dd><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span></dd>
+            <dt><span class="en">Region</span><span class="zh">地区</span></dt><dd><span class="en">Global</span><span class="zh">全球</span></dd>
+            
+            
+            
+            
+            <dt><span class="en">Verified</span><span class="zh">核实</span></dt><dd>2026-12-11</dd>
+          </dl>
+          <div style="margin-top:14px"><a class="link" href="https://kling.ai" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+        </div>
+      </details>
+      
+      
+      
+      <details class="card h" data-group="image-video" data-status="active" data-ending="0" data-search="pixai pixai anime-style ai image generator 二次元 ai 绘图 demo@example.com pixai">
+        <summary>
+          <div class="between">
+            <div><div class="name"><span class="tier tier-B">B</span><span class="t">PixAI</span></div>
+              <div class="what"><span class="en">Anime-style AI image generator</span><span class="zh">二次元 AI 绘图</span></div></div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="hfoot">
+            <div style="min-width:0">
+              <div class="bal">148,000<small>credits</small></div>
+              
+              <div class="row" style="margin-top:6px;gap:8px">
+                
+                <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+              </div>
+            </div>
+            <svg class="spark" viewBox="0 0 120 32" aria-label="balance trend"><polygon points="3,32 3.0,29.0 11.8,27.1 20.5,25.2 29.3,23.3 38.1,21.5 46.8,19.6 55.6,17.7 64.4,15.8 73.2,13.9 81.9,12.0 90.7,10.2 99.5,8.3 108.2,6.4 117.0,3.0 117,32" fill="url(#fa-area)"/><polyline points="3.0,29.0 11.8,27.1 20.5,25.2 29.3,23.3 38.1,21.5 46.8,19.6 55.6,17.7 64.4,15.8 73.2,13.9 81.9,12.0 90.7,10.2 99.5,8.3 108.2,6.4 117.0,3.0" fill="none" stroke="url(#fa-spark)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          </div>
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">10,000 credits per day from the daily claim, plus a 7-day streak bonus ladder; credits do not expire</span><span class="zh">每日签到领 10,000 积分 + 7 天连签奖励，积分不过期</span></dd>
+            <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$7/mo</span><span class="zh">≈$7/月</span></dd>
+            <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
+            <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Daily</span><span class="zh">每日</span></dd>
+            <dt><span class="en">Needs</span><span class="zh">需要</span></dt><dd><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span></dd>
+            <dt><span class="en">Region</span><span class="zh">地区</span></dt><dd><span class="en">Global</span><span class="zh">全球</span></dd>
+            
+            <dt><span class="en">Streak</span><span class="zh">连签</span></dt><dd>14 <span class="en">days</span><span class="zh">天</span></dd>
+            <dt><span class="en">Last claimed</span><span class="zh">上次领取</span></dt><dd>12-12 09:12</dd>
+            
+            <dt><span class="en">Verified</span><span class="zh">核实</span></dt><dd>2026-12-11</dd>
+          </dl>
+          <div style="margin-top:14px"><a class="link" href="https://pixai.art" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+        </div>
+      </details>
+      
+      
+      
+      <details class="card h" data-group="image-video" data-status="active" data-ending="0" data-search="pixverse pixverse ai video generator ai 视频生成 demo@example.com pixverse">
+        <summary>
+          <div class="between">
+            <div><div class="name"><span class="tier tier-B">B</span><span class="t">PixVerse</span></div>
+              <div class="what"><span class="en">AI video generator</span><span class="zh">AI 视频生成</span></div></div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="hfoot">
+            <div style="min-width:0">
+              <div class="bal">60<small>credits</small></div>
+              
+              <div class="row" style="margin-top:6px;gap:8px">
+                
+                <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+              </div>
+            </div>
+            <svg class="spark" viewBox="0 0 120 32" aria-label="balance trend"><polygon points="3,32 3.0,20.3 11.8,29.0 20.5,3.0 29.3,11.7 46.8,29.0 55.6,3.0 64.4,11.7 73.2,20.3 81.9,29.0 90.7,3.0 99.5,11.7 108.2,20.3 117.0,20.3 117,32" fill="url(#fa-area)"/><polyline points="3.0,20.3 11.8,29.0 20.5,3.0 29.3,11.7 46.8,29.0 55.6,3.0 64.4,11.7 73.2,20.3 81.9,29.0 90.7,3.0 99.5,11.7 108.2,20.3 117.0,20.3" fill="none" stroke="url(#fa-spark)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          </div>
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">30 credits per day on first login after 00:00 UTC (same-day expiry), plus 60 at sign-up</span><span class="zh">每天首次登录送 30 积分（当日过期），注册另送 60</span></dd>
+            <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$5/mo</span><span class="zh">≈$5/月</span></dd>
+            <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
+            <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Daily</span><span class="zh">每日</span></dd>
+            <dt><span class="en">Needs</span><span class="zh">需要</span></dt><dd><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span></dd>
+            <dt><span class="en">Region</span><span class="zh">地区</span></dt><dd><span class="en">Global</span><span class="zh">全球</span></dd>
+            
+            
+            <dt><span class="en">Last claimed</span><span class="zh">上次领取</span></dt><dd>12-12 09:12</dd>
+            <dt><span class="en">Note</span><span class="zh">备注</span></dt><dd>Daily credits expire the same day</dd>
+            <dt><span class="en">Verified</span><span class="zh">核实</span></dt><dd>2026-12-11</dd>
+          </dl>
+          <div style="margin-top:14px"><a class="link" href="https://app.pixverse.ai" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+        </div>
+      </details>
+      
+    </div>
+  </div>
+  
+  <div class="group" data-group="voice-audio">
+    <div class="gh"><div><h3><span class="en">Voice &amp; audio</span><span class="zh">语音与音频</span></h3><div class="intro"><span class="en">Speech-to-text, lifelike text-to-speech, dubbing and music generation.</span><span class="zh">语音转文字、逼真配音、配音翻译与音乐生成。</span></div></div>
+      <div class="gv">≈$3<span class="en">/mo</span><span class="zh">/月</span> · $200 <span class="en">one-time</span><span class="zh">一次性</span></div></div>
+    <div class="grid">
+      
+      
+      
+      <details class="card h" data-group="voice-audio" data-status="active" data-ending="1" data-search="deepgram $200 deepgram-200 speech-to-text, tts and voice-agent api 语音转文字/tts/语音智能体 api demo@example.com deepgram">
+        <summary>
+          <div class="between">
+            <div><div class="name"><span class="tier tier-S">S</span><span class="t">Deepgram $200</span></div>
+              <div class="what"><span class="en">Speech-to-text, TTS and voice-agent API</span><span class="zh">语音转文字/TTS/语音智能体 API</span></div></div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="hfoot">
+            <div style="min-width:0">
+              <div class="bal">200<small>USD</small></div>
+              
+              <div class="row" style="margin-top:6px;gap:8px">
+                
+                <span class="cd warm"><span class="en">10 days left</span><span class="zh">还剩 10 天</span></span>
+              </div>
+            </div>
+            
+          </div>
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">$200 free credit, no card, credit does not expire</span><span class="zh">注册送 200 美元，无需信用卡，不过期</span></dd>
+            <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">$200</span><span class="zh">$200</span></dd>
+            <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
+            <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">One-time</span><span class="zh">一次性</span></dd>
+            <dt><span class="en">Needs</span><span class="zh">需要</span></dt><dd><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span></dd>
+            <dt><span class="en">Region</span><span class="zh">地区</span></dt><dd><span class="en">Global</span><span class="zh">全球</span></dd>
+            <dt><span class="en">Ends</span><span class="zh">到期</span></dt><dd>2026-12-22</dd>
+            
+            
+            <dt><span class="en">Note</span><span class="zh">备注</span></dt><dd>Use the credit before it lapses</dd>
+            <dt><span class="en">Verified</span><span class="zh">核实</span></dt><dd>2026-12-11</dd>
+          </dl>
+          <div style="margin-top:14px"><a class="link" href="https://console.deepgram.com/signup" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+        </div>
+      </details>
+      
+      
+      
+      <details class="card h" data-group="voice-audio" data-status="active" data-ending="0" data-search="elevenlabs free elevenlabs-free leading ai voice, tts, dubbing and music platform 顶级 ai 配音/语音/音乐 demo@example.com elevenlabs">
+        <summary>
+          <div class="between">
+            <div><div class="name"><span class="tier tier-B">B</span><span class="t">ElevenLabs Free</span></div>
+              <div class="what"><span class="en">Leading AI voice, TTS, dubbing and music platform</span><span class="zh">顶级 AI 配音/语音/音乐</span></div></div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="hfoot">
+            <div style="min-width:0">
+              <div class="bal">10,000<small>chars/mo</small></div>
+              
+              <div class="row" style="margin-top:6px;gap:8px">
+                
+                <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+              </div>
+            </div>
+            
+          </div>
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">10,000 credits per month (about 10 min of TTS); non-commercial with attribution; no rollover</span><span class="zh">每月 10,000 积分（约 10 分钟语音），非商用需署名，不累积</span></dd>
+            <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$3/mo</span><span class="zh">≈$3/月</span></dd>
+            <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
+            <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Evergreen</span><span class="zh">长期免费</span></dd>
+            <dt><span class="en">Needs</span><span class="zh">需要</span></dt><dd><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span></dd>
+            <dt><span class="en">Region</span><span class="zh">地区</span></dt><dd><span class="en">Global</span><span class="zh">全球</span></dd>
+            
+            
+            
+            
+            <dt><span class="en">Verified</span><span class="zh">核实</span></dt><dd>2026-12-12</dd>
+          </dl>
+          <div style="margin-top:14px"><a class="link" href="https://elevenlabs.io/app" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+        </div>
+      </details>
+      
+    </div>
+  </div>
+  
+  <div class="group" data-group="coding">
+    <div class="gh"><div><h3><span class="en">Coding agents &amp; app builders</span><span class="zh">编程智能体与应用生成</span></h3><div class="intro"><span class="en">AI pair programmers and chat-to-app builders that write and ship code for you.</span><span class="zh">帮你写代码、直接生成并上线应用的 AI 编程工具。</span></div></div>
+      <div class="gv">≈$10<span class="en">/mo</span><span class="zh">/月</span></div></div>
+    <div class="grid">
+      
+      
+      
+      <details class="card h" data-group="coding" data-status="active" data-ending="0" data-search="github copilot free github-copilot-free ai pair programmer in vs code, jetbrains and github github 官方 ai 写代码助手 demo@example.com github (microsoft)">
+        <summary>
+          <div class="between">
+            <div><div class="name"><span class="tier tier-A">A</span><span class="t">GitHub Copilot Free</span></div>
+              <div class="what"><span class="en">AI pair programmer in VS Code, JetBrains and GitHub</span><span class="zh">GitHub 官方 AI 写代码助手</span></div></div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="hfoot">
+            <div style="min-width:0">
+              <div class="bal">2,000<small>completions/mo</small></div>
+              
+              <div class="row" style="margin-top:6px;gap:8px">
+                
+                <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+              </div>
+            </div>
+            
+          </div>
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">2,000 code completions per month plus a limited AI-credit allowance for chat and agent mode; no card</span><span class="zh">每月 2,000 次补全 + 少量对话/智能体额度，无需信用卡</span></dd>
+            <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">$10/mo</span><span class="zh">$10/月</span></dd>
+            <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
+            <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Evergreen</span><span class="zh">长期免费</span></dd>
+            <dt><span class="en">Needs</span><span class="zh">需要</span></dt><dd><span class="req"><span class="en">GitHub</span><span class="zh">GitHub</span></span></dd>
+            <dt><span class="en">Region</span><span class="zh">地区</span></dt><dd><span class="en">Global</span><span class="zh">全球</span></dd>
+            
+            
+            
+            
+            <dt><span class="en">Verified</span><span class="zh">核实</span></dt><dd>2026-12-12</dd>
+          </dl>
+          <div style="margin-top:14px"><a class="link" href="https://github.com/features/copilot/plans" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+        </div>
+      </details>
+      
+    </div>
+  </div>
+  
+  <div class="group" data-group="agents">
+    <div class="gh"><div><h3><span class="en">AI agents &amp; assistants</span><span class="zh">AI 智能体与助手</span></h3><div class="intro"><span class="en">General agents that research, browse, write slides and answer questions.</span><span class="zh">能调研、浏览网页、做幻灯片、回答问题的通用智能体。</span></div></div>
+      <div class="gv">≈$15<span class="en">/mo</span><span class="zh">/月</span></div></div>
+    <div class="grid">
+      
+      
+      
+      <details class="card h" data-group="agents" data-status="active" data-ending="0" data-search="genspark genspark ai super-agent workspace (research, slides, sheets) ai 超级智能体工作台 demo@example.com genspark">
+        <summary>
+          <div class="between">
+            <div><div class="name"><span class="tier tier-B">B</span><span class="t">Genspark</span></div>
+              <div class="what"><span class="en">AI super-agent workspace (research, slides, sheets)</span><span class="zh">AI 超级智能体工作台</span></div></div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="hfoot">
+            <div style="min-width:0">
+              <div class="bal">300<small>credits</small></div>
+              
+              <div class="row" style="margin-top:6px;gap:8px">
+                
+                <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+              </div>
+            </div>
+            <svg class="spark" viewBox="0 0 120 32" aria-label="balance trend"><polygon points="3,32 3.0,29.0 11.8,16.0 20.5,29.0 29.3,29.0 38.1,16.0 46.8,29.0 55.6,29.0 64.4,16.0 81.9,29.0 90.7,16.0 99.5,29.0 108.2,29.0 117.0,3.0 117,32" fill="url(#fa-area)"/><polyline points="3.0,29.0 11.8,16.0 20.5,29.0 29.3,29.0 38.1,16.0 46.8,29.0 55.6,29.0 64.4,16.0 81.9,29.0 90.7,16.0 99.5,29.0 108.2,29.0 117.0,3.0" fill="none" stroke="url(#fa-spark)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          </div>
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">100 credits per day, each grant expires 24 h later; stops after an unpublished lifetime free allowance</span><span class="zh">每天登录送 100 积分（24 小时过期，终身免费总量有限）</span></dd>
+            <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$7.5/mo</span><span class="zh">≈$7.5/月</span></dd>
+            <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
+            <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Daily</span><span class="zh">每日</span></dd>
+            <dt><span class="en">Needs</span><span class="zh">需要</span></dt><dd><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span></dd>
+            <dt><span class="en">Region</span><span class="zh">地区</span></dt><dd><span class="en">Global</span><span class="zh">全球</span></dd>
+            
+            
+            <dt><span class="en">Last claimed</span><span class="zh">上次领取</span></dt><dd>12-12 09:12</dd>
+            <dt><span class="en">Note</span><span class="zh">备注</span></dt><dd>Daily gift expires 24 h after grant</dd>
+            <dt><span class="en">Verified</span><span class="zh">核实</span></dt><dd>2026-12-11</dd>
+          </dl>
+          <div style="margin-top:14px"><a class="link" href="https://www.genspark.ai" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+        </div>
+      </details>
+      
+      
+      
+      <details class="card h" data-group="agents" data-status="active" data-ending="0" data-search="manus free manus-free general-purpose autonomous ai agent 通用 ai 智能体 demo@example.com manus">
+        <summary>
+          <div class="between">
+            <div><div class="name"><span class="tier tier-B">B</span><span class="t">Manus Free</span></div>
+              <div class="what"><span class="en">General-purpose autonomous AI agent</span><span class="zh">通用 AI 智能体</span></div></div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="hfoot">
+            <div style="min-width:0">
+              <div class="bal">300<small>credits/day</small></div>
+              
+              <div class="row" style="margin-top:6px;gap:8px">
+                
+                <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+              </div>
+            </div>
+            
+          </div>
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">300 credits refreshed daily, use-it-or-lose-it, capped at 1,500 per month</span><span class="zh">每天自动补到 300 积分（不累积），每月上限 1,500</span></dd>
+            <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$7.5/mo</span><span class="zh">≈$7.5/月</span></dd>
+            <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
+            <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Evergreen</span><span class="zh">长期免费</span></dd>
+            <dt><span class="en">Needs</span><span class="zh">需要</span></dt><dd><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span></dd>
+            <dt><span class="en">Region</span><span class="zh">地区</span></dt><dd><span class="en">Global (not CN)</span><span class="zh">全球（不含 CN）</span></dd>
+            
+            
+            
+            
+            <dt><span class="en">Verified</span><span class="zh">核实</span></dt><dd>2026-12-11</dd>
+          </dl>
+          <div style="margin-top:14px"><a class="link" href="https://manus.im" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+        </div>
+      </details>
+      
+    </div>
+  </div>
+  
+  <div class="group" data-group="cloud">
+    <div class="gh"><div><h3><span class="en">Cloud, compute &amp; hosting</span><span class="zh">云计算、算力与托管</span></h3><div class="intro"><span class="en">Cloud credits, GPUs, sandboxes and always-free servers to run your projects.</span><span class="zh">云平台赠金、GPU、沙箱与永久免费服务器，用来跑你的项目。</span></div></div>
+      <div class="gv">≈$4<span class="en">/mo</span><span class="zh">/月</span></div></div>
+    <div class="grid">
+      
+      
+      
+      <details class="card h" data-group="cloud" data-status="active" data-ending="0" data-search="altare altare free always-on cloud containers and app/game-server hosting 永久免费云主机/容器 demo@example.com altare">
+        <summary>
+          <div class="between">
+            <div><div class="name"><span class="tier tier-B">B</span><span class="t">Altare</span></div>
+              <div class="what"><span class="en">Free always-on cloud containers and app/game-server hosting</span><span class="zh">永久免费云主机/容器</span></div></div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="hfoot">
+            <div style="min-width:0">
+              <div class="bal">250.24<small>Bolts</small></div>
+              
+              <div class="row" style="margin-top:6px;gap:8px">
+                
+                <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+              </div>
+            </div>
+            <svg class="spark" viewBox="0 0 120 32" aria-label="balance trend"><polygon points="3,32 3.0,29.0 12.5,27.2 22.0,25.4 31.5,23.5 41.0,21.5 50.5,19.4 60.0,17.2 69.5,15.0 79.0,12.6 88.5,10.2 98.0,7.8 107.5,5.4 117.0,3.0 117,32" fill="url(#fa-area)"/><polyline points="3.0,29.0 12.5,27.2 22.0,25.4 31.5,23.5 41.0,21.5 50.5,19.4 60.0,17.2 69.5,15.0 79.0,12.6 88.5,10.2 98.0,7.8 107.5,5.4 117.0,3.0" fill="none" stroke="url(#fa-spark)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          </div>
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Always Free team resources (no expiry) plus daily Bolts: 13.33/day +0.67 per streak day (max 20); Bolts buy permanent RAM/CPU</span><span class="zh">永久免费套餐 + 每日签到 Bolts（13.33 起，连签递增，上限 20），可兑换永久资源</span></dd>
+            <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$4/mo</span><span class="zh">≈$4/月</span></dd>
+            <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
+            <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Daily</span><span class="zh">每日</span></dd>
+            <dt><span class="en">Needs</span><span class="zh">需要</span></dt><dd><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span></dd>
+            <dt><span class="en">Region</span><span class="zh">地区</span></dt><dd><span class="en">Global</span><span class="zh">全球</span></dd>
+            
+            <dt><span class="en">Streak</span><span class="zh">连签</span></dt><dd>13 <span class="en">days</span><span class="zh">天</span></dd>
+            <dt><span class="en">Last claimed</span><span class="zh">上次领取</span></dt><dd>12-11 09:12</dd>
+            
+            <dt><span class="en">Verified</span><span class="zh">核实</span></dt><dd>2026-12-11</dd>
+          </dl>
+          <div style="margin-top:14px"><a class="link" href="https://altare.gg" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+        </div>
+      </details>
+      
+    </div>
+  </div>
+  
+  <div class="group" data-group="dev-tools">
+    <div class="gh"><div><h3><span class="en">Developer tools</span><span class="zh">开发者工具</span></h3><div class="intro"><span class="en">IDEs, cloud dev environments and specialised developer platforms.</span><span class="zh">IDE、云端开发环境和各类专业开发平台。</span></div></div>
+      <div class="gv">≈$25<span class="en">/mo</span><span class="zh">/月</span></div></div>
+    <div class="grid">
+      
+      
+      
+      <details class="card h" data-group="dev-tools" data-status="active" data-ending="0" data-search="jetbrains ides non-commercial jetbrains-noncommercial professional ides: webstorm, rider, clion, rustrover, datagrip... jetbrains 全家 ide 非商用免费 demo@example.com jetbrains">
+        <summary>
+          <div class="between">
+            <div><div class="name"><span class="tier tier-S">S</span><span class="t">JetBrains IDEs non-commercial</span></div>
+              <div class="what"><span class="en">Professional IDEs: WebStorm, Rider, CLion, RustRover, DataGrip...</span><span class="zh">JetBrains 全家 IDE 非商用免费</span></div></div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="hfoot">
+            <div style="min-width:0">
+              <div class="bal" style="font-size:16px"><span class="en">≈$25/mo</span><span class="zh">≈$25/月</span></div>
+              <div class="row" style="margin-top:6px;gap:8px">
+                
+                <span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+              </div>
+            </div>
+            
+          </div>
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Full WebStorm, Rider, CLion, RustRover, RubyMine and DataGrip free for non-commercial use (yearly renewal)</span><span class="zh">WebStorm/Rider/CLion/RustRover/RubyMine/DataGrip 非商业用途免费（按年续）</span></dd>
+            <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$25/mo</span><span class="zh">≈$25/月</span></dd>
+            <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
+            <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Evergreen</span><span class="zh">长期免费</span></dd>
+            <dt><span class="en">Needs</span><span class="zh">需要</span></dt><dd><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span></dd>
+            <dt><span class="en">Region</span><span class="zh">地区</span></dt><dd><span class="en">Global</span><span class="zh">全球</span></dd>
+            
+            
+            
+            <dt><span class="en">Note</span><span class="zh">备注</span></dt><dd>Non-commercial licence, renews yearly</dd>
+            <dt><span class="en">Verified</span><span class="zh">核实</span></dt><dd>2026-12-11</dd>
+          </dl>
+          <div style="margin-top:14px"><a class="link" href="https://www.jetbrains.com/non-commercial" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
+        </div>
+      </details>
+      
+    </div>
+  </div>
+  
+  <div class="empty hidden" id="noh"><span class="en">No holdings match.</span><span class="zh">没有匹配的资产。</span></div>
+  
+</section>
+
+<section class="block reveal" id="history">
+  <div class="sh"><div><h2><span class="en">Last 14 days</span><span class="zh">近 14 天</span></h2>
+    <p><span class="en">Check-ins per day since you started recording (14 days with data).</span><span class="zh">每天的签到结果（已有 14 天记录）。</span></p></div></div>
+  <div class="hist">
+    <div class="card chart">
+      <div class="row" style="justify-content:space-between"><b><span class="en">Daily check-ins</span><span class="zh">每日签到</span></b><span class="dim small">11-29 → 12-12</span></div>
+      <div class="bars" role="img" aria-label="check-ins per day">
+        
+        <div class="bar" title="2026-11-29: 5 ok, 0 failed, 0 other">
+          <i class="s-ok" style="height:100.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i>
+        </div>
+        
+        <div class="bar" title="2026-11-30: 4 ok, 0 failed, 0 other">
+          <i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i>
+        </div>
+        
+        <div class="bar" title="2026-12-01: 5 ok, 0 failed, 0 other">
+          <i class="s-ok" style="height:100.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i>
+        </div>
+        
+        <div class="bar" title="2026-12-02: 4 ok, 0 failed, 0 other">
+          <i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i>
+        </div>
+        
+        <div class="bar" title="2026-12-03: 4 ok, 1 failed, 0 other">
+          <i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:20.0%"></i>
+        </div>
+        
+        <div class="bar" title="2026-12-04: 4 ok, 0 failed, 0 other">
+          <i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i>
+        </div>
+        
+        <div class="bar" title="2026-12-05: 5 ok, 0 failed, 0 other">
+          <i class="s-ok" style="height:100.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i>
+        </div>
+        
+        <div class="bar" title="2026-12-06: 4 ok, 0 failed, 0 other">
+          <i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i>
+        </div>
+        
+        <div class="bar" title="2026-12-07: 4 ok, 1 failed, 0 other">
+          <i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:20.0%"></i>
+        </div>
+        
+        <div class="bar" title="2026-12-08: 4 ok, 0 failed, 0 other">
+          <i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i>
+        </div>
+        
+        <div class="bar" title="2026-12-09: 5 ok, 0 failed, 0 other">
+          <i class="s-ok" style="height:100.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i>
+        </div>
+        
+        <div class="bar" title="2026-12-10: 4 ok, 0 failed, 0 other">
+          <i class="s-ok" style="height:80.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i>
+        </div>
+        
+        <div class="bar" title="2026-12-11: 5 ok, 0 failed, 0 other">
+          <i class="s-ok" style="height:100.0%"></i><i class="s-oth" style="height:0.0%"></i><i class="s-bad" style="height:0.0%"></i>
+        </div>
+        
+        <div class="bar today" title="2026-12-12: 3 ok, 1 failed, 1 other">
+          <i class="s-ok" style="height:60.0%"></i><i class="s-oth" style="height:20.0%"></i><i class="s-bad" style="height:20.0%"></i>
+        </div>
+        
+      </div>
+      <div class="xl"><div><div>29</div><div class="wd"><span class="en">S</span><span class="zh">日</span></div></div><div><div>30</div><div class="wd"><span class="en">M</span><span class="zh">一</span></div></div><div><div>1</div><div class="wd"><span class="en">T</span><span class="zh">二</span></div></div><div><div>2</div><div class="wd"><span class="en">W</span><span class="zh">三</span></div></div><div><div>3</div><div class="wd"><span class="en">T</span><span class="zh">四</span></div></div><div><div>4</div><div class="wd"><span class="en">F</span><span class="zh">五</span></div></div><div><div>5</div><div class="wd"><span class="en">S</span><span class="zh">六</span></div></div><div><div>6</div><div class="wd"><span class="en">S</span><span class="zh">日</span></div></div><div><div>7</div><div class="wd"><span class="en">M</span><span class="zh">一</span></div></div><div><div>8</div><div class="wd"><span class="en">T</span><span class="zh">二</span></div></div><div><div>9</div><div class="wd"><span class="en">W</span><span class="zh">三</span></div></div><div><div>10</div><div class="wd"><span class="en">T</span><span class="zh">四</span></div></div><div><div>11</div><div class="wd"><span class="en">F</span><span class="zh">五</span></div></div><div><div>12</div><div class="wd"><span class="en">S</span><span class="zh">六</span></div></div></div>
+      <div class="legend"><span><i style="background:var(--ok)"></i><span class="en">Done</span><span class="zh">完成</span></span><span><i style="background:var(--warn)"></i><span class="en">Needed you</span><span class="zh">需要你</span></span><span><i style="background:var(--bad)"></i><span class="en">Failed</span><span class="zh">失败</span></span></div>
+    </div>
+    <div class="card stat">
+      <div class="dim small"><span class="en">Success rate</span><span class="zh">成功率</span></div>
+      <div class="big"><span data-count="94">94</span><small>%</small></div>
+      <hr>
+      <div class="kv" style="margin-top:0">
+        <div><div class="l"><span class="en">Done</span><span class="zh">完成</span></div><div class="n pos">60</div></div>
+        <div><div class="l"><span class="en">Failed</span><span class="zh">失败</span></div><div class="n" style="color:var(--bad)">3</div></div>
+        <div><div class="l"><span class="en">Days recorded</span><span class="zh">记录天数</span></div><div class="n">14</div></div>
+      </div>
+      <hr><div class="dim small"><span class="en">Gained in 14 days</span><span class="zh">14 天累计到手</span></div>
+      <div class="kv" style="margin-top:8px"><div><div class="n pos">+149,720<small>credits</small></div></div><div><div class="n pos">+230.24<small>Bolts</small></div></div></div>
+      <div class="dim small" style="margin-top:14px"><span class="en">First record</span><span class="zh">首次记录</span>: 2026-11-29</div>
+    </div>
+  </div>
+</section>
+
+<section class="block reveal" id="onboarding">
+  
+  <div class="sh"><div><h2><span class="en">Onboarding</span><span class="zh">注册进度</span><span class="count">14/34</span></h2>
+    <p><span class="en">Every offer you&#39;re eligible for, from not-yet-tried to signed up. A failed sign-up is retried after a pause; check-ins wait until it works.</span><span class="zh">你符合条件的每个福利，从未尝试到已注册。注册失败会隔一段时间重试；签到会等注册成功后再开始。</span></p></div></div>
+  
+  <div class="seg" role="img" aria-label="14 of 34 signed up">
+    <i class="s1" style="width:41.18%"></i><i class="s2" style="width:2.94%"></i><i class="s3" style="width:2.94%"></i><i class="s4" style="width:2.94%"></i>
+  </div>
+  <div class="ob">
+    
+    <div class="card"><div class="n" data-count="14">14</div><div class="lb" style="color:var(--ok)"><span class="en">Signed up</span><span class="zh">已注册</span></div></div>
+    
+    <div class="card"><div class="n" data-count="1">1</div><div class="lb" style="color:var(--bad)"><span class="en">Failed</span><span class="zh">失败</span></div></div>
+    
+    <div class="card"><div class="n" data-count="1">1</div><div class="lb" style="color:var(--warn)"><span class="en">Needs you</span><span class="zh">需要你</span></div></div>
+    
+    <div class="card"><div class="n" data-count="17">17</div><div class="lb" style="color:var(--idle)"><span class="en">Pending</span><span class="zh">待注册</span></div></div>
+    
+    <div class="card"><div class="n" data-count="1">1</div><div class="lb" style="color:var(--idle)"><span class="en">Skipped</span><span class="zh">已跳过</span></div></div>
+    
+  </div>
   <div class="cols">
-    <div><h3><span class="en">Needs you</span><span class="zh">需要你本人</span></h3>
-      <div class="todo"><span class="dot d-bad"></span><div><b>Kling AI</b><div class="muted">Session expired: run `freeall login kling`</div></div></div>
-      <div class="todo"><span class="dot d-bad"></span><div><b>E2B $100</b><div class="muted">Add and verify your payment card to unlock the credit</div></div></div>
-      </div>
-    <div><h3><span class="en">Use it before it ends</span><span class="zh">你手里快到期的</span></h3>
-      <div class="empty"><span class="en">Nothing you hold ends in the next 3 weeks.</span><span class="zh">未来 3 周没有到期的。</span></div></div>
-    <div><h3><span class="en">Claim before it closes</span><span class="zh">快截止、还没领</span></h3>
-      <div class="todo"><span class="dot d-warn"></span><div><a href="https://openrouter.ai/meta/muse-ember-1.1:free" target="_blank" rel="noopener"><b>Meta Muse Ember 1.1 free week</b></a>
-      <div class="muted"><span class="en">$0 calls on OpenRouter (meta/muse-ember-1.1:free) and Meta API during launch week</span><span class="zh">上线周内 OpenRouter / Meta API 免费调用</span></div><div class="muted"><b>2</b> <span class="en">days left</span><span class="zh">天后截止</span> (2026-12-14)</div></div></div>
-      </div>
-    <div><h3><span class="en">New offers for you</span><span class="zh">适合你的新福利</span></h3>
-      <div class="todo"><span class="dot d-new"></span><div><span class="tier tS">S</span><a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener"><b>Gemini API free tier</b></a>
-      <div class="muted"><span class="en">Free rate-limited access to Gemini Flash / Flash-Lite and Gemma models with an AI Studio key</span><span class="zh">AI Studio Key 免费调用 Gemini Flash / Flash-Lite / Gemma（限速）</span></div><div class="muted">≈$20/mo · <code>freeall claim gemini-api-free</code></div></div></div>
-      <div class="todo"><span class="dot d-new"></span><div><span class="tier tS">S</span><a href="https://www.jetbrains.com/non-commercial" target="_blank" rel="noopener"><b>JetBrains IDEs non-commercial</b></a>
-      <div class="muted"><span class="en">Full WebStorm, Rider, CLion, RustRover, RubyMine and DataGrip free for non-commercial use (yearly renewal)</span><span class="zh">WebStorm/Rider/CLion/RustRover/RubyMine/DataGrip 非商业用途免费（按年续）</span></div><div class="muted">≈$25/mo · <code>freeall claim jetbrains-noncommercial</code></div></div></div>
-      <div class="todo"><span class="dot d-new"></span><div><span class="tier tS">S</span><a href="https://www.kaggle.com/code" target="_blank" rel="noopener"><b>Kaggle Notebooks GPU</b></a>
-      <div class="muted"><span class="en">About 30 GPU-hours per week (P100/T4) plus TPU quota in Kaggle Notebooks</span><span class="zh">每周约 30 小时免费 GPU（P100/T4）+ TPU 配额</span></div><div class="muted">≈$40/mo · <code>freeall claim kaggle-gpu</code></div></div></div>
-      <div class="todo"><span class="dot d-new"></span><div><span class="tier tA">A</span><a href="https://cloud9.devpost.com" target="_blank" rel="noopener"><b>Cloud9 x JetBrains hackathon codes</b></a>
-      <div class="muted"><span class="en">1 All Products Pack code + 1 AI Ultimate code (2 months each) per registrant, while supplies last</span><span class="zh">每位报名者 All Products Pack + AI Ultimate 各 2 个月（送完即止）</span></div><div class="muted">≈$120 · <code>freeall claim cloud9-jetbrains-codes</code></div></div></div>
-      <div class="todo"><span class="dot d-new"></span><div><span class="tier tA">A</span><a href="https://platform.fortytwo.network" target="_blank" rel="noopener"><b>Fortytwo free tier</b></a>
-      <div class="muted"><span class="en">Free tier on :free models: 3M input + 1M output tokens per day, 10 RPM / 250 requests per hour, no card</span><span class="zh">免费档：每天 300 万输入 + 100 万输出 token，10 RPM / 每小时 250 次，无需绑卡</span></div><div class="muted">≈$15/mo · <code>freeall claim fortytwo-free</code></div></div></div>
-      <div class="todo"><span class="dot d-new"></span><div><span class="tier tA">A</span><a href="https://github.com/codespaces" target="_blank" rel="noopener"><b>GitHub Codespaces</b></a>
-      <div class="muted"><span class="en">120 core-hours (60 h on 2-core) and 15 GB storage per month for personal accounts</span><span class="zh">个人账号每月 120 核时（2 核机器 60 小时）+ 15GB 存储</span></div><div class="muted">≈$12/mo · <code>freeall claim github-codespaces</code></div></div></div>
-      <div class="todo"><span class="dot d-new"></span><div><span class="tier tA">A</span><a href="https://flow.google.com" target="_blank" rel="noopener"><b>Google Flow</b></a>
-      <div class="muted"><span class="en">50 credits per day (about 5 Veo 3.1 Lite clips), no rollover</span><span class="zh">每天 50 积分（约 5 条 Veo 3.1 Lite 视频），不累积</span></div><div class="muted">≈$15/mo · <code>freeall claim google-flow</code></div></div></div>
-      <div class="todo"><span class="dot d-new"></span><div><span class="tier tA">A</span><a href="https://build.nvidia.com" target="_blank" rel="noopener"><b>NVIDIA NIM free endpoints</b></a>
-      <div class="muted"><span class="en">Dozens of &#39;Free Endpoint&#39; models (Kimi, GLM, Nemotron...) at ~40 RPM for prototyping, no token billing</span><span class="zh">数十个免费端点模型（Kimi/GLM/Nemotron 等），约 40 RPM，原型开发不计 token</span></div><div class="muted">≈$20/mo · <code>freeall claim nvidia-nim-free</code></div></div></div>
-      </div>
+    <div><h4><span class="en">Failed — will retry</span><span class="zh">失败 · 将重试</span></h4>
+      <div class="list">
+        <div class="li"><div><div class="name small"><span class="t">Voyage AI free tokens</span></div><div class="msg" style="margin-top:4px">Verification email never arrived</div>
+          <div class="dim small" style="margin-top:4px"><span class="en">Retry after</span><span class="zh">重试时间</span> 2026-12-12 23:12</div></div>
+          <span class="pill tone-bad">1×</span></div></div>
+      
+    </div>
+    <div><h4><span class="en">Waiting on you</span><span class="zh">等你操作</span></h4>
+      <div class="list">
+        <div class="li"><div><div class="name small"><span class="t">Kaggle Notebooks GPU</span></div><div class="msg" style="margin-top:4px">Verify your phone number in Kaggle settings to unlock GPUs</div></div>
+          <span><span class="req req-h"><span class="en">Phone</span><span class="zh">手机号</span></span></span></div></div>
+      
+    </div>
+    <div><h4><span class="en">Up next</span><span class="zh">下一个</span></h4>
+      <div class="list">
+        <a class="li" href="https://build.nvidia.com" target="_blank" rel="noopener noreferrer"><div><div class="name small"><span class="tier tier-A">A</span><span class="t">NVIDIA NIM free endpoints</span></div>
+          <div class="dim small" style="margin-top:4px"><span class="en">≈$20/mo</span><span class="zh">≈$20/月</span> · <span class="en">Evergreen</span><span class="zh">长期免费</span></div></div>
+          <span class="pill tone-info"><span class="en">Next</span><span class="zh">下一个</span></span></a>
+        <a class="li" href="https://platform.fortytwo.network" target="_blank" rel="noopener noreferrer"><div><div class="name small"><span class="tier tier-A">A</span><span class="t">Fortytwo free tier</span></div>
+          <div class="dim small" style="margin-top:4px"><span class="en">≈$15/mo</span><span class="zh">≈$15/月</span> · <span class="en">Evergreen</span><span class="zh">长期免费</span></div></div>
+          </a>
+        <a class="li" href="https://flow.google.com" target="_blank" rel="noopener noreferrer"><div><div class="name small"><span class="tier tier-A">A</span><span class="t">Google Flow</span></div>
+          <div class="dim small" style="margin-top:4px"><span class="en">≈$15/mo</span><span class="zh">≈$15/月</span> · <span class="en">Evergreen</span><span class="zh">长期免费</span></div></div>
+          </a>
+        <a class="li" href="https://github.com/codespaces" target="_blank" rel="noopener noreferrer"><div><div class="name small"><span class="tier tier-A">A</span><span class="t">GitHub Codespaces</span></div>
+          <div class="dim small" style="margin-top:4px"><span class="en">≈$12/mo</span><span class="zh">≈$12/月</span> · <span class="en">Evergreen</span><span class="zh">长期免费</span></div></div>
+          </a></div>
+      
+    </div>
   </div>
 </section>
 
-<section id="settings">
-  <h2><span class="en">Settings</span><span class="zh">设置</span> <small><span class="en">check-in channels and times</span><span class="zh">签到渠道与时间</span></small></h2>
-  <div class="set"><div><b><span class="en">Daily check-in time</span><span class="zh">每日签到时间</span></b><div class="muted"><span class="en">Local time. Channels without their own time use this.</span><span class="zh">本地时间；未单独设置的渠道都用这个时间。</span>
-    </div></div>
-    <input type="time" id="g-time" value="09:10"><span></span></div>
+<section class="block reveal" id="discover">
+  <div class="sh"><div><h2><span class="en">Discover</span><span class="zh">发现更多</span><span class="count">18</span></h2>
+    <p><span class="en">High-value official offers you qualify for and don't hold yet (34 of 46 in the catalog fit your settings).</span><span class="zh">你符合条件但还没领的高价值官方福利（目录 46 项中有 34 项适合你）。</span></p></div></div>
   
-  <div class="set" data-id="altare"><div><b>Altare</b>
-    <div class="muted">⚠️ <span class="en">Site forbids automation: you get a reminder, you click.</span><span class="zh">该站禁止自动化：只提醒，需你手动点。</span>
+  
+  <div class="filters"><div class="chips" role="group" aria-label="Group" data-filter="dgroup">
+    <button class="chip" type="button" data-v="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span></button>
+    <button class="chip" type="button" data-v="llm-api" aria-pressed="false"><span class="en">LLM APIs</span><span class="zh">大模型 API</span></button><button class="chip" type="button" data-v="image-video" aria-pressed="false"><span class="en">AI image &amp; video</span><span class="zh">AI 图片与视频</span></button><button class="chip" type="button" data-v="voice-audio" aria-pressed="false"><span class="en">Voice &amp; audio</span><span class="zh">语音与音频</span></button><button class="chip" type="button" data-v="coding" aria-pressed="false"><span class="en">Coding agents &amp; app builders</span><span class="zh">编程智能体与应用生成</span></button><button class="chip" type="button" data-v="cloud" aria-pressed="false"><span class="en">Cloud, compute &amp; hosting</span><span class="zh">云计算、算力与托管</span></button><button class="chip" type="button" data-v="dev-tools" aria-pressed="false"><span class="en">Developer tools</span><span class="zh">开发者工具</span></button><button class="chip" type="button" data-v="events" aria-pressed="false"><span class="en">Hackathon &amp; event credits</span><span class="zh">黑客松与活动福利</span></button><button class="chip" type="button" data-v="search-data" aria-pressed="false"><span class="en">Search &amp; data</span><span class="zh">搜索与数据</span></button>
+  </div></div>
+  <div class="grid more-d" id="dgrid">
     
-    </div></div>
-    <input type="time" class="c-time" value="" title="per-channel time (optional)">
-    <label class="sw"><input type="checkbox" class="c-on" checked ><i></i></label>
-  </div>
-  
-  <div class="set" data-id="civitai-blue-buzz"><div><b>Civitai Blue Buzz</b>
-    <div class="muted"><span class="en">Resets</span><span class="zh">重置</span> 00:00 UTC
-    </div></div>
-    <input type="time" class="c-time" value="" title="per-channel time (optional)">
-    <label class="sw"><input type="checkbox" class="c-on"  ><i></i></label>
-  </div>
-  
-  <div class="set" data-id="dreamina"><div><b>Dreamina</b>
-    <div class="muted"><span class="en">Claimable every</span><span class="zh">每隔</span> 24h <span class="en">(cooldown; hourly catch-up handles it)</span><span class="zh">（冷却制，每小时补签）</span>
+    <a class="card dsc" data-group="llm-api" href="https://build.nvidia.com" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-A">A</span><span class="t">NVIDIA NIM free endpoints</span></div>
+        <div class="dim small"><span class="en">LLM APIs</span><span class="zh">大模型 API</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$20/mo</span><span class="zh">≈$20/月</span></span></div>
+      <div class="what"><span class="en">Dozens of &#39;Free Endpoint&#39; models (Kimi, GLM, Nemotron...) at ~40 RPM for prototyping, no token billing</span><span class="zh">数十个免费端点模型（Kimi/GLM/Nemotron 等），约 40 RPM，原型开发不计 token</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="req req-h"><span class="en">Phone</span><span class="zh">手机号</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
+    </a>
     
-    </div></div>
-    <input type="time" class="c-time" value="14:10" title="per-channel time (optional)">
-    <label class="sw"><input type="checkbox" class="c-on" checked ><i></i></label>
+    <a class="card dsc" data-group="llm-api" href="https://platform.fortytwo.network" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-A">A</span><span class="t">Fortytwo free tier</span></div>
+        <div class="dim small"><span class="en">LLM APIs</span><span class="zh">大模型 API</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$15/mo</span><span class="zh">≈$15/月</span></span></div>
+      <div class="what"><span class="en">Free tier on :free models: 3M input + 1M output tokens per day, 10 RPM / 250 requests per hour, no card</span><span class="zh">免费档：每天 300 万输入 + 100 万输出 token，10 RPM / 每小时 250 次，无需绑卡</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-12</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="image-video" href="https://flow.google.com" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-A">A</span><span class="t">Google Flow</span></div>
+        <div class="dim small"><span class="en">AI image &amp; video</span><span class="zh">AI 图片与视频</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$15/mo</span><span class="zh">≈$15/月</span></span></div>
+      <div class="what"><span class="en">50 credits per day (about 5 Veo 3.1 Lite clips), no rollover</span><span class="zh">每天 50 积分（约 5 条 Veo 3.1 Lite 视频），不累积</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Google</span><span class="zh">谷歌账号</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global (not CN)</span><span class="zh">全球（不含 CN）</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="dev-tools" href="https://github.com/codespaces" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-A">A</span><span class="t">GitHub Codespaces</span></div>
+        <div class="dim small"><span class="en">Developer tools</span><span class="zh">开发者工具</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$12/mo</span><span class="zh">≈$12/月</span></span></div>
+      <div class="what"><span class="en">120 core-hours (60 h on 2-core) and 15 GB storage per month for personal accounts</span><span class="zh">个人账号每月 120 核时（2 核机器 60 小时）+ 15GB 存储</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">GitHub</span><span class="zh">GitHub</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="events" href="https://cloud9.devpost.com" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-A">A</span><span class="t">Cloud9 x JetBrains hackathon codes</span></div>
+        <div class="dim small"><span class="en">Hackathon &amp; event credits</span><span class="zh">黑客松与活动福利</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$120</span><span class="zh">≈$120</span></span></div>
+      <div class="what"><span class="en">1 All Products Pack code + 1 AI Ultimate code (2 months each) per registrant, while supplies last</span><span class="zh">每位报名者 All Products Pack + AI Ultimate 各 2 个月（送完即止）</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">One-time</span><span class="zh">一次性</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">31 days left</span><span class="zh">还剩 31 天</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="llm-api" href="https://z.ai" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-A">A</span><span class="t">Z.ai GLM Flash models</span></div>
+        <div class="dim small"><span class="en">LLM APIs</span><span class="zh">大模型 API</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$10/mo</span><span class="zh">≈$10/月</span></span></div>
+      <div class="what"><span class="en">GLM-4.7-Flash (200K ctx), GLM-4.6V-Flash vision, CogView/CogVideoX Flash at $0, no cap</span><span class="zh">GLM-4.7-Flash、GLM-4.6V-Flash 视觉等 Flash 模型 0 元不限量</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="search-data" href="https://dash.voyageai.com" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-A">A</span><span class="t">Voyage AI free tokens</span></div>
+        <div class="dim small"><span class="en">Search &amp; data</span><span class="zh">搜索与数据</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$100</span><span class="zh">≈$100</span></span></div>
+      <div class="what"><span class="en">First 200M tokens free per model (voyage-4 family, code, rerank, multimodal)</span><span class="zh">每个模型前 2 亿 token 免费</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">One-time</span><span class="zh">一次性</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="llm-api" href="https://openrouter.ai/meta/muse-ember-1.1:free" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-A">A</span><span class="t">Meta Muse Ember 1.1 free week</span></div>
+        <div class="dim small"><span class="en">LLM APIs</span><span class="zh">大模型 API</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$20</span><span class="zh">≈$20</span></span></div>
+      <div class="what"><span class="en">$0 calls on OpenRouter (meta/muse-ember-1.1:free) and Meta API during launch week</span><span class="zh">上线周内 OpenRouter / Meta API 免费调用</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">One-time</span><span class="zh">一次性</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd hot"><span class="en">2 days left</span><span class="zh">还剩 2 天</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-12</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="coding" href="https://lovable.dev" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-B">B</span><span class="t">Lovable Free</span></div>
+        <div class="dim small"><span class="en">Coding agents &amp; app builders</span><span class="zh">编程智能体与应用生成</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$7.5/mo</span><span class="zh">≈$7.5/月</span></span></div>
+      <div class="what"><span class="en">5 build credits per day (max 30/month) plus monthly Cloud and AI grants</span><span class="zh">每天 5 个建造点（每月上限 30）+ 每月 Cloud/AI 赠送额度</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-12</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="cloud" href="https://dashboard.render.com/register" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-B">B</span><span class="t">Render free tier</span></div>
+        <div class="dim small"><span class="en">Cloud, compute &amp; hosting</span><span class="zh">云计算、算力与托管</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$7/mo</span><span class="zh">≈$7/月</span></span></div>
+      <div class="what"><span class="en">Free web service (750 h/mo, sleeps after 15 min idle), static sites, Key Value, Postgres (30 days)</span><span class="zh">免费 Web 服务（每月 750 小时，闲置 15 分钟休眠）+ 静态站 + Postgres（30 天）</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="image-video" href="https://app.leonardo.ai" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-B">B</span><span class="t">Leonardo.Ai Free</span></div>
+        <div class="dim small"><span class="en">AI image &amp; video</span><span class="zh">AI 图片与视频</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$6/mo</span><span class="zh">≈$6/月</span></span></div>
+      <div class="what"><span class="en">150 fast tokens per day, no rollover</span><span class="zh">每天 150 个快速 token，不累积</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="voice-audio" href="https://suno.com" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-B">B</span><span class="t">Suno Free</span></div>
+        <div class="dim small"><span class="en">Voice &amp; audio</span><span class="zh">语音与音频</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$6/mo</span><span class="zh">≈$6/月</span></span></div>
+      <div class="what"><span class="en">50 credits per day (about 10 songs on the free model); no commercial rights</span><span class="zh">每天 50 积分（约 10 首歌），无商用权</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Google</span><span class="zh">谷歌账号</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global (not CN)</span><span class="zh">全球（不含 CN）</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="image-video" href="https://civitai.com/user/buzz-dashboard" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-B">B</span><span class="t">Civitai Blue Buzz</span></div>
+        <div class="dim small"><span class="en">AI image &amp; video</span><span class="zh">AI 图片与视频</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$5/mo</span><span class="zh">≈$5/月</span></span></div>
+      <div class="what"><span class="en">Free Blue Buzz from daily rewards (first post, reactions, follows, generator feedback) plus 100 at sign-up; spend on SFW generation and LoRA training</span><span class="zh">每日任务送 Blue Buzz（首帖、点赞、关注、生成反馈等），注册送 100；可用于安全内容生成与 LoRA 训练</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Daily</span><span class="zh">每日</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-12</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="llm-api" href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-B">B</span><span class="t">Groq free plan</span></div>
+        <div class="dim small"><span class="en">LLM APIs</span><span class="zh">大模型 API</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$5/mo</span><span class="zh">≈$5/月</span></span></div>
+      <div class="what"><span class="en">Free access to gpt-oss-120b/20b, Qwen and Whisper with daily request caps</span><span class="zh">免费调用 gpt-oss-120b/20b、Qwen、Whisper（按日限次）</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-12</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="image-video" href="https://app.heygen.com" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-B">B</span><span class="t">HeyGen Free plan</span></div>
+        <div class="dim small"><span class="en">AI image &amp; video</span><span class="zh">AI 图片与视频</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$5/mo</span><span class="zh">≈$5/月</span></span></div>
+      <div class="what"><span class="en">3 watermarked videos per month, up to 1 minute each, Avatar 6 and Video Agent access, no card</span><span class="zh">每月 3 条带水印视频（每条 ≤1 分钟），可用 Avatar 6 与 Video Agent，无需绑卡</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-12</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="image-video" href="https://www.krea.ai" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-B">B</span><span class="t">Krea Free</span></div>
+        <div class="dim small"><span class="en">AI image &amp; video</span><span class="zh">AI 图片与视频</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$5/mo</span><span class="zh">≈$5/月</span></span></div>
+      <div class="what"><span class="en">100 compute units per day, no rollover</span><span class="zh">每天 100 计算单位，不累积</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="coding" href="https://v0.app" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-B">B</span><span class="t">v0 Free</span></div>
+        <div class="dim small"><span class="en">Coding agents &amp; app builders</span><span class="zh">编程智能体与应用生成</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">$5/mo</span><span class="zh">$5/月</span></span></div>
+      <div class="what"><span class="en">$5 of credits every month on the Free plan</span><span class="zh">免费版每月 5 美元额度</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
+    </a>
+    
+    <a class="card dsc" data-group="coding" href="https://bolt.new" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-B">B</span><span class="t">Bolt.new Free</span></div>
+        <div class="dim small"><span class="en">Coding agents &amp; app builders</span><span class="zh">编程智能体与应用生成</span></div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$3/mo</span><span class="zh">≈$3/月</span></span></div>
+      <div class="what"><span class="en">1M tokens per month (300K/day cap) on the Free plan</span><span class="zh">免费版每月 100 万 token（每天上限 30 万）</span></div>
+      <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
+        <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
+    </a>
+    
   </div>
+  <div style="margin-top:16px" class="hidden" id="dmore-box"><button class="btn ghost" type="button" id="dmore"><span class="en">Show all 18</span><span class="zh">显示全部 18 项</span></button></div>
   
-  <div class="set" data-id="genspark"><div><b>Genspark</b>
-    <div class="muted"><span class="en">Resets</span><span class="zh">重置</span> 24h rolling
-    </div></div>
-    <input type="time" class="c-time" value="" title="per-channel time (optional)">
-    <label class="sw"><input type="checkbox" class="c-on" checked ><i></i></label>
-  </div>
-  
-  <div class="set" data-id="kling"><div><b>Kling AI</b>
-    <div class="muted"><span class="en">Monthly claim</span><span class="zh">每月领取</span>
-    </div></div>
-    <input type="time" class="c-time" value="" title="per-channel time (optional)">
-    <label class="sw"><input type="checkbox" class="c-on" checked ><i></i></label>
-  </div>
-  
-  <div class="set" data-id="pixai"><div><b>PixAI</b>
-    <div class="muted"><span class="en">Resets</span><span class="zh">重置</span> 00:00 UTC
-    </div></div>
-    <input type="time" class="c-time" value="" title="per-channel time (optional)">
-    <label class="sw"><input type="checkbox" class="c-on" checked ><i></i></label>
-  </div>
-  
-  <div class="set" data-id="pixverse"><div><b>PixVerse</b>
-    <div class="muted"><span class="en">Resets</span><span class="zh">重置</span> 00:00 UTC
-    </div></div>
-    <input type="time" class="c-time" value="" title="per-channel time (optional)">
-    <label class="sw"><input type="checkbox" class="c-on" checked ><i></i></label>
-  </div>
-  
-  <div class="row"><button class="btn" id="save" type="button"><span class="en">Save settings</span><span class="zh">保存设置</span></button>
-    <button class="btn ghost" id="export" type="button"><span class="en">Export config snippet</span><span class="zh">导出配置片段</span></button>
-    <span class="muted" id="msg"></span></div>
-  <pre id="snippet"></pre>
 </section>
 
-<footer><span class="en">Catalog</span><span class="zh">目录</span>: 46 <span class="en">active offers</span><span class="zh">项有效福利</span> · 34 <span class="en">eligible for you</span><span class="zh">项适合你</span> ·
-<span class="en">Official public offers only. One person, one account. Phone, card, ID and captcha are always done by you.</span><span class="zh">只收录官方公开福利；一人一号；手机、银行卡、实名、验证码一律由你本人完成。</span>
-<br><span class="en">Everything in this report stays on your machine.</span><span class="zh">本报告所有数据都只在你本机。</span></footer>
-</div>
-<script id="ctx" type="application/json">{"settings": [{"id": "altare", "name": "Altare", "enabled": true, "time": "", "eligible": true, "tos": "forbidden", "cadence": "daily", "cooldown": null, "reset": "00:00 UTC"}, {"id": "civitai-blue-buzz", "name": "Civitai Blue Buzz", "enabled": false, "time": "", "eligible": true, "tos": "unknown", "cadence": "daily", "cooldown": null, "reset": "00:00 UTC"}, {"id": "dreamina", "name": "Dreamina", "enabled": true, "time": "14:10", "eligible": true, "tos": "unknown", "cadence": "cooldown", "cooldown": 24, "reset": ""}, {"id": "genspark", "name": "Genspark", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "daily", "cooldown": null, "reset": "24h rolling"}, {"id": "kling", "name": "Kling AI", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "monthly", "cooldown": null, "reset": "1st of month"}, {"id": "pixai", "name": "PixAI", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "daily", "cooldown": null, "reset": "00:00 UTC"}, {"id": "pixverse", "name": "PixVerse", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "daily", "cooldown": null, "reset": "00:00 UTC"}], "time": "09:10", "serve": null, "lang": null}</script>
+<section class="block reveal" id="settings">
+  <div class="sh"><div><h2><span class="en">Settings</span><span class="zh">设置</span></h2>
+    <p><span class="en">Daily check-in time and channels. Saving works when opened via `freeall serve`; otherwise copy the snippet.</span><span class="zh">每日签到时间和渠道。通过 `freeall serve` 打开时可直接保存，否则复制配置片段。</span></p></div></div>
+  <div class="card" style="padding:6px 20px">
+    <div class="set"><div><b><span class="en">Daily check-in time</span><span class="zh">每日签到时间</span></b><div class="muted small"><span class="en">Local time. Channels without their own time use this.</span><span class="zh">本地时间；未单独设置的渠道都用这个时间。</span>
+      · <span class="en">installed via</span><span class="zh">已安装：</span> agent</div></div>
+      <input type="time" id="g-time" value="09:10" aria-label="daily time"><span></span></div>
+    
+    <div class="set" data-id="altare"><div><b>Altare</b>
+      <div class="muted small"><span class="en">Site forbids automation: you get a reminder, you click.</span><span class="zh">该站禁止自动化：只提醒，需你手动点。</span>
+      
+      </div></div>
+      <input type="time" class="c-time" value="" title="per-channel time (optional)" aria-label="Altare time">
+      <label class="sw"><input type="checkbox" class="c-on" aria-label="Altare enabled" checked ><i></i></label>
+    </div>
+    
+    <div class="set" data-id="civitai-blue-buzz"><div><b>Civitai Blue Buzz</b>
+      <div class="muted small"><span class="en">Resets</span><span class="zh">重置</span> 00:00 UTC
+      </div></div>
+      <input type="time" class="c-time" value="" title="per-channel time (optional)" aria-label="Civitai Blue Buzz time">
+      <label class="sw"><input type="checkbox" class="c-on" aria-label="Civitai Blue Buzz enabled"  ><i></i></label>
+    </div>
+    
+    <div class="set" data-id="dreamina"><div><b>Dreamina</b>
+      <div class="muted small"><span class="en">Every 24 h (cooldown)</span><span class="zh">每 24 小时（冷却制）</span>
+      
+      </div></div>
+      <input type="time" class="c-time" value="14:10" title="per-channel time (optional)" aria-label="Dreamina time">
+      <label class="sw"><input type="checkbox" class="c-on" aria-label="Dreamina enabled" checked ><i></i></label>
+    </div>
+    
+    <div class="set" data-id="genspark"><div><b>Genspark</b>
+      <div class="muted small"><span class="en">Resets</span><span class="zh">重置</span> 24h rolling
+      </div></div>
+      <input type="time" class="c-time" value="" title="per-channel time (optional)" aria-label="Genspark time">
+      <label class="sw"><input type="checkbox" class="c-on" aria-label="Genspark enabled" checked ><i></i></label>
+    </div>
+    
+    <div class="set" data-id="kling"><div><b>Kling AI</b>
+      <div class="muted small"><span class="en">Monthly claim</span><span class="zh">每月领取</span>
+      </div></div>
+      <input type="time" class="c-time" value="" title="per-channel time (optional)" aria-label="Kling AI time">
+      <label class="sw"><input type="checkbox" class="c-on" aria-label="Kling AI enabled" checked ><i></i></label>
+    </div>
+    
+    <div class="set" data-id="pixai"><div><b>PixAI</b>
+      <div class="muted small"><span class="en">Resets</span><span class="zh">重置</span> 00:00 UTC
+      </div></div>
+      <input type="time" class="c-time" value="" title="per-channel time (optional)" aria-label="PixAI time">
+      <label class="sw"><input type="checkbox" class="c-on" aria-label="PixAI enabled" checked ><i></i></label>
+    </div>
+    
+    <div class="set" data-id="pixverse"><div><b>PixVerse</b>
+      <div class="muted small"><span class="en">Resets</span><span class="zh">重置</span> 00:00 UTC
+      </div></div>
+      <input type="time" class="c-time" value="" title="per-channel time (optional)" aria-label="PixVerse time">
+      <label class="sw"><input type="checkbox" class="c-on" aria-label="PixVerse enabled" checked ><i></i></label>
+    </div>
+    
+    <div class="row" style="padding:16px 0"><button class="btn" id="save" type="button"><span class="en">Save settings</span><span class="zh">保存设置</span></button>
+      <button class="btn ghost" id="export" type="button"><span class="en">Export config snippet</span><span class="zh">导出配置片段</span></button>
+      <span class="muted small" id="msg"></span></div>
+    <pre id="snippet"></pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><svg aria-hidden="true"><use href="#fa-logo"/></svg><span>FreeAll</span><span class="dim small" style="font-weight:400">v0.1.0</span></div>
+    <p><span class="en">Official public offers only. One person, one account. Phone, card, ID and captcha steps are always done by you.</span><span class="zh">只收录官方公开福利；一人一号；手机、银行卡、实名、验证码一律由你本人完成。</span>
+    <span class="en">Values marked ≈ are FreeAll estimates.</span><span class="zh">标 ≈ 的价值为 FreeAll 估算。</span></p>
+    <p><span class="en">Generated</span><span class="zh">生成于</span> 2026-12-12 09:12 · <span class="en">Everything in this report stays on your machine.</span><span class="zh">本报告所有数据都只在你本机。</span></p>
+  </div>
+</footer>
+
+<script id="ctx" type="application/json">{"settings": [{"id": "altare", "name": "Altare", "enabled": true, "time": "", "eligible": true, "tos": "forbidden", "cadence": "daily", "cooldown": null, "reset": "00:00 UTC"}, {"id": "civitai-blue-buzz", "name": "Civitai Blue Buzz", "enabled": false, "time": "", "eligible": true, "tos": "unknown", "cadence": "daily", "cooldown": null, "reset": "00:00 UTC"}, {"id": "dreamina", "name": "Dreamina", "enabled": true, "time": "14:10", "eligible": true, "tos": "unknown", "cadence": "cooldown", "cooldown": 24, "reset": ""}, {"id": "genspark", "name": "Genspark", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "daily", "cooldown": null, "reset": "24h rolling"}, {"id": "kling", "name": "Kling AI", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "monthly", "cooldown": null, "reset": "1st of month"}, {"id": "pixai", "name": "PixAI", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "daily", "cooldown": null, "reset": "00:00 UTC"}, {"id": "pixverse", "name": "PixVerse", "enabled": true, "time": "", "eligible": true, "tos": "unknown", "cadence": "daily", "cooldown": null, "reset": "00:00 UTC"}], "time": "09:10", "serve": null, "lang": "en"}</script>
 <script>
 (function(){
-  var ctx = JSON.parse(document.getElementById('ctx').textContent);
-  var root = document.documentElement;
-  var saved = null; try { saved = localStorage.getItem('freeall-lang'); } catch(e) {}
-  var lang = saved || ctx.lang || ((navigator.language||'').toLowerCase().indexOf('zh')===0 ? 'zh' : 'en');
-  function setLang(l){ root.dataset.lang = l; root.lang = l==='zh'?'zh-CN':'en'; try{localStorage.setItem('freeall-lang', l);}catch(e){} }
+  var root=document.documentElement; root.classList.add('js');
+  var ctx=JSON.parse(document.getElementById('ctx').textContent);
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saved=null; try{saved=localStorage.getItem('freeall-lang');}catch(e){}
+  var lang=saved||ctx.lang||((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en');
+  var q=document.getElementById('q');
+  function setLang(l){root.dataset.lang=l;root.lang=l==='zh'?'zh-CN':'en';try{localStorage.setItem('freeall-lang',l);}catch(e){}
+    if(q){q.placeholder=q.dataset['ph'+(l==='zh'?'Zh':'En')];}}
   setLang(lang);
-  document.getElementById('lang').onclick = function(){ setLang(root.dataset.lang==='zh'?'en':'zh'); };
-  function collect(){
-    var out = {time: document.getElementById('g-time').value || ctx.time, channels: {}};
-    document.querySelectorAll('.set[data-id]').forEach(function(el){
-      out.channels[el.dataset.id] = {enabled: el.querySelector('.c-on').checked, time: el.querySelector('.c-time').value || ''};
-    });
-    return out;
+  document.getElementById('lang').addEventListener('click',function(){setLang(root.dataset.lang==='zh'?'en':'zh');});
+
+  // count-up numbers
+  function fmt(v,dec){return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+  function countUp(el){var to=parseFloat(el.dataset.count);if(isNaN(to))return;var dec=(String(el.dataset.count).split('.')[1]||'').length;dec=Math.min(dec,2);
+    var t0=null,dur=1100;function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur);var e=1-Math.pow(1-p,3);el.textContent=fmt(to*e,dec);if(p<1)requestAnimationFrame(step);}
+    el.textContent=fmt(0,dec);requestAnimationFrame(step);}
+  // ring
+  function ring(){var a=document.querySelector('.ring .arc');if(!a)return;var pct=parseFloat(a.dataset.pct)||0;a.style.strokeDashoffset=100;requestAnimationFrame(function(){requestAnimationFrame(function(){a.style.strokeDashoffset=100-pct;});});}
+  // bars grow
+  function bars(box){box.querySelectorAll('.bar i').forEach(function(i){i.style.transform='scaleY(0)';});requestAnimationFrame(function(){requestAnimationFrame(function(){box.querySelectorAll('.bar i').forEach(function(i,k){i.style.transitionDelay=(k*12)+'ms';i.style.transform='scaleY(1)';});});});}
+  var reveals=[].slice.call(document.querySelectorAll('.reveal'));
+  function show(el){if(el.classList.contains('in'))return;el.classList.add('in');if(reduce)return;
+    el.querySelectorAll('[data-count]').forEach(countUp);if(el.classList.contains('hero'))ring();if(el.id==='history')bars(el);}
+  if(reduce||!('IntersectionObserver' in window)){reveals.forEach(function(el){el.classList.add('in');});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -6% 0px'});
+    reveals.forEach(function(el){io.observe(el);});}
+
+  // filters
+  var state={hgroup:'all',hstatus:'all',dgroup:'all'};
+  function apply(){
+    var term=(q&&q.value||'').trim().toLowerCase(),shown=0;
+    document.querySelectorAll('details.h').forEach(function(c){
+      var ok=(state.hgroup==='all'||c.dataset.group===state.hgroup);
+      if(state.hstatus==='ending')ok=ok&&c.dataset.ending==='1';else if(state.hstatus!=='all')ok=ok&&c.dataset.status===state.hstatus;
+      if(term)ok=ok&&c.dataset.search.indexOf(term)>=0;
+      c.classList.toggle('hidden',!ok);if(ok)shown++;});
+    document.querySelectorAll('#holdings .group').forEach(function(g){g.classList.toggle('hidden',!g.querySelector('details.h:not(.hidden)'));});
+    var no=document.getElementById('noh');if(no)no.classList.toggle('hidden',shown>0);
+    document.querySelectorAll('a.dsc').forEach(function(c){c.classList.toggle('hidden',!(state.dgroup==='all'||c.dataset.group===state.dgroup));});
   }
-  function yaml(s){
-    var y = 'schedule:\n  time: "' + s.time + '"\nchannels:\n';
-    Object.keys(s.channels).forEach(function(k){ var c = s.channels[k];
-      y += '  ' + k + ':\n    enabled: ' + c.enabled + '\n' + (c.time ? '    time: "' + c.time + '"\n' : ''); });
-    return y;
-  }
-  var msg = document.getElementById('msg'), pre = document.getElementById('snippet');
-  function showSnippet(){ var s = collect(); pre.textContent = '# freeall settings apply -   (paste this, then Ctrl-D)\n' + yaml(s);
-    pre.style.display = 'block'; if (navigator.clipboard) navigator.clipboard.writeText(yaml(s)).catch(function(){}); }
-  document.getElementById('export').onclick = showSnippet;
-  document.getElementById('save').onclick = function(){
-    var s = collect();
-    if (!ctx.serve) { showSnippet(); msg.textContent = root.dataset.lang==='zh'
-      ? '静态报告无法直接写回：运行 `freeall serve` 后在本地页面保存，或复制下方片段。'
-      : 'Static report: run `freeall serve` to save in place, or copy the snippet below.'; return; }
-    fetch(ctx.serve.endpoint, {method:'POST', headers:{'Content-Type':'application/json','X-FreeAll-Token':ctx.serve.token}, body: JSON.stringify(s)})
-      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||r.status); return j; }); })
-      .then(function(j){ msg.textContent = (root.dataset.lang==='zh' ? '已保存 ✓ ' : 'Saved ✓ ') + (j.schedule||''); })
-      .catch(function(e){ msg.textContent = 'Error: ' + e.message; });
-  };
+  document.querySelectorAll('[data-filter]').forEach(function(box){
+    box.addEventListener('click',function(ev){var b=ev.target.closest('.chip');if(!b)return;
+      box.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      state[box.dataset.filter]=b.dataset.v;apply();});});
+  if(q)q.addEventListener('input',apply);
+  var dg=document.getElementById('dgrid'),dm=document.getElementById('dmore'),dmb=document.getElementById('dmore-box');
+  if(dg&&dm){dg.classList.add('collapsed');if(window.matchMedia('(max-width:520px)').matches)dmb.classList.remove('hidden');
+    dm.addEventListener('click',function(){dg.classList.remove('collapsed');dmb.classList.add('hidden');});
+    document.querySelector('[data-filter="dgroup"]').addEventListener('click',function(){dg.classList.remove('collapsed');dmb.classList.add('hidden');});}
+
+  // settings
+  function collect(){var out={time:document.getElementById('g-time').value||ctx.time,channels:{}};
+    document.querySelectorAll('.set[data-id]').forEach(function(el){out.channels[el.dataset.id]={enabled:el.querySelector('.c-on').checked,time:el.querySelector('.c-time').value||''};});return out;}
+  function yaml(s){var y='schedule:\n  time: "'+s.time+'"\nchannels:\n';Object.keys(s.channels).forEach(function(k){var c=s.channels[k];
+    y+='  '+k+':\n    enabled: '+c.enabled+'\n'+(c.time?'    time: "'+c.time+'"\n':'');});return y;}
+  var msg=document.getElementById('msg'),pre=document.getElementById('snippet');
+  function showSnippet(){var s=collect();pre.textContent='# freeall settings apply -   (paste this, then Ctrl-D)\n'+yaml(s);pre.style.display='block';
+    if(navigator.clipboard)navigator.clipboard.writeText(yaml(s)).catch(function(){});}
+  document.getElementById('export').addEventListener('click',showSnippet);
+  document.getElementById('save').addEventListener('click',function(){var s=collect();
+    if(!ctx.serve){showSnippet();msg.textContent=root.dataset.lang==='zh'?'静态报告无法直接写回：运行 `freeall serve` 后在本地页面保存，或复制下方片段。':'Static report: run `freeall serve` to save in place, or copy the snippet below.';return;}
+    fetch(ctx.serve.endpoint,{method:'POST',headers:{'Content-Type':'application/json','X-FreeAll-Token':ctx.serve.token},body:JSON.stringify(s)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);return j;});})
+      .then(function(j){msg.textContent=(root.dataset.lang==='zh'?'已保存 ✓ ':'Saved ✓ ')+(j.schedule||'');})
+      .catch(function(e){msg.textContent='Error: '+e.message;});});
 })();
 </script>
 </body>

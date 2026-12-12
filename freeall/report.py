@@ -38,11 +38,65 @@ ACCOUNT_LABEL = {
 }
 
 
+PENDING_LABEL = ("Not yet", "未完成")
+SIGNUP_LABEL = {
+    "pending": ("Pending", "待注册"),
+    "signed_up": ("Signed up", "已注册"),
+    "failed": ("Failed", "失败"),
+    "needs_human": ("Needs you", "需要你"),
+    "skipped": ("Skipped", "已跳过"),
+}
+HISTORY_DAYS = 14
+
+
+def _num(v: Any) -> str:
+    if v is None:
+        return "—"
+    f = float(v)
+    return f"{f:,.0f}" if f.is_integer() else f"{f:,.2f}"
+
+
 def _env() -> Environment:
     env = Environment(loader=FileSystemLoader(str(paths.templates_dir())), autoescape=select_autoescape(["html", "j2"]))
     env.globals["ACCOUNT_LABEL"] = ACCOUNT_LABEL
-    env.filters["num"] = lambda v: "—" if v is None else (f"{v:,.0f}" if float(v).is_integer() else f"{v:,.2f}")
+    env.globals["SIGNUP_LABEL"] = SIGNUP_LABEL
+    env.globals["GROUPS"] = cat.GROUPS
+    env.globals["CADENCE_LABEL"] = cat.CADENCE_LABEL
+    env.globals["REQUIREMENT_LABEL"] = cat.REQUIREMENT_LABEL
+    env.filters["num"] = _num
     return env
+
+
+def end_of_day(date: str) -> dt.datetime | None:
+    """The moment to render a past day's report at (23:59:59 on the user's clock); None for today."""
+    from .core import clock
+
+    day = dt.date.fromisoformat(date)
+    now = clock.now()
+    if day > now.date():
+        raise ValueError(f"{date} is in the future")
+    if day == now.date():
+        return None
+    return dt.datetime.combine(day, dt.time(23, 59, 59), tzinfo=now.tzinfo)
+
+
+def _spark(points: list[tuple[dt.datetime, float]], w: int = 120, h: int = 32) -> str | None:
+    """SVG polyline points for a balance series (None with fewer than 2 points)."""
+    if len(points) < 2:
+        return None
+    xs = [p[0].timestamp() for p in points]
+    ys = [p[1] for p in points]
+    x0, x1 = min(xs), max(xs)
+    y0, y1 = min(ys), max(ys)
+    sx = (x1 - x0) or 1
+    sy = (y1 - y0) or 1
+    pad = 3
+    out = []
+    for x, y in zip(xs, ys, strict=True):
+        px = pad + (x - x0) / sx * (w - 2 * pad)
+        py = h - pad - ((y - y0) / sy * (h - 2 * pad) if y1 != y0 else (h - 2 * pad) / 2)
+        out.append(f"{px:.1f},{py:.1f}")
+    return " ".join(out)
 
 
 def build_context(
@@ -51,7 +105,12 @@ def build_context(
     offers: list[cat.Offer] | None = None,
     today: dt.date | None = None,
     now: dt.datetime | None = None,
+    generated: dt.datetime | None = None,
 ) -> dict[str, Any]:
+    """Everything the report shows, as plain data. `now` picks the day (a past day renders as of 23:59:59);
+    `generated` is the time printed in the footer (default: the real clock)."""
+    from .core import clock, onboarding
+
     offers = offers or cat.load()
     by_id = {o.id: o for o in offers}
     now = now or st.now()
@@ -59,20 +118,23 @@ def build_context(
     prof = cfg["profile"]
     elig = cat.eligible(offers, prof.get("region"), prof.get("accept", []), prof.get("min_tier", "B"), today)
     enabled = set(cfgmod.enabled_channels(cfg))
-
-    # ---- Today
     zone = now.tzinfo
 
     def local(ts: str) -> dt.datetime:
         d = dt.datetime.fromisoformat(ts)
         return d.astimezone(zone) if d.tzinfo else d
 
-    runs = [r for r in st.runs_on(state, today, zone) if r["channel"] in by_id]
+    # only what had happened by `now` counts (matters when rendering a past day)
+    all_runs = [r for r in state.get("runs", []) if r["channel"] in by_id and local(r["ts"]) <= now]
+
+    # ---- Today
+    runs = [r for r in all_runs if local(r["ts"]).date() == today]
     latest: dict[str, dict] = {}
     for r in runs:
         if r["action"] == "checkin" and r.get("status") != "skipped":
             latest[r["channel"]] = r
-    today_rows, gained = [], defaultdict(float)
+    today_rows: list[dict[str, Any]] = []
+    gained: dict[str, float] = defaultdict(float)
     for cid, r in latest.items():
         o = by_id[cid]
         if r.get("gained"):
@@ -81,10 +143,12 @@ def build_context(
             {
                 "id": cid,
                 "name": o.name,
-                "url": o.url,
+                "group": o.group,
+                "url": state.get("channels", {}).get(cid, {}).get("where") or o.url,
                 "status": r["status"],
                 "label": STATUS_LABEL.get(r["status"], (r["status"], r["status"])),
                 "gained": r.get("gained"),
+                "balance": r.get("balance"),
                 "unit": r.get("unit"),
                 "streak": r.get("streak"),
                 "message": r.get("message", ""),
@@ -92,62 +156,111 @@ def build_context(
                 "time": local(r["ts"]).strftime("%H:%M"),
             }
         )
-    order = {"failed": 0, "login_expired": 1, "needs_human": 2, "reminder": 3, "ok": 4, "already": 5}
-    today_rows.sort(key=lambda x: (order.get(x["status"], 9), x["name"]))
     # a channel counts toward today's total if it ran today or is still due today (a monthly claim already
     # taken this month, or a cooldown that opens tomorrow, is not part of today's work)
     todays = {r["id"] for r in today_rows}
-    for c in enabled:
+    for c in sorted(enabled):
         if c in by_id and by_id[c].category == "daily-checkin" and c not in todays:
             d = scheduler.is_due(c, by_id[c], cfg, state, now=now, any_time=True)
             if d.due or d.reason.startswith("login expired"):
                 todays.add(c)
-    summary = {
+                today_rows.append(
+                    {
+                        "id": c,
+                        "name": by_id[c].name,
+                        "group": by_id[c].group,
+                        "url": state.get("channels", {}).get(c, {}).get("where") or by_id[c].url,
+                        "status": "pending",
+                        "label": PENDING_LABEL,
+                        "gained": None,
+                        "balance": None,
+                        "unit": None,
+                        "streak": None,
+                        "via": None,
+                        "message": d.reason,
+                        "time": "",
+                    }
+                )
+    order = {"failed": 0, "login_expired": 1, "needs_human": 2, "reminder": 3, "pending": 4, "ok": 5, "already": 6}
+    today_rows.sort(key=lambda x: (order.get(x["status"], 9), x["name"]))
+    streaks = [(r.get("streak") or 0, r["name"]) for r in today_rows]
+    best = max(streaks, default=(0, None))
+    summary: dict[str, Any] = {
         "ok": sum(1 for r in today_rows if r["status"] in {"ok", "already"}),
         "total": len(todays),
-        "pending": sorted(by_id[c].name for c in todays - {r["id"] for r in today_rows}),
+        "pending": sorted(r["name"] for r in today_rows if r["status"] == "pending"),
         "failed": sum(1 for r in today_rows if r["status"] in {"failed", "login_expired"}),
         "human": sum(1 for r in today_rows if r["status"] in {"needs_human", "reminder"}),
         "gained": dict(gained),
-        "best_streak": max([r["streak"] or 0 for r in today_rows] or [0]),
+        "best_streak": best[0],
+        "best_streak_name": best[1] if best[0] else None,
     }
 
-    # ---- Assets
+    # ---- balance history per channel (sparklines)
+    series: dict[str, list[tuple[dt.datetime, float]]] = defaultdict(list)
+    cut = now - dt.timedelta(days=30)
+    for r in all_runs:
+        if r.get("balance") is not None and local(r["ts"]) >= cut:
+            series[r["channel"]].append((local(r["ts"]), float(r["balance"])))
+
+    # ---- Holdings
     assets = []
     for cid in sorted(set(enabled) | set(state.get("channels", {}))):
         if cid not in by_id:
             continue
         o, chs = by_id[cid], state.get("channels", {}).get(cid, {})
+        signup = onboarding.status_of(state, cid)
+        if signup in {"pending", "failed", "skipped"} and not chs:
+            continue  # enabled but never signed up: it's in the onboarding section, not a holding
         as_of = chs.get("as_of") or chs.get("last_ok")
         status = chs.get("account_status") or ("active" if cid in enabled else None)
+        if signup == "needs_human":
+            status = "needs_user"
         ends = _as_date(chs.get("expires") or o.expires)
         if ends is not None and ends < today and status in {None, "active", "pending"}:
             status = "expired"  # past its end date: shown as expired until you update or drop it
+        exp_raw = chs.get("expires") or o.expires
         assets.append(
             {
-                "id": cid,
-                "name": o.name,
-                "what": o.what,
-                "what_zh": o.what_zh,
+                **o.summary(),
                 "url": chs.get("where") or o.url,
                 "account": chs.get("account"),
-                "account_status": status,
+                "account_status": status or "active",
                 "note": chs.get("note"),
                 "as_of": local(as_of).strftime("%m-%d %H:%M") if as_of else None,
-                "local": o.local,
-                "category": o.category,
-                "tier": o.tier,
                 "balance": chs.get("balance"),
                 "unit": chs.get("unit"),
                 "streak": chs.get("streak"),
-                "expires": chs.get("expires") or o.expires,
-                "value": o.value_label(),
+                "expires": exp_raw,
+                "expires_date": ends.isoformat() if ends else None,
+                "days_left": (ends - today).days if ends else None,
                 "login_expired": bool(chs.get("login_expired")),
-                "offer": o.offer,
-                "offer_zh": o.offer_zh,
+                "spark": _spark(series.get(cid, [])),
+                "spark_n": len(series.get(cid, [])),
+                "last_ok": local(chs["last_ok"]).strftime("%m-%d %H:%M") if chs.get("last_ok") else None,
             }
         )
-    assets.sort(key=lambda a: (cat.CATEGORIES.index(a["category"]), cat.TIER_ORDER[a["tier"]], a["name"]))
+    assets.sort(key=lambda a: (list(cat.GROUPS).index(a["group"]), cat.TIER_ORDER[a["tier"]], a["name"]))
+    live = [a for a in assets if a["account_status"] not in {"expired", "closed"}]
+    summary["holdings"] = len(live)
+    summary["value_monthly"] = round(sum(by_id[a["id"]].value_monthly for a in live), 2)
+    summary["value_once"] = round(sum(by_id[a["id"]].value_once for a in live), 2)
+    summary["value_estimate"] = any((by_id[a["id"]].data.get("value_usd") or {}).get("estimate") for a in live)
+    groups = []
+    for g, (en, zh, intro_en, intro_zh) in cat.GROUPS.items():
+        items = [a for a in assets if a["group"] == g]
+        if items:
+            groups.append(
+                {
+                    "id": g,
+                    "label": (en, zh),
+                    "intro": (intro_en, intro_zh),
+                    "items": items,
+                    "value_monthly": sum(by_id[a["id"]].value_monthly for a in items if a in live),
+                    "value_once": sum(by_id[a["id"]].value_once for a in items if a in live),
+                }
+            )
+    # backwards-compatible grouping by category (used by older templates / agents)
     asset_groups = [
         {"category": c, "label": cat.CATEGORY_LABEL[c], "items": [a for a in assets if a["category"] == c]}
         for c in cat.CATEGORIES
@@ -156,17 +269,71 @@ def build_context(
 
     # ---- What you hold that runs out soon (use it before it is gone)
     use_soon = []
-    for a in assets:
-        exp = _as_date(a["expires"])
-        if exp is None or a["account_status"] in {"expired", "closed"}:
-            continue
-        days = (exp - today).days
-        if 0 <= days <= 21:
-            use_soon.append({**a, "days": days, "expires": exp.isoformat()})
+    for a in live:
+        if a["days_left"] is not None and 0 <= a["days_left"] <= 21:
+            use_soon.append({**a, "days": a["days_left"], "expires": a["expires_date"]})
     use_soon.sort(key=lambda x: x["days"])
 
-    # ---- To-do
-    claimed = set(state.get("channels", {})) | enabled
+    # ---- Onboarding
+    elig_ids = {o.id for o in elig}
+    q = onboarding.queue(state, offers, elig_ids, now=now)
+    onboard = {
+        "counts": q["counts"],
+        "total": q["total"],
+        "done": q["done"],
+        "pct": round(100 * q["done"] / q["total"]) if q["total"] else 0,
+        "next": q["next"],
+        "failed": [i for i in q["items"] if i["status"] == "failed"],
+        "waiting": [i for i in q["items"] if i["status"] == "needs_human"],
+        "pending": [i for i in q["items"] if i["status"] == "pending"][:4],
+        "skipped": [i for i in q["items"] if i["status"] == "skipped"],
+    }
+    signup_state = {i["id"]: i["status"] for i in q["items"]}
+
+    # ---- Needs you
+    human = [
+        t | {"name": by_id[t["channel"]].name if t["channel"] in by_id else t["channel"]}
+        for t in state.get("todos", [])
+        if not t.get("done")
+    ]
+    needs: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+
+    def need(cid: str, kind: str, text: str) -> None:
+        if (cid, kind) in seen:
+            return
+        seen.add((cid, kind))
+        o = by_id.get(cid)
+        needs.append(
+            {
+                "id": cid,
+                "name": o.name if o else cid,
+                "kind": kind,
+                "text": text,
+                "url": (state.get("channels", {}).get(cid, {}).get("where") or (o.url if o else None)),
+            }
+        )
+
+    for r in today_rows:
+        if r["status"] in {"failed", "login_expired", "needs_human", "reminder"}:
+            need(r["id"], r["status"], r.get("message") or r["label"][0])
+    for t in human:
+        kind = {"login": "login_expired", "signup": "needs_human"}.get(t["kind"], "needs_human")
+        if (t["channel"], "login_expired") in seen or (t["channel"], "needs_human") in seen:
+            continue
+        need(t["channel"], kind, t["text"])
+    for i in onboard["waiting"]:
+        need(i["id"], "needs_human", i.get("reason") or "Finish signing up: " + ", ".join(i["steps"]))
+    for a in use_soon:
+        if a["days"] <= 1:
+            need(a["id"], "use_soon", f"ends {a['expires']}")
+    attention = {n["id"] for n in needs if n["kind"] != "use_soon"}
+    summary["attention"] = len(attention)
+    summary["needs"] = len(needs)
+
+    # ---- Discover: high-value offers you don't hold yet
+    claimed = {cid for cid, s in signup_state.items() if s in {"signed_up", "needs_human", "skipped"}}
+    claimed |= set(state.get("channels", {}))
     expiring = [
         {
             "id": o.id,
@@ -182,32 +349,66 @@ def build_context(
         if o.days_left(today) is not None and 0 <= o.days_left(today) <= 21 and o.id not in claimed
     ]
     expiring.sort(key=lambda x: x["days"])
-    human = [
-        t | {"name": by_id[t["channel"]].name if t["channel"] in by_id else t["channel"]}
-        for t in state.get("todos", [])
-        if not t.get("done")
-    ]
-    # anything that needs the user: failed or human check-ins today, plus open to-dos on other channels
-    attention = {r["id"] for r in today_rows if r["status"] in {"failed", "login_expired", "needs_human", "reminder"}}
-    attention |= {t["channel"] for t in human}
-    summary["attention"] = len(attention)
     fresh_cut = today - dt.timedelta(days=14)
     soon = {e["id"] for e in expiring}
     new = [
-        {
-            "id": o.id,
-            "name": o.name,
-            "tier": o.tier,
-            "offer": o.offer,
-            "offer_zh": o.offer_zh,
-            "value": o.value_label(),
-            "url": o.data.get("claim_url") or o.url,
-            "requirements": o.requirements,
-        }
+        o.summary()
         for o in elig
         if o.id not in claimed and o.id not in soon and dt.date.fromisoformat(o.verified) >= fresh_cut
     ]
     new.sort(key=lambda x: (cat.TIER_ORDER[x["tier"]], x["name"]))
+
+    def worth(o: cat.Offer) -> float:
+        return o.value_monthly * 12 + o.value_once
+
+    discover = [
+        {**o.summary(), "days_left": o.days_left(today), "signup": signup_state.get(o.id, "pending")}
+        for o in sorted(elig, key=lambda o: (cat.TIER_ORDER[o.tier], -worth(o), o.name))
+        if o.id not in claimed and not o.local
+    ]
+
+    # ---- History (last 14 days)
+    days = []
+    for k in range(HISTORY_DAYS - 1, -1, -1):
+        d = today - dt.timedelta(days=k)
+        drs: dict[str, dict] = {}
+        for r in all_runs:
+            if r["action"] == "checkin" and r.get("status") != "skipped" and local(r["ts"]).date() == d:
+                drs[r["channel"]] = r
+        ok = sum(1 for r in drs.values() if r["status"] in {"ok", "already"})
+        bad = sum(1 for r in drs.values() if r["status"] in {"failed", "login_expired"})
+        other = len(drs) - ok - bad
+        days.append(
+            {
+                "date": d.isoformat(),
+                "label": d.strftime("%m-%d"),
+                "dow": d.weekday(),
+                "ok": ok,
+                "failed": bad,
+                "other": other,
+                "total": len(drs),
+            }
+        )
+    peak = max((d["total"] for d in days), default=0) or 1
+    for d in days:
+        d["h_ok"] = round(d["ok"] / peak * 100, 1)
+        d["h_failed"] = round(d["failed"] / peak * 100, 1)
+        d["h_other"] = round(d["other"] / peak * 100, 1)
+    recorded = [d for d in days if d["total"]]
+    first_day = today - dt.timedelta(days=HISTORY_DAYS - 1)
+    gains: dict[str, float] = defaultdict(float)
+    for r in all_runs:
+        if r["action"] == "checkin" and r.get("gained") and local(r["ts"]).date() >= first_day:
+            gains[r.get("unit") or "credits"] += float(r["gained"])
+    history = {
+        "days": days,
+        "recorded": len(recorded),
+        "ok": sum(d["ok"] for d in days),
+        "failed": sum(d["failed"] for d in days),
+        "rate": round(100 * sum(d["ok"] for d in days) / max(1, sum(d["total"] for d in days))),
+        "first": recorded[0]["date"] if recorded else None,
+        "gained": dict(sorted(gains.items(), key=lambda kv: -kv[1])),
+    }
 
     # ---- Settings
     settings = []
@@ -231,15 +432,22 @@ def build_context(
 
     return {
         "version": __version__,
-        "generated": now.strftime("%Y-%m-%d %H:%M"),
+        "generated": (generated or clock.now()).strftime("%Y-%m-%d %H:%M"),
         "today": today.isoformat(),
+        "weekday": today.weekday(),
+        "is_past": today < (generated or clock.now()).date(),
         "summary": summary,
         "today_rows": today_rows,
         "assets": assets,
+        "groups": groups,
         "asset_groups": asset_groups,
         "use_soon": use_soon,
         "expiring": expiring,
         "human": human,
+        "needs": needs,
+        "onboard": onboard,
+        "history": history,
+        "discover": discover,
         "new": new[:8],
         "settings": settings,
         "schedule": {"time": cfg["schedule"]["time"], "installed": cfg["schedule"].get("installed")},
@@ -291,8 +499,8 @@ def write(context: dict[str, Any], out: Path | None = None) -> Path:
     return out
 
 
-def screenshot(html: Path, png: Path, width: int = 1100) -> Path:
-    """Full-page PNG of a report (needs the optional Playwright extra)."""
+def screenshot(html: Path, png: Path, width: int = 1440) -> Path:
+    """Full-page PNG of a report (needs the optional Playwright extra). Animations are off for the capture."""
     try:
         from playwright.sync_api import sync_playwright
     except ImportError as e:
@@ -301,8 +509,9 @@ def screenshot(html: Path, png: Path, width: int = 1100) -> Path:
     with sync_playwright() as p:
         b = p.chromium.launch()
         try:
-            pg = b.new_page(viewport={"width": width, "height": 900}, device_scale_factor=2)
+            pg = b.new_page(viewport={"width": width, "height": 900}, device_scale_factor=2, reduced_motion="reduce")
             pg.goto(html.resolve().as_uri())
+            pg.wait_for_timeout(300)
             pg.screenshot(path=str(png), full_page=True)
         finally:
             b.close()
@@ -315,13 +524,16 @@ DEMO_NOW = dt.datetime(2026, 12, 12, 9, 12, tzinfo=dt.timezone(dt.timedelta(hour
 
 
 def demo(now: dt.datetime | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Fake config + state. No real account data."""
+    """Fake config + state with two weeks of history. No real account data."""
     now = now or DEMO_NOW
     cfg = json.loads(json.dumps(cfgmod.DEFAULTS))
+    cfg["timezone"] = None
     cfg["profile"].update(
         {"emails": ["demo@example.com"], "region": "JP", "accept": ["email", "github", "google", "phone"]}
     )
-    for cid, t in {
+    cfg["agent"] = {"name": "claude-code", "browser": "agent"}
+    cfg["schedule"]["installed"] = "agent"
+    for cid, tm in {
         "pixai": None,
         "genspark": None,
         "pixverse": None,
@@ -329,32 +541,112 @@ def demo(now: dt.datetime | None = None) -> tuple[dict[str, Any], dict[str, Any]
         "altare": None,
         "kling": None,
     }.items():
-        cfg["channels"][cid] = {"enabled": True, **({"time": t} if t else {})}
-    for cid in ("openrouter-free", "github-copilot-free", "cloudflare-workers-ai", "deepgram-200", "manus-free"):
-        cfg["channels"][cid] = {"enabled": True}
+        cfg["channels"][cid] = {"enabled": True, **({"time": tm} if tm else {})}
+    acct = "demo@example.com"
+    runs: list[dict[str, Any]] = []
+    bal = {"pixai": 0.0, "genspark": 0.0, "pixverse": 0.0, "altare": 20.0, "dreamina": 0.0}
+    for k in range(13, 0, -1):  # thirteen days of history before today
+        day = now - dt.timedelta(days=k)
+        at = day.replace(hour=9, minute=11).isoformat(timespec="seconds")
+        streak = 14 - k
+        bal["pixai"] += 10000
+        runs.append(
+            {
+                "ts": at,
+                "channel": "pixai",
+                "action": "checkin",
+                "status": "ok",
+                "gained": 10000,
+                "balance": bal["pixai"],
+                "unit": "credits",
+                "streak": streak,
+            }
+        )
+        if k == 5:
+            runs.append(
+                {
+                    "ts": at,
+                    "channel": "genspark",
+                    "action": "checkin",
+                    "status": "failed",
+                    "message": "Daily Gift not granted yet",
+                }
+            )
+        else:
+            bal["genspark"] = 100.0 if k % 3 else 200.0
+            runs.append(
+                {
+                    "ts": at,
+                    "channel": "genspark",
+                    "action": "checkin",
+                    "status": "ok",
+                    "gained": 100,
+                    "balance": bal["genspark"],
+                    "unit": "credits",
+                }
+            )
+        if k == 9:
+            runs.append(
+                {
+                    "ts": at,
+                    "channel": "pixverse",
+                    "action": "checkin",
+                    "status": "login_expired",
+                    "message": "Session expired",
+                }
+            )
+        else:
+            bal["pixverse"] = 30.0 + (k % 4) * 30
+            runs.append(
+                {
+                    "ts": at,
+                    "channel": "pixverse",
+                    "action": "checkin",
+                    "status": "already",
+                    "balance": bal["pixverse"],
+                    "unit": "credits",
+                }
+            )
+        bal["altare"] += 13.33 + 0.67 * min(streak, 10)
+        runs.append(
+            {
+                "ts": at,
+                "channel": "altare",
+                "action": "checkin",
+                "status": "ok",
+                "via": "human",
+                "gained": round(13.33 + 0.67 * min(streak, 10), 2),
+                "balance": round(bal["altare"], 2),
+                "unit": "Bolts",
+                "streak": streak,
+            }
+        )
+        if k % 2:
+            bal["dreamina"] += 60
+            runs.append(
+                {
+                    "ts": day.replace(hour=14, minute=12).isoformat(timespec="seconds"),
+                    "channel": "dreamina",
+                    "action": "checkin",
+                    "status": "ok",
+                    "gained": 60,
+                    "balance": bal["dreamina"],
+                    "unit": "credits",
+                }
+            )
     ts = now.isoformat(timespec="seconds")
     y = (now - dt.timedelta(days=1)).isoformat(timespec="seconds")
-    runs = [
-        {
-            "ts": y,
-            "channel": "pixai",
-            "action": "checkin",
-            "status": "ok",
-            "gained": 15000,
-            "balance": 15000,
-            "unit": "credits",
-            "streak": 1,
-        },
+    runs += [
         {
             "ts": ts,
             "channel": "pixai",
             "action": "checkin",
             "status": "ok",
             "gained": 18000,
-            "balance": 33000,
+            "balance": bal["pixai"] + 18000,
             "unit": "credits",
-            "streak": 2,
-            "message": "claimed",
+            "streak": 14,
+            "message": "Daily 10,000 + 7-day bonus",
         },
         {
             "ts": ts,
@@ -364,7 +656,7 @@ def demo(now: dt.datetime | None = None) -> tuple[dict[str, Any], dict[str, Any]
             "gained": 100,
             "balance": 300,
             "unit": "credits",
-            "message": "visited (auto-granted on login)",
+            "message": "Daily Gift (granted on login)",
         },
         {
             "ts": ts,
@@ -373,16 +665,7 @@ def demo(now: dt.datetime | None = None) -> tuple[dict[str, Any], dict[str, Any]
             "status": "already",
             "balance": 60,
             "unit": "credits",
-            "message": "Daily Login already Claimed",
-        },
-        {
-            "ts": ts,
-            "channel": "dreamina",
-            "action": "checkin",
-            "status": "already",
-            "balance": 120,
-            "unit": "credits",
-            "message": "cooldown: claimable at 2026-12-12T15:20+08:00",
+            "message": "Daily login already claimed",
         },
         {
             "ts": ts,
@@ -396,32 +679,55 @@ def demo(now: dt.datetime | None = None) -> tuple[dict[str, Any], dict[str, Any]
             "channel": "kling",
             "action": "checkin",
             "status": "login_expired",
-            "message": "Session expired: run `freeall login kling`",
+            "message": "Session expired: sign in again",
         },
     ]
+    day_iso = (now + dt.timedelta(days=10)).date().isoformat()
+    held = {
+        "pixai": {"balance": bal["pixai"] + 18000, "unit": "credits", "streak": 14, "last_ok": ts},
+        "genspark": {"balance": 300, "unit": "credits", "last_ok": ts, "note": "Daily gift expires 24 h after grant"},
+        "pixverse": {"balance": 60, "unit": "credits", "last_ok": ts, "note": "Daily credits expire the same day"},
+        "dreamina": {
+            "balance": bal["dreamina"],
+            "unit": "credits",
+            "last_ok": y,
+            "next_eligible": (now + dt.timedelta(hours=5)).isoformat(timespec="minutes"),
+        },
+        "altare": {"balance": round(bal["altare"], 2), "unit": "Bolts", "streak": 13, "last_ok": y},
+        "kling": {"login_expired": ts},
+        "openrouter-free": {"balance": 50, "unit": "free req/day", "where": "https://openrouter.ai/keys"},
+        "github-copilot-free": {"balance": 2000, "unit": "completions/mo"},
+        "gemini-api-free": {"note": "Flash-Lite and Gemma volume on the free tier"},
+        "cloudflare-workers-ai": {"balance": 10000, "unit": "Neurons/day"},
+        "deepgram-200": {"balance": 200, "unit": "USD", "expires": day_iso, "note": "Use the credit before it lapses"},
+        "jetbrains-noncommercial": {"note": "Non-commercial licence, renews yearly"},
+        "elevenlabs-free": {"balance": 10000, "unit": "chars/mo"},
+        "manus-free": {"balance": 300, "unit": "credits/day"},
+    }
+    channels = {cid: {"account": acct, "account_status": "active", **v} for cid, v in held.items()}
+    for cid in ("pixai", "pixverse", "genspark", "altare", "dreamina", "openrouter-free", "deepgram-200"):
+        channels[cid]["as_of"] = channels[cid].get("last_ok", ts)
     state = {
         "runs": runs,
-        "channels": {
-            "pixai": {"balance": 33000, "unit": "credits", "streak": 2, "last_ok": ts},
-            "genspark": {"balance": 300, "unit": "credits", "last_ok": ts, "expires": "24 h after grant"},
-            "pixverse": {"balance": 60, "unit": "credits", "last_ok": ts, "expires": "end of day"},
-            "dreamina": {"balance": 120, "unit": "credits", "next_eligible": "2026-12-12T15:20+08:00"},
-            "altare": {"balance": 58.67, "unit": "Bolts", "streak": 3},
-            "kling": {"login_expired": ts},
-            "openrouter-free": {"balance": 50, "unit": "free req/day"},
-            "github-copilot-free": {"balance": 2000, "unit": "completions/mo"},
-            "cloudflare-workers-ai": {"balance": 10000, "unit": "Neurons/day"},
-            "deepgram-200": {"balance": 200, "unit": "USD", "expires": None},
-            "manus-free": {"balance": 300, "unit": "credits/day"},
-        },
+        "channels": channels,
         "todos": [
-            {"channel": "kling", "kind": "login", "text": "Session expired: run `freeall login kling`", "since": ts},
-            {
-                "channel": "e2b-100",
-                "kind": "human",
-                "text": "Add and verify your payment card to unlock the credit",
-                "since": y,
-            },
+            {"channel": "kling", "kind": "login", "text": "Session expired: sign in to Kling again", "since": ts},
         ],
+        "signups": {
+            "voyage-ai-tokens": {
+                "status": "failed",
+                "reason": "Verification email never arrived",
+                "attempts": 1,
+                "updated": y,
+                "next_retry": (now + dt.timedelta(hours=14)).isoformat("T", "minutes"),
+            },
+            "kaggle-gpu": {
+                "status": "needs_human",
+                "steps": ["phone"],
+                "updated": y,
+                "reason": "Verify your phone number in Kaggle settings to unlock GPUs",
+            },
+            "runway-welcome": {"status": "skipped", "updated": y},
+        },
     }
     return cfg, state

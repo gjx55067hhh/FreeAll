@@ -1,209 +1,700 @@
 {%- macro t(en, zh) -%}<span class="en">{{ en }}</span><span class="zh">{{ zh }}</span>{%- endmacro -%}
+{%- macro pair(p) -%}<span class="en">{{ p[0] }}</span><span class="zh">{{ p[1] }}</span>{%- endmacro -%}
+{%- macro countdown(d) -%}
+{%- if d is none -%}{{ t("No end date", "不限期") }}
+{%- elif d < 0 -%}{{ t("Ended", "已结束") }}
+{%- elif d == 0 -%}{{ t("Ends today", "今天到期") }}
+{%- elif d == 1 -%}{{ t("Ends tomorrow", "明天到期") }}
+{%- else -%}<span class="en">{{ d }} days left</span><span class="zh">还剩 {{ d }} 天</span>{%- endif -%}
+{%- endmacro -%}
+{%- macro tone(status) -%}
+{%- if status in ("ok", "signed_up", "active") -%}ok{%- elif status == "already" -%}info{%- elif status in ("failed", "login_expired", "blocked", "expired") -%}bad{%- elif status in ("needs_human", "reminder", "needs_user", "use_soon") -%}warn{%- else -%}idle{%- endif -%}
+{%- endmacro -%}
+{%- macro reqs_html(reqs) -%}{% for r in reqs %}<span class="req{% if r in ('phone','card','id') %} req-h{% endif %}">{{ pair(REQUIREMENT_LABEL[r]) }}</span>{% endfor %}{%- endmacro -%}
+{%- set WD_EN = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"] -%}
+{%- set WD_ZH = ["周一","周二","周三","周四","周五","周六","周日"] -%}
+{%- set MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"] -%}
+{%- set y, m, d = today.split("-") -%}
+{%- set s = summary -%}
 <!doctype html>
 <html lang="{{ 'zh-CN' if lang == 'zh' else 'en' }}" data-lang="{{ lang or 'en' }}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="FreeAll {{ version }}">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src http://127.0.0.1:* http://localhost:*">
 <title>FreeAll · {{ today }}</title>
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--ink:#16181d;--muted:#6b7280;--line:#e7e5df;--accent:#0f766e;--accent-soft:#e6f4f1;
---warn:#b45309;--warn-soft:#fdf3e3;--bad:#b42318;--bad-soft:#fdecea;--ok:#15803d;--ok-soft:#e9f7ee;--radius:14px}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a20;--ink:#eceef2;--muted:#9aa1ad;--line:#262a33;
---accent:#2dd4bf;--accent-soft:#11302c;--warn:#fbbf24;--warn-soft:#33270f;--bad:#f87171;--bad-soft:#3a1816;--ok:#4ade80;--ok-soft:#12301d}}
-*{box-sizing:border-box}html,body{margin:0}
-body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-[data-lang=en] .zh,[data-lang=zh] .en{display:none}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0f766e,#22c55e);display:grid;place-items:center;
-color:#fff;font-weight:800;letter-spacing:-.5px}
-h1{font-size:20px;margin:0;letter-spacing:-.2px}.sub{color:var(--muted);font-size:13px}
-.lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
-nav a{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
-.stat b{display:block;font-size:24px;letter-spacing:-.5px}.stat span{color:var(--muted);font-size:12.5px}
-section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 8px;margin-bottom:18px}
-h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
-h2 small{color:var(--muted);font-weight:500;font-size:12.5px}
-table{width:100%;border-collapse:collapse}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
-td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap}.muted{color:var(--muted);font-size:13px}
-.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
-.s-ok,.s-already{background:var(--ok-soft);color:var(--ok)}.s-failed,.s-login_expired{background:var(--bad-soft);color:var(--bad)}
-.s-needs_human,.s-reminder{background:var(--warn-soft);color:var(--warn)}.s-skipped,.s-not_supported{background:var(--line);color:var(--muted)}
-.tier{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:12px;font-weight:800;margin-right:6px}
-.tS{background:#fde68a;color:#78350f}.tA{background:var(--accent-soft);color:var(--accent)}.tB{background:var(--line);color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding-bottom:10px}
-.asset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
-.asset .bal{font-size:20px;font-weight:700;letter-spacing:-.3px}.asset .bal small{font-size:12px;color:var(--muted);font-weight:500}
-.asset.bad{border-color:var(--bad)}
-.todo{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.todo:last-child{border-bottom:0}
-.dot{width:8px;height:8px;border-radius:50%;margin-top:8px;flex:none}.d-bad{background:var(--bad)}.d-warn{background:var(--warn)}.d-new{background:var(--accent)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
-.note{font-size:12.5px}
-.as-pending{background:var(--line);color:var(--muted)}.as-needs_user,.as-blocked{background:var(--warn-soft);color:var(--warn)}.as-expired,.as-closed{background:var(--line);color:var(--muted)}
-h3{font-size:13px;color:var(--muted);margin:4px 0 4px;text-transform:uppercase;letter-spacing:.04em}
-.set{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
-.set:last-child{border-bottom:0}
-input[type=time]{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:inherit}
-.sw{position:relative;width:42px;height:24px;display:inline-block}.sw input{opacity:0;width:0;height:0}
-.sw i{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:.2s;cursor:pointer}
-.sw i:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
-.sw input:checked+i{background:var(--accent)}.sw input:checked+i:before{transform:translateX(18px)}
-.sw input:disabled+i{opacity:.4;cursor:not-allowed}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 12px}
-pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12.5px;display:none}
-.empty{color:var(--muted);padding:6px 0 14px}
-footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:24px}
-@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}
-td.hide-sm,th.hide-sm{display:none}}
+:root{
+  --bg:#07080a;--bg2:#0d0f13;--card:rgba(255,255,255,.035);--card2:rgba(255,255,255,.06);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --t1:#f5f5f7;--t2:#a8a8b3;--t3:#8e8e99;
+  --ok:#5be3a8;--info:#7cb4ff;--bad:#ff7a7a;--warn:#ffc061;--idle:#9a9aa6;
+  --g1:#7cf5c8;--g2:#6aa8ff;--g3:#b98cff;
+  --r:20px;--r2:14px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--t1);font-family:var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;line-height:1.5;font-size:15px;overflow-x:hidden}
+[data-lang="zh"] .en,[data-lang="en"] .zh{display:none!important}
+[data-lang="zh"] body{line-break:strict;word-break:normal}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+.bg{position:absolute;left:0;right:0;top:0;height:1500px;z-index:-1;pointer-events:none;overflow:hidden;background:
+  radial-gradient(900px 520px at 12% -8%,rgba(106,168,255,.16),transparent 60%),
+  radial-gradient(700px 480px at 92% 4%,rgba(185,140,255,.13),transparent 62%),
+  radial-gradient(800px 600px at 50% 110%,rgba(124,245,200,.07),transparent 60%),
+  transparent}
+.bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:3px 3px;mask-image:linear-gradient(180deg,#000,transparent 60%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 60%)}
+body{position:relative}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+/* top bar */
+.top{position:sticky;top:0;z-index:10;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);background:rgba(7,8,10,.72);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{width:28px;height:28px;flex:none}
+.brand b{background:linear-gradient(90deg,#fff,#cfd6e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:7px 12px;border-radius:999px;color:var(--t2);font-size:13.5px;transition:color .2s,background .2s;white-space:nowrap}
+.nav a:hover{color:var(--t1);background:var(--card2)}
+.lang{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;transition:background .2s,border-color .2s;white-space:nowrap}
+.lang:hover{background:var(--card2);border-color:rgba(255,255,255,.24)}
+/* hero */
+.hero{padding:64px 0 28px}
+.eyebrow{color:var(--t2);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"h ring" "l ring";column-gap:28px;align-items:center;margin-top:18px}
+.hero-grid .h{grid-area:h;align-self:end}.hero-grid .l{grid-area:l;align-self:start}.hero-grid .ringbox{grid-area:ring}
+.headline{font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0}
+.headline .grad{background:linear-gradient(100deg,var(--g1),var(--g2) 45%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.headline .of{color:var(--t3);font-weight:600}
+.lede{color:var(--t2);font-size:clamp(16px,1.6vw,19px);margin:18px 0 0;max-width:34em}
+.lede strong{color:var(--t1);font-weight:600}
+.ringbox{display:flex;justify-content:center}
+.ring{width:min(300px,72vw);aspect-ratio:1;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .big{font-size:clamp(44px,6vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.ring .sub{color:var(--t2);font-size:13px;margin-top:6px}
+.ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+.ring .track{stroke:rgba(255,255,255,.07)}
+.ring .arc{stroke:url(#fa-ring);transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.metric{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--r);padding:20px 20px 18px;min-width:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.metric:hover{transform:translateY(-3px);border-color:var(--line2)}
+.metric .k{color:var(--t2);font-size:13px;font-weight:500}
+.metric .v{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.03em;margin-top:6px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.metric .v small{font-size:.5em;color:var(--t2);font-weight:600;letter-spacing:0;margin-left:3px}
+.metric .f{color:var(--t3);font-size:12.5px;margin-top:6px;overflow-wrap:break-word}
+/* sections */
+section.block{padding:44px 0 8px;scroll-margin-top:70px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.sh h2{font-size:clamp(24px,2.8vw,32px);letter-spacing:-.025em;margin:0;font-weight:700;line-height:1.15}
+.sh p{color:var(--t2);margin:6px 0 0;font-size:14.5px;max-width:42em}
+.count{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:13px;color:var(--t2);margin-left:10px;vertical-align:middle;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;min-width:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+.card:hover{transform:translateY(-2px);border-color:var(--line2);background:rgba(255,255,255,.05)}
+.card .name{font-weight:650;font-size:16px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;min-width:0}
+.card .name span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.muted{color:var(--t2)}
+.dim{color:var(--t3)}
+.small{font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tone-ok{color:var(--ok);background:rgba(91,227,168,.1);border-color:rgba(91,227,168,.2)}
+.tone-info{color:var(--info);background:rgba(124,180,255,.1);border-color:rgba(124,180,255,.2)}
+.tone-bad{color:var(--bad);background:rgba(255,122,122,.1);border-color:rgba(255,122,122,.22)}
+.tone-warn{color:var(--warn);background:rgba(255,192,97,.1);border-color:rgba(255,192,97,.22)}
+.tone-idle{color:var(--idle);background:rgba(255,255,255,.05);border-color:var(--line)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.between>:first-child{min-width:0}
+.msg{color:var(--t2);font-size:13.5px;margin-top:10px;overflow-wrap:break-word}
+.kv{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+.kv div{min-width:0}
+.kv .l{color:var(--t3);font-size:12px}
+.kv .n{font-size:20px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kv .n.pos{color:var(--ok)}
+.kv .n small{font-size:12px;color:var(--t2);font-weight:500;margin-left:3px}
+.link{display:inline-flex;align-items:center;gap:4px;color:var(--info);font-size:13px;font-weight:500;white-space:nowrap}
+.link:hover{text-decoration:underline}
+.mono{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
+.edge{position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0}
+.edge.tone-ok{background:var(--ok)}.edge.tone-bad{background:var(--bad)}.edge.tone-warn{background:var(--warn)}.edge.tone-info{background:var(--info)}.edge.tone-idle{background:var(--idle)}
+/* needs */
+.needs .card{padding-left:22px}
+.allclear{display:flex;align-items:center;gap:14px;padding:22px;border-radius:var(--r);border:1px solid rgba(91,227,168,.2);background:linear-gradient(90deg,rgba(91,227,168,.08),transparent)}
+/* soon */
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.soon .card{display:flex;gap:16px;align-items:center}
+.days{flex:none;width:64px;height:64px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,192,97,.1);border:1px solid rgba(255,192,97,.25);color:var(--warn)}
+.days.hot{background:rgba(255,122,122,.12);border-color:rgba(255,122,122,.3);color:var(--bad)}
+.days b{font-size:24px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.days i{font-style:normal;font-size:11px;margin-top:3px;opacity:.9}
+/* filters */
+.filters{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--t2);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.chip:hover{color:var(--t1);border-color:var(--line2)}
+.chip[aria-pressed="true"]{color:#07080a;background:linear-gradient(90deg,var(--g1),var(--g2));border-color:transparent;font-weight:600}
+.search{position:relative;max-width:420px}
+.search input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px 11px 38px;font-size:14px;outline:none;transition:border-color .2s,background .2s}
+.search input:focus{border-color:rgba(124,180,255,.5);background:rgba(255,255,255,.05)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;opacity:.6}
+.group{margin-top:30px}
+.group:first-of-type{margin-top:0}
+.gh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.gh h3{margin:0;font-size:19px;letter-spacing:-.015em;font-weight:650}
+.gh .intro{color:var(--t2);font-size:13.5px;margin-top:2px}
+.gh .gv{color:var(--t2);font-size:13px;white-space:nowrap}
+/* holdings card */
+details.card{padding:0}
+details.card>summary{list-style:none;cursor:pointer;padding:18px 18px 16px;display:block;border-radius:var(--r);outline:none}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary:focus-visible{box-shadow:0 0 0 2px rgba(124,180,255,.6)}
+.what{color:var(--t2);font-size:13.5px;margin-top:4px;overflow-wrap:break-word}
+.hfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px}
+.bal{font-size:22px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.bal small{font-size:12px;color:var(--t2);font-weight:500;margin-left:4px}
+.spark{width:120px;height:32px;flex:none}
+.chev{width:18px;height:18px;flex:none;opacity:.5;transition:transform .3s}
+details[open] .chev{transform:rotate(180deg)}
+.more{padding:0 18px 18px;border-top:1px solid var(--line);margin-top:2px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:14px 0 0;font-size:13.5px}
+.facts dt{color:var(--t3)}
+.facts dd{margin:0;overflow-wrap:break-word;min-width:0}
+.req{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--card2);border:1px solid var(--line);font-size:12px;margin:0 4px 4px 0;color:var(--t2);white-space:nowrap}
+.req-h{color:var(--warn);border-color:rgba(255,192,97,.25)}
+.tier{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;font-size:11.5px;font-weight:700;flex:none}
+.tier-S{background:linear-gradient(135deg,var(--g1),var(--g2));color:#07080a}
+.tier-A{background:rgba(124,180,255,.16);color:var(--info)}
+.tier-B{background:rgba(255,255,255,.07);color:var(--t2)}
+.tag{font-size:11.5px;color:var(--t3);border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
+.cd{font-size:12.5px;white-space:nowrap}
+.cd.hot{color:var(--bad)}.cd.warm{color:var(--warn)}.cd.cool{color:var(--t3)}
+.empty{color:var(--t3);padding:26px;text-align:center;border:1px dashed var(--line2);border-radius:var(--r)}
+/* history */
+.hist{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.chart{padding:22px 22px 14px}
+.bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:8px;height:170px;align-items:end;margin-top:18px}
+.bar{display:flex;flex-direction:column-reverse;height:100%;border-radius:8px;background:rgba(255,255,255,.035);overflow:hidden;position:relative}
+.bar i{display:block;width:100%;transform-origin:bottom;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.bar .s-ok{background:linear-gradient(180deg,var(--g1),rgba(91,227,168,.55))}
+.bar .s-bad{background:var(--bad)}
+.bar .s-oth{background:var(--warn)}
+.bar.today{box-shadow:0 0 0 1px rgba(124,180,255,.55)}
+.xl{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:8px;margin-top:8px;font-size:11px;color:var(--t3);text-align:center;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--t2);margin-top:12px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:baseline}
+.stat{padding:22px}
+.stat .big{font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.stat .big small{font-size:18px;color:var(--t2);margin-left:2px}
+.stat hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+/* onboarding */
+.seg{display:flex;height:12px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.06);margin:14px 0 12px}
+.seg i{display:block;height:100%}
+.seg .s1{background:linear-gradient(90deg,var(--g1),var(--ok))}.seg .s2{background:var(--bad)}.seg .s3{background:var(--warn)}.seg .s4{background:rgba(255,255,255,.18)}
+.ob{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ob .card{padding:14px 16px}
+.ob .n{font-size:28px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.ob .lb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--t2);margin-top:4px;white-space:nowrap}
+.ob .lb::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.ob .lb span{color:var(--t2)}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card)}
+.li>div:first-child{min-width:0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.cols h4{margin:0 0 2px;font-size:14px;color:var(--t2);font-weight:600}
+/* settings */
+.set{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.set:last-of-type{border-bottom:0}
+input[type=time]{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color-scheme:dark;font-variant-numeric:tabular-nums}
+.sw{position:relative;width:46px;height:28px;flex:none}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw i{position:absolute;inset:0;border-radius:999px;background:rgba(255,255,255,.12);transition:background .25s;cursor:pointer}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sw input:checked+i{background:linear-gradient(90deg,var(--g1),var(--g2))}
+.sw input:checked+i::after{transform:translateX(18px)}
+.sw input:disabled+i{opacity:.35;cursor:not-allowed}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;cursor:pointer;background:linear-gradient(90deg,var(--g1),var(--g2));color:#07080a;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(106,168,255,.25)}
+.btn.ghost{background:var(--card2);color:var(--t1);border:1px solid var(--line2)}
+pre#snippet{display:none;background:#000;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;max-width:100%}
+footer{padding:56px 0 64px;color:var(--t3);font-size:13px;border-top:1px solid var(--line);margin-top:56px}
+footer .brand{font-size:15px;color:var(--t2)}
+footer p{margin:10px 0 0;max-width:52em}
+/* motion */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.hidden{display:none!important}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+/* responsive */
+@media (max-width:980px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hist{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .nav{display:none}
+  .lang{margin-left:auto}
+  .hero{padding-top:36px}
+  .hero-grid{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h ring" "l l";column-gap:12px}
+  .ringbox{justify-content:flex-end;align-self:center}
+  .ring{width:136px}
+  .ring .big{font-size:34px}
+  .ring .sub{font-size:11px;max-width:90px;line-height:1.3}
+  .ring circle{stroke-width:9}
+}
+@media (max-width:520px){
+  body{font-size:14.5px}
+  .headline{font-size:40px}
+  .more-d.collapsed .dsc:nth-child(n+7){display:none}
+  .wrap{padding:0 18px}
+  .grid,.soon{grid-template-columns:1fr}
+  .metrics{gap:10px;margin-top:28px}
+  .metric{padding:16px 14px 14px}
+  .ob{gap:6px}
+  .ob .card{padding:12px 8px;text-align:center}
+  .ob .n{font-size:22px}
+  .ob .lb{justify-content:center;font-size:11.5px;gap:4px}
+  .ob .lb::before{display:none}
+  .bars,.xl{gap:4px}
+  .bars{height:130px}
+  .xl .wd{display:none}
+  .set{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+  .set .c-time{grid-column:1}
+  .chart,.stat{padding:18px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="brand"><div class="logo">F</div>
-    <div><h1>{{ t("Your free-offer report", "你的福利日报") }}</h1>
-    <div class="sub">{{ today }} · {{ t("generated", "生成于") }} {{ generated }} · FreeAll {{ version }}</div></div></div>
-  <button class="lang" id="lang" type="button">中文 / EN</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="fa-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cf5c8"/><stop offset=".55" stop-color="#6aa8ff"/><stop offset="1" stop-color="#b98cff"/></linearGradient>
+    <linearGradient id="fa-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cf5c8"/><stop offset=".5" stop-color="#6aa8ff"/><stop offset="1" stop-color="#b98cff"/></linearGradient>
+    <linearGradient id="fa-spark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6aa8ff"/><stop offset="1" stop-color="#7cf5c8"/></linearGradient>
+    <linearGradient id="fa-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cf5c8" stop-opacity=".22"/><stop offset="1" stop-color="#7cf5c8" stop-opacity="0"/></linearGradient>
+    <symbol id="fa-logo" viewBox="0 0 32 32">
+      <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#fa-g)"/>
+      <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".35"/>
+      <path d="M11.2 23.2V9.6h9.6M11.2 16.2h7" fill="none" stroke="#07080a" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M23.6 17.6l1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1z" fill="#07080a"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="FreeAll"><svg aria-hidden="true"><use href="#fa-logo"/></svg><b>FreeAll</b></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#today">{{ t("Today","今日") }}</a>
+      <a href="#holdings">{{ t("Holdings","我的资产") }}</a>
+      <a href="#history">{{ t("History","趋势") }}</a>
+      <a href="#onboarding">{{ t("Onboarding","注册进度") }}</a>
+      <a href="#discover">{{ t("Discover","发现") }}</a>
+      <a href="#settings">{{ t("Settings","设置") }}</a>
+    </nav>
+    <button class="lang" id="lang" type="button" aria-label="Switch language / 切换语言"><span class="en">中文</span><span class="zh">EN</span></button>
+  </div>
 </header>
-<nav><a href="#today">{{ t("Today","今日") }}</a><a href="#assets">{{ t("My assets","我的资产") }}</a>
-<a href="#todo">{{ t("To-do","待办") }}</a><a href="#settings">{{ t("Settings","设置") }}</a></nav>
 
-<div class="stats">
-  <div class="stat"><b>{{ summary.ok }}/{{ summary.total }}</b><span>{{ t("check-ins done today","今日签到完成") }}</span></div>
-  <div class="stat"><b>{% if summary.gained %}{% for u, v in summary.gained.items() %}+{{ v|num }}{% if not loop.last %} · {% endif %}{% endfor %}{% else %}—{% endif %}</b>
-    <span>{{ t("gained today","今日新增") }}{% if summary.gained %} ({{ summary.gained.keys()|join(", ") }}){% endif %}</span></div>
-  <div class="stat"><b>{{ summary.attention }}</b><span>{{ t("need attention","需要处理") }}</span></div>
-  <div class="stat"><b>{{ summary.best_streak or "—" }}</b><span>{{ t("best streak (days)","最长连签（天）") }}</span></div>
-</div>
-
-<section id="today">
-  <h2>{{ t("Today","今日签到") }} <small>{{ t("daily check-ins","每日签到") }}</small></h2>
-  {% if today_rows %}
-  <table><thead><tr><th>{{ t("Channel","平台") }}</th><th>{{ t("Status","状态") }}</th><th class="num">{{ t("Gained","新增") }}</th>
-  <th class="num">{{ t("Streak","连签") }}</th><th class="hide-sm">{{ t("Note","说明") }}</th></tr></thead><tbody>
-  {% for r in today_rows %}
-  <tr><td><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.name }}</a> <span class="muted">{{ r.time }}</span></td>
-  <td><span class="pill s-{{ r.status }}">{{ t(r.label[0], r.label[1]) }}</span></td>
-  <td class="num">{% if r.gained %}+{{ r.gained|num }} <span class="muted">{{ r.unit }}</span>{% else %}—{% endif %}</td>
-  <td class="num">{{ r.streak or "—" }}</td><td class="hide-sm muted">{{ r.message }}{% if r.via == "human" %} <span class="pill s-skipped">{{ t("by you","本人") }}</span>{% endif %}</td></tr>
-  {% endfor %}</tbody></table>
-  {% if summary.pending %}<div class="muted" style="padding:8px 0 12px">{{ t("Still open today:","今天还没做：") }} {{ summary.pending|join(", ") }}</div>{% endif %}
-  {% else %}<div class="empty">{{ t("No check-ins have run today yet. Run `freeall checkin`.","今天还没有签到记录。运行 `freeall checkin`。") }}</div>{% endif %}
+<main class="wrap" id="top">
+{%- set pct = (100 * s.ok / s.total) if s.total else 0 %}
+<section class="hero reveal" aria-label="Summary">
+  <div class="eyebrow"><span class="dot"></span>
+    <span class="en">{% if is_past %}Daily report{% else %}Today{% endif %} · {{ WD_EN[weekday] }}, {{ MON[m|int - 1] }} {{ d|int }}, {{ y }}</span>
+    <span class="zh">{% if is_past %}日报{% else %}今日{% endif %} · {{ y }}年{{ m|int }}月{{ d|int }}日 {{ WD_ZH[weekday] }}</span>
+  </div>
+  <div class="hero-grid">
+      {% if s.total %}
+      <h1 class="headline h"><span class="en">Checked in</span><span class="zh">签到完成</span><br><span class="grad" data-count="{{ s.ok }}">{{ s.ok }}</span><span class="of"> / {{ s.total }}</span></h1>
+      <p class="lede l">
+        {%- if s.gained %}<span class="en">You gained </span><span class="zh">今天到手 </span>{% for u, v in s.gained|dictsort(by='value', reverse=true) %}<strong>+{{ v|num }} {{ u }}</strong>{% if not loop.last %} · {% endif %}{% endfor %}<span class="en">.</span><span class="zh">。</span>{% endif %}
+        {%- if s.attention %}<span class="en"> {{ s.attention }} thing{{ 's' if s.attention != 1 }} need{{ 's' if s.attention == 1 }} you.</span><span class="zh">有 {{ s.attention }} 件事需要你处理。</span>
+        {%- else %}<span class="en"> Nothing needs you.</span><span class="zh">没有需要你处理的事。</span>{% endif %}
+      </p>
+      {% else %}
+      <h1 class="headline h"><span class="en">Welcome to</span><span class="zh">欢迎使用</span><br><span class="grad">FreeAll</span></h1>
+      <p class="lede l">{{ t("No check-ins yet. Run `freeall doctor` to see your next step, then `freeall init` and `freeall onboard next`.","还没有签到记录。先运行 `freeall doctor` 看下一步，然后 `freeall init`、`freeall onboard next`。") }}</p>
+      {% endif %}
+    <div class="ringbox" aria-hidden="true">
+      <div class="ring">
+        <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100" stroke-dashoffset="{{ (100 - pct)|round(1) }}" data-pct="{{ pct|round(1) }}"/></svg>
+        <div class="center"><div class="big"><span data-count="{{ pct|round|int }}">{{ pct|round|int }}</span><small style="font-size:.45em;color:var(--t2)">%</small></div><div class="sub">{{ t("of today's check-ins","今日签到完成率") }}</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="metrics">
+    <div class="metric">
+      <div class="k">{{ t("Gained today","今日到手") }}</div>
+      {% set top = (s.gained|dictsort(by='value', reverse=true)|first) if s.gained else none %}
+      <div class="v">{% if top %}+<span data-count="{{ top[1] }}">{{ top[1]|num }}</span><small>{{ top[0] }}</small>{% else %}0{% endif %}</div>
+      <div class="f">{% for u, v in s.gained|dictsort(by='value', reverse=true) %}{% if not loop.first %}+{{ v|num }} {{ u }}{% if not loop.last %} · {% endif %}{% endif %}{% endfor %}{% if s.gained|length < 2 %}{{ t("from daily check-ins","来自每日签到") }}{% endif %}</div>
+    </div>
+    <div class="metric">
+      <div class="k">{{ t("Holdings value","资产价值") }}</div>
+      <div class="v">{% if s.value_estimate %}≈{% endif %}$<span data-count="{{ s.value_monthly }}">{{ s.value_monthly|num }}</span><small>{{ t("/mo","/月") }}</small></div>
+      <div class="f">{% if s.value_once %}+ ${{ s.value_once|num }} {{ t("one-time credits","一次性额度") }} · {% endif %}{{ s.holdings }} {{ t("active","项有效") }}</div>
+    </div>
+    <div class="metric">
+      <div class="k">{{ t("Best streak","最长连签") }}</div>
+      <div class="v"><span data-count="{{ s.best_streak }}">{{ s.best_streak }}</span><small>{{ t("days","天") }}</small></div>
+      <div class="f">{{ s.best_streak_name or t("Start one today","今天开始连签") }}</div>
+    </div>
+    <div class="metric">
+      <div class="k">{{ t("Needs you","需要你") }}</div>
+      <div class="v" style="color:{{ 'var(--warn)' if s.attention else 'var(--ok)' }}"><span data-count="{{ s.attention }}">{{ s.attention }}</span></div>
+      <div class="f">{% if s.attention %}<a class="link" href="#needs">{{ t("See what to do ↓","查看待办 ↓") }}</a>{% else %}{{ t("All clear","全部搞定") }}{% endif %}</div>
+    </div>
+  </div>
 </section>
 
-<section id="assets">
-  <h2>{{ t("My assets","我的资产") }} <small>{{ assets|length }} {{ t("held","项") }}</small></h2>
-  {% for g in asset_groups %}
-  <h3>{{ t(g.label[0], g.label[1]) }} <span class="muted">· {{ g["items"]|length }}</span></h3>
+<section class="block needs reveal" id="needs">
+  <div class="sh"><div><h2>{{ t("Needs you","需要你处理") }}<span class="count">{{ needs|length }}</span></h2>
+    <p>{{ t("Steps only you can do: sign-ins, phone, card or ID checks, and claims a site doesn't allow agents to click.","只有你本人能做的步骤：重新登录、手机/银行卡/实名验证，以及禁止代点的领取。") }}</p></div></div>
+  {% if needs %}
   <div class="grid">
-  {% for a in g["items"] %}
-  <div class="asset{% if a.login_expired or a.account_status in ('needs_user','blocked') %} bad{% endif %}">
-    <div><span class="tier t{{ a.tier }}">{{ a.tier }}</span><a href="{{ a.url }}" target="_blank" rel="noopener"><b>{{ a.name }}</b></a>
-      {% if a.account_status and a.account_status != "active" %}<span class="pill as-{{ a.account_status }}">{{ t(ACCOUNT_LABEL[a.account_status][0], ACCOUNT_LABEL[a.account_status][1]) }}</span>{% endif %}</div>
-    <div class="bal">{% if a.login_expired %}<span class="pill s-login_expired">{{ t("Login expired","登录失效") }}</span>{% elif a.balance is not none %}{{ a.balance|num }} <small>{{ a.unit or "" }}</small>{% else %}<small>{{ t(a.offer, a.offer_zh) }}</small>{% endif %}</div>
-    <div class="muted">{{ t(a.what, a.what_zh) }}</div>
-    {% if a.account %}<div class="muted">{{ t("Account","账号") }}: {{ a.account }}</div>{% endif %}
-    {% if a.note %}<div class="muted note">{{ a.note }}</div>{% endif %}
-    <div class="muted">{% if a.expires %}{{ t("Ends","到期") }}: {{ a.expires }} · {% endif %}{% if a.as_of %}{{ t("as of","更新于") }} {{ a.as_of }} · {% endif %}{{ a.value }}</div>
+    {% for n in needs %}
+    {% set tn = tone(n.kind) %}
+    <div class="card"><span class="edge tone-{{ tn }}"></span>
+      <div class="between"><div class="name"><span class="t">{{ n.name }}</span></div>
+        <span class="pill tone-{{ tn }}">{% if n.kind == "login_expired" %}{{ t("Sign in again","重新登录") }}{% elif n.kind == "failed" %}{{ t("Failed","失败") }}{% elif n.kind == "reminder" %}{{ t("Claim by hand","手动领取") }}{% elif n.kind == "use_soon" %}{{ t("Ends soon","即将到期") }}{% else %}{{ t("Your step","需要你操作") }}{% endif %}</span></div>
+      <div class="msg">{{ n.text }}</div>
+      {% if n.url %}<div style="margin-top:12px"><a class="link" href="{{ n.url }}" target="_blank" rel="noopener noreferrer">{{ t("Open","打开") }} ↗</a></div>{% endif %}
+    </div>
+    {% endfor %}
   </div>
-  {% endfor %}</div>
-  {% else %}<div class="empty">{{ t("Nothing tracked yet. Run `freeall init` or `freeall track <id>`.","还没有追踪的渠道。运行 `freeall init` 或 `freeall track <id>`。") }}</div>{% endfor %}
+  {% else %}
+  <div class="allclear"><span class="pill tone-ok">{{ t("All clear","全部搞定") }}</span><span class="muted">{{ t("Nothing waits on you today.","今天没有需要你处理的事。") }}</span></div>
+  {% endif %}
 </section>
 
-<section id="todo">
-  <h2>{{ t("To-do","待办") }}</h2>
-  <div class="cols">
-    <div><h3>{{ t("Needs you","需要你本人") }}</h3>
-      {% for h in human %}<div class="todo"><span class="dot d-bad"></span><div><b>{{ h.name }}</b><div class="muted">{{ h.text }}</div></div></div>
-      {% else %}<div class="empty">{{ t("Nothing. 🎉","没有待处理。🎉") }}</div>{% endfor %}</div>
-    <div><h3>{{ t("Use it before it ends","你手里快到期的") }}</h3>
-      {% for u in use_soon %}<div class="todo"><span class="dot d-warn"></span><div><a href="{{ u.url }}" target="_blank" rel="noopener"><b>{{ u.name }}</b></a>
-      <div class="muted"><b>{% if u.days == 0 %}{{ t("last day","今天截止") }}{% else %}{{ u.days }} {{ t("days left","天后到期") }}{% endif %}</b> ({{ u.expires }}){% if u.account %} · {{ u.account }}{% endif %}</div></div></div>
-      {% else %}<div class="empty">{{ t("Nothing you hold ends in the next 3 weeks.","未来 3 周没有到期的。") }}</div>{% endfor %}</div>
-    <div><h3>{{ t("Claim before it closes","快截止、还没领") }}</h3>
-      {% for e in expiring %}<div class="todo"><span class="dot d-warn"></span><div><a href="{{ e.url }}" target="_blank" rel="noopener"><b>{{ e.name }}</b></a>
-      <div class="muted">{{ t(e.offer, e.offer_zh) }}</div><div class="muted"><b>{{ e.days }}</b> {{ t("days left","天后截止") }} ({{ e.expires }})</div></div></div>
-      {% else %}<div class="empty">{{ t("No deadlines in the next 3 weeks.","未来 3 周没有截止。") }}</div>{% endfor %}</div>
-    <div><h3>{{ t("New offers for you","适合你的新福利") }}</h3>
-      {% for n in new %}<div class="todo"><span class="dot d-new"></span><div><span class="tier t{{ n.tier }}">{{ n.tier }}</span><a href="{{ n.url }}" target="_blank" rel="noopener"><b>{{ n.name }}</b></a>
-      <div class="muted">{{ t(n.offer, n.offer_zh) }}</div><div class="muted">{{ n.value }} · <code>freeall claim {{ n.id }}</code></div></div></div>
-      {% else %}<div class="empty">{{ t("You have claimed everything you are eligible for.","你能领的都领了。") }}</div>{% endfor %}</div>
+<section class="block reveal" id="today">
+  <div class="sh"><div><h2>{% if is_past %}<span class="en">Check-ins on {{ MON[m|int - 1] }} {{ d|int }}</span><span class="zh">{{ m|int }}月{{ d|int }}日签到</span>{% else %}{{ t("Today's check-ins","今日签到") }}{% endif %}<span class="count">{{ s.ok }}/{{ s.total }}</span></h2>
+    <p>{{ t("Every daily channel you signed up for: what happened, what you gained, your balance and streak.","你已注册的每个签到渠道：结果、到手多少、当前余额和连签天数。") }}</p></div></div>
+  {% if today_rows %}
+  <div class="grid">
+    {% for r in today_rows %}
+    {% set tn = tone(r.status) %}
+    <div class="card"><span class="edge tone-{{ tn }}"></span>
+      <div class="between">
+        <div><div class="name"><span class="t">{{ r.name }}</span></div><div class="dim small">{{ pair(GROUPS[r.group][:2]) }}{% if r.time %} · {{ r.time }}{% endif %}{% if r.via == "human" %} · {{ t("by you","你本人") }}{% endif %}</div></div>
+        <span class="pill tone-{{ tn }}">{{ pair(r.label) }}</span>
+      </div>
+      {% if r.gained or r.balance is not none or r.streak %}
+      <div class="kv">
+        {% if r.gained %}<div><div class="l">{{ t("Gained","到手") }}</div><div class="n pos">+{{ r.gained|num }}<small>{{ r.unit or "" }}</small></div></div>{% endif %}
+        {% if r.balance is not none %}<div><div class="l">{{ t("Balance","余额") }}</div><div class="n">{{ r.balance|num }}<small>{{ r.unit or "" }}</small></div></div>{% endif %}
+        {% if r.streak %}<div><div class="l">{{ t("Streak","连签") }}</div><div class="n">{{ r.streak }}<small>{{ t("days","天") }}</small></div></div>{% endif %}
+      </div>
+      {% endif %}
+      {% if r.message %}<div class="msg">{{ r.message }}</div>{% endif %}
+    </div>
+    {% endfor %}
   </div>
+  {% else %}
+  <div class="empty">{{ t("No daily check-ins yet. Sign up for one with `freeall onboard next`.","还没有每日签到。用 `freeall onboard next` 注册一个。") }}</div>
+  {% endif %}
 </section>
 
-<section id="settings">
-  <h2>{{ t("Settings","设置") }} <small>{{ t("check-in channels and times","签到渠道与时间") }}</small></h2>
-  <div class="set"><div><b>{{ t("Daily check-in time","每日签到时间") }}</b><div class="muted">{{ t("Local time. Channels without their own time use this.","本地时间；未单独设置的渠道都用这个时间。") }}
-    {% if schedule.installed %}· {{ t("installed via","已安装：") }} {{ schedule.installed }}{% endif %}</div></div>
-    <input type="time" id="g-time" value="{{ schedule.time }}"><span></span></div>
-  {% for s in settings %}
-  <div class="set" data-id="{{ s.id }}"><div><b>{{ s.name }}</b>
-    <div class="muted">{% if s.tos == "forbidden" %}⚠️ {{ t("Site forbids automation: you get a reminder, you click.","该站禁止自动化：只提醒，需你手动点。") }}
-    {% elif s.cadence == "cooldown" %}{{ t("Claimable every","每隔") }} {{ s.cooldown|int }}h {{ t("(cooldown; hourly catch-up handles it)","（冷却制，每小时补签）") }}
-    {% elif s.cadence == "monthly" %}{{ t("Monthly claim","每月领取") }}{% else %}{{ t("Resets","重置") }} {{ s.reset }}{% endif %}
-    {% if not s.eligible %} · {{ t("not eligible with your settings","按你的条件不可用") }}{% endif %}</div></div>
-    <input type="time" class="c-time" value="{{ s.time }}" title="per-channel time (optional)">
-    <label class="sw"><input type="checkbox" class="c-on" {% if s.enabled %}checked{% endif %} {% if not s.eligible %}disabled{% endif %}><i></i></label>
+{% if use_soon %}
+<section class="block reveal" id="soon">
+  <div class="sh"><div><h2>{{ t("Use it before it ends","到期前用掉") }}<span class="count">{{ use_soon|length }}</span></h2>
+    <p>{{ t("Credits and perks you hold that run out within three weeks.","你手里三周内到期的额度和福利。") }}</p></div></div>
+  <div class="soon">
+    {% for u in use_soon %}
+    <a class="card" href="{{ u.url }}" target="_blank" rel="noopener noreferrer">
+      <div class="days{% if u.days <= 2 %} hot{% endif %}"><b>{{ u.days }}</b><i>{{ t("days","天") }}</i></div>
+      <div style="min-width:0"><div class="name"><span class="t">{{ u.name }}</span></div>
+        <div class="dim small">{{ t("Ends","到期") }} {{ u.expires }}{% if u.balance is not none %} · {{ u.balance|num }} {{ u.unit or "" }}{% endif %}</div></div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="block reveal" id="holdings">
+  <div class="sh"><div><h2>{{ t("Holdings","我的资产") }}<span class="count">{{ assets|length }}</span></h2>
+    <p>{{ t("Everything you hold, by product type. Tap a card for the account, where to use it and what it needs.","你持有的全部福利，按产品类型分组。点开卡片查看账号、使用入口和要求。") }}</p></div></div>
+  {% if assets %}
+  <div class="filters">
+    <div class="chips" role="group" aria-label="Group" data-filter="hgroup">
+      <button class="chip" type="button" data-v="all" aria-pressed="true">{{ t("All","全部") }}</button>
+      {% for g in groups %}<button class="chip" type="button" data-v="{{ g.id }}" aria-pressed="false">{{ pair(g.label) }}</button>{% endfor %}
+    </div>
+    <div class="chips" role="group" aria-label="Status" data-filter="hstatus">
+      <button class="chip" type="button" data-v="all" aria-pressed="true">{{ t("Any status","全部状态") }}</button>
+      <button class="chip" type="button" data-v="active" aria-pressed="false">{{ t("Active","有效") }}</button>
+      <button class="chip" type="button" data-v="attention" aria-pressed="false">{{ t("Needs you","需要你") }}</button>
+      <button class="chip" type="button" data-v="ending" aria-pressed="false">{{ t("Ending soon","即将到期") }}</button>
+      <button class="chip" type="button" data-v="expired" aria-pressed="false">{{ t("Expired","已过期") }}</button>
+    </div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" placeholder="Search holdings" data-ph-en="Search holdings" data-ph-zh="搜索资产" aria-label="Search"></label>
+  </div>
+  {% for g in groups %}
+  <div class="group" data-group="{{ g.id }}">
+    <div class="gh"><div><h3>{{ pair(g.label) }}</h3><div class="intro">{{ pair(g.intro) }}</div></div>
+      {% if g.value_monthly or g.value_once %}<div class="gv">{% if g.value_monthly %}≈${{ g.value_monthly|num }}{{ t("/mo","/月") }}{% endif %}{% if g.value_monthly and g.value_once %} · {% endif %}{% if g.value_once %}${{ g.value_once|num }} {{ t("one-time","一次性") }}{% endif %}</div>{% endif %}</div>
+    <div class="grid">
+      {% for a in g["items"] %}
+      {% set st_ = "expired" if a.account_status in ("expired","closed") else ("attention" if a.account_status in ("needs_user","blocked") or a.login_expired else "active") %}
+      {% set ending = a.days_left is not none and 0 <= a.days_left <= 21 %}
+      <details class="card h" data-group="{{ a.group }}" data-status="{{ st_ }}" data-ending="{{ 1 if ending else 0 }}" data-search="{{ (a.name ~ ' ' ~ a.id ~ ' ' ~ a.what ~ ' ' ~ a.what_zh ~ ' ' ~ (a.account or '') ~ ' ' ~ (a.vendor or ''))|lower }}">
+        <summary>
+          <div class="between">
+            <div><div class="name"><span class="tier tier-{{ a.tier }}">{{ a.tier }}</span><span class="t">{{ a.name }}</span></div>
+              <div class="what"><span class="en">{{ a.what }}</span><span class="zh">{{ a.what_zh }}</span></div></div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="hfoot">
+            <div style="min-width:0">
+              {% if a.balance is not none %}<div class="bal">{{ a.balance|num }}<small>{{ a.unit or "" }}</small></div>
+              {% else %}<div class="bal" style="font-size:16px"><span class="en">{{ a.value }}</span><span class="zh">{{ a.value_zh }}</span></div>{% endif %}
+              <div class="row" style="margin-top:6px;gap:8px">
+                {% if a.login_expired %}<span class="pill tone-bad">{{ t("Login expired","登录失效") }}</span>
+                {% elif a.account_status != "active" %}<span class="pill tone-{{ tone(a.account_status) }}">{{ pair(ACCOUNT_LABEL.get(a.account_status, (a.account_status, a.account_status))) }}</span>{% endif %}
+                <span class="cd {{ 'hot' if a.days_left is not none and a.days_left <= 2 else ('warm' if ending else 'cool') }}">{{ countdown(a.days_left) if a.expires_date else (a.expires if a.expires else countdown(none)) }}</span>
+              </div>
+            </div>
+            {% if a.spark %}<svg class="spark" viewBox="0 0 120 32" aria-label="balance trend"><polygon points="3,32 {{ a.spark }} 117,32" fill="url(#fa-area)"/><polyline points="{{ a.spark }}" fill="none" stroke="url(#fa-spark)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>{% endif %}
+          </div>
+        </summary>
+        <div class="more">
+          <dl class="facts">
+            <dt>{{ t("You get","内容") }}</dt><dd><span class="en">{{ a.offer }}</span><span class="zh">{{ a.offer_zh }}</span></dd>
+            <dt>{{ t("Value","价值") }}</dt><dd><span class="en">{{ a.value }}</span><span class="zh">{{ a.value_zh }}</span></dd>
+            {% if a.account %}<dt>{{ t("Account","账号") }}</dt><dd class="mono">{{ a.account }}</dd>{% endif %}
+            <dt>{{ t("Cadence","频率") }}</dt><dd>{{ pair(CADENCE_LABEL[a.cadence]) }}</dd>
+            <dt>{{ t("Needs","需要") }}</dt><dd>{{ reqs_html(a.requirements) }}</dd>
+            <dt>{{ t("Region","地区") }}</dt><dd><span class="en">{{ a.region }}</span><span class="zh">{{ a.region_zh }}</span></dd>
+            {% if a.expires %}<dt>{{ t("Ends","到期") }}</dt><dd>{{ a.expires }}</dd>{% endif %}
+            {% if a.streak %}<dt>{{ t("Streak","连签") }}</dt><dd>{{ a.streak|int }} {{ t("days","天") }}</dd>{% endif %}
+            {% if a.last_ok %}<dt>{{ t("Last claimed","上次领取") }}</dt><dd>{{ a.last_ok }}</dd>{% endif %}
+            {% if a.note %}<dt>{{ t("Note","备注") }}</dt><dd>{{ a.note }}</dd>{% endif %}
+            <dt>{{ t("Verified","核实") }}</dt><dd>{{ a.verified }}{% if a.local %} · {{ t("your own entry","你自己的条目") }}{% endif %}</dd>
+          </dl>
+          <div style="margin-top:14px"><a class="link" href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{{ t("Open","打开") }} ↗</a></div>
+        </div>
+      </details>
+      {% endfor %}
+    </div>
   </div>
   {% endfor %}
-  <div class="row"><button class="btn" id="save" type="button">{{ t("Save settings","保存设置") }}</button>
-    <button class="btn ghost" id="export" type="button">{{ t("Export config snippet","导出配置片段") }}</button>
-    <span class="muted" id="msg"></span></div>
-  <pre id="snippet"></pre>
+  <div class="empty hidden" id="noh">{{ t("No holdings match.","没有匹配的资产。") }}</div>
+  {% else %}
+  <div class="empty">{{ t("Nothing tracked yet. Sign up with `freeall onboard next`, or record what you already hold with `freeall track <id>`.","还没有记录。用 `freeall onboard next` 注册，或用 `freeall track <id>` 记录已有的福利。") }}</div>
+  {% endif %}
 </section>
 
-<footer>{{ t("Catalog","目录") }}: {{ catalog_count }} {{ t("active offers","项有效福利") }} · {{ eligible_count }} {{ t("eligible for you","项适合你") }} ·
-{{ t("Official public offers only. One person, one account. Phone, card, ID and captcha are always done by you.","只收录官方公开福利；一人一号；手机、银行卡、实名、验证码一律由你本人完成。") }}
-<br>{{ t("Everything in this report stays on your machine.","本报告所有数据都只在你本机。") }}</footer>
-</div>
+<section class="block reveal" id="history">
+  <div class="sh"><div><h2>{{ t("Last 14 days","近 14 天") }}</h2>
+    <p>{% if history.recorded %}<span class="en">Check-ins per day since you started recording ({{ history.recorded }} day{{ 's' if history.recorded != 1 }} with data).</span><span class="zh">每天的签到结果（已有 {{ history.recorded }} 天记录）。</span>{% else %}{{ t("Fills in as you check in each day.","每天签到后这里会逐渐填满。") }}{% endif %}</p></div></div>
+  <div class="hist">
+    <div class="card chart">
+      <div class="row" style="justify-content:space-between"><b>{{ t("Daily check-ins","每日签到") }}</b><span class="dim small">{{ history.days[0].label }} → {{ history.days[-1].label }}</span></div>
+      <div class="bars" role="img" aria-label="check-ins per day">
+        {% for dd in history.days %}
+        <div class="bar{% if loop.last %} today{% endif %}" title="{{ dd.date }}: {{ dd.ok }} ok, {{ dd.failed }} failed, {{ dd.other }} other">
+          <i class="s-ok" style="height:{{ dd.h_ok }}%"></i><i class="s-oth" style="height:{{ dd.h_other }}%"></i><i class="s-bad" style="height:{{ dd.h_failed }}%"></i>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="xl">{% for dd in history.days %}<div><div>{{ dd.date[8:]|int }}</div><div class="wd"><span class="en">{{ WD_EN[dd.dow][:1] }}</span><span class="zh">{{ WD_ZH[dd.dow][1:] }}</span></div></div>{% endfor %}</div>
+      <div class="legend"><span><i style="background:var(--ok)"></i>{{ t("Done","完成") }}</span><span><i style="background:var(--warn)"></i>{{ t("Needed you","需要你") }}</span><span><i style="background:var(--bad)"></i>{{ t("Failed","失败") }}</span></div>
+    </div>
+    <div class="card stat">
+      <div class="dim small">{{ t("Success rate","成功率") }}</div>
+      <div class="big"><span data-count="{{ history.rate }}">{{ history.rate }}</span><small>%</small></div>
+      <hr>
+      <div class="kv" style="margin-top:0">
+        <div><div class="l">{{ t("Done","完成") }}</div><div class="n pos">{{ history.ok }}</div></div>
+        <div><div class="l">{{ t("Failed","失败") }}</div><div class="n" style="color:var(--bad)">{{ history.failed }}</div></div>
+        <div><div class="l">{{ t("Days recorded","记录天数") }}</div><div class="n">{{ history.recorded }}</div></div>
+      </div>
+      {% if history.gained %}<hr><div class="dim small">{{ t("Gained in 14 days","14 天累计到手") }}</div>
+      <div class="kv" style="margin-top:8px">{% for u, v in history.gained.items() %}<div><div class="n pos">+{{ v|num }}<small>{{ u }}</small></div></div>{% endfor %}</div>{% endif %}
+      {% if history.first %}<div class="dim small" style="margin-top:14px">{{ t("First record","首次记录") }}: {{ history.first }}</div>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="block reveal" id="onboarding">
+  {% set ob = onboard %}
+  <div class="sh"><div><h2>{{ t("Onboarding","注册进度") }}<span class="count">{{ ob.done }}/{{ ob.total }}</span></h2>
+    <p>{{ t("Every offer you're eligible for, from not-yet-tried to signed up. A failed sign-up is retried after a pause; check-ins wait until it works.","你符合条件的每个福利，从未尝试到已注册。注册失败会隔一段时间重试；签到会等注册成功后再开始。") }}</p></div></div>
+  {% set tot = ob.total or 1 %}
+  <div class="seg" role="img" aria-label="{{ ob.done }} of {{ ob.total }} signed up">
+    <i class="s1" style="width:{{ (100 * ob.counts.signed_up / tot)|round(2) }}%"></i><i class="s2" style="width:{{ (100 * ob.counts.failed / tot)|round(2) }}%"></i><i class="s3" style="width:{{ (100 * ob.counts.needs_human / tot)|round(2) }}%"></i><i class="s4" style="width:{{ (100 * ob.counts.skipped / tot)|round(2) }}%"></i>
+  </div>
+  <div class="ob">
+    {% for k, lbl, tn in [("signed_up", SIGNUP_LABEL.signed_up, "ok"), ("failed", SIGNUP_LABEL.failed, "bad"), ("needs_human", SIGNUP_LABEL.needs_human, "warn"), ("pending", SIGNUP_LABEL.pending, "idle"), ("skipped", SIGNUP_LABEL.skipped, "idle")] %}
+    <div class="card"><div class="n" data-count="{{ ob.counts[k] }}">{{ ob.counts[k] }}</div><div class="lb" style="color:var(--{{ tn }})">{{ pair(lbl) }}</div></div>
+    {% endfor %}
+  </div>
+  <div class="cols">
+    <div><h4>{{ t("Failed — will retry","失败 · 将重试") }}</h4>
+      {% if ob.failed %}<div class="list">{% for i in ob.failed %}
+        <div class="li"><div><div class="name small"><span class="t">{{ i.name }}</span></div><div class="msg" style="margin-top:4px">{{ i.reason }}</div>
+          <div class="dim small" style="margin-top:4px">{% if i.gave_up %}{{ t("Gave up after 3 tries — reset to try again","已尝试 3 次，重置后可再试") }}{% elif i.next_retry %}{{ t("Retry after","重试时间") }} {{ i.next_retry[:16]|replace("T"," ") }}{% endif %}</div></div>
+          <span class="pill tone-bad">{{ i.attempts }}×</span></div>{% endfor %}</div>
+      {% else %}<div class="empty" style="margin-top:14px;padding:18px">{{ t("No failed sign-ups.","没有失败的注册。") }}</div>{% endif %}
+    </div>
+    <div><h4>{{ t("Waiting on you","等你操作") }}</h4>
+      {% if ob.waiting %}<div class="list">{% for i in ob.waiting %}
+        <div class="li"><div><div class="name small"><span class="t">{{ i.name }}</span></div><div class="msg" style="margin-top:4px">{{ i.reason or "" }}</div></div>
+          <span>{% for st2 in i.steps %}<span class="req req-h">{% if st2 in REQUIREMENT_LABEL %}{{ pair(REQUIREMENT_LABEL[st2]) }}{% else %}{{ st2 }}{% endif %}</span>{% endfor %}</span></div>{% endfor %}</div>
+      {% else %}<div class="empty" style="margin-top:14px;padding:18px">{{ t("Nothing waits on you.","没有等你的步骤。") }}</div>{% endif %}
+    </div>
+    <div><h4>{{ t("Up next","下一个") }}</h4>
+      {% if ob.pending %}<div class="list">{% for i in ob.pending %}
+        <a class="li" href="{{ i.url }}" target="_blank" rel="noopener noreferrer"><div><div class="name small"><span class="tier tier-{{ i.tier }}">{{ i.tier }}</span><span class="t">{{ i.name }}</span></div>
+          <div class="dim small" style="margin-top:4px"><span class="en">{{ i.value }}</span><span class="zh">{{ i.value_zh }}</span> · {{ pair(CADENCE_LABEL[i.cadence]) }}</div></div>
+          {% if i.id == ob.next %}<span class="pill tone-info">{{ t("Next","下一个") }}</span>{% endif %}</a>{% endfor %}</div>
+      {% else %}<div class="empty" style="margin-top:14px;padding:18px">{{ t("You've been through the whole queue.","队列已全部处理。") }}</div>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="block reveal" id="discover">
+  <div class="sh"><div><h2>{{ t("Discover","发现更多") }}<span class="count">{{ discover|length }}</span></h2>
+    <p><span class="en">High-value official offers you qualify for and don't hold yet ({{ eligible_count }} of {{ catalog_count }} in the catalog fit your settings).</span><span class="zh">你符合条件但还没领的高价值官方福利（目录 {{ catalog_count }} 项中有 {{ eligible_count }} 项适合你）。</span></p></div></div>
+  {% if discover %}
+  {% set dgroups = discover|map(attribute="group")|unique|list %}
+  <div class="filters"><div class="chips" role="group" aria-label="Group" data-filter="dgroup">
+    <button class="chip" type="button" data-v="all" aria-pressed="true">{{ t("All","全部") }}</button>
+    {% for g in GROUPS if g in dgroups %}<button class="chip" type="button" data-v="{{ g }}" aria-pressed="false">{{ pair(GROUPS[g][:2]) }}</button>{% endfor %}
+  </div></div>
+  <div class="grid more-d" id="dgrid">
+    {% for o in discover %}
+    <a class="card dsc" data-group="{{ o.group }}" href="{{ o.url }}" target="_blank" rel="noopener noreferrer">
+      <div class="between"><div><div class="name"><span class="tier tier-{{ o.tier }}">{{ o.tier }}</span><span class="t">{{ o.name }}</span></div>
+        <div class="dim small">{{ pair(GROUPS[o.group][:2]) }}</div></div>
+        <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">{{ o.value }}</span><span class="zh">{{ o.value_zh }}</span></span></div>
+      <div class="what"><span class="en">{{ o.offer }}</span><span class="zh">{{ o.offer_zh }}</span></div>
+      <div class="row" style="margin-top:12px;gap:6px">{{ reqs_html(o.requirements) }}<span class="tag">{{ pair(CADENCE_LABEL[o.cadence]) }}</span><span class="tag"><span class="en">{{ o.region }}</span><span class="zh">{{ o.region_zh }}</span></span></div>
+      <div class="between" style="margin-top:10px"><span class="cd {{ 'hot' if o.days_left is not none and o.days_left <= 3 else ('warm' if o.days_left is not none and o.days_left <= 21 else 'cool') }}">{{ countdown(o.days_left) }}</span>
+        <span class="dim small">{{ t("Verified","核实") }} {{ o.verified }}</span></div>
+    </a>
+    {% endfor %}
+  </div>
+  {% if discover|length > 6 %}<div style="margin-top:16px" class="hidden" id="dmore-box"><button class="btn ghost" type="button" id="dmore"><span class="en">Show all {{ discover|length }}</span><span class="zh">显示全部 {{ discover|length }} 项</span></button></div>{% endif %}
+  {% else %}
+  <div class="empty">{{ t("You hold everything you're eligible for. Accept more requirement types with `freeall init` to see more.","符合条件的你都领了。用 `freeall init` 放宽可接受的要求可以看到更多。") }}</div>
+  {% endif %}
+</section>
+
+<section class="block reveal" id="settings">
+  <div class="sh"><div><h2>{{ t("Settings","设置") }}</h2>
+    <p>{{ t("Daily check-in time and channels. Saving works when opened via `freeall serve`; otherwise copy the snippet.","每日签到时间和渠道。通过 `freeall serve` 打开时可直接保存，否则复制配置片段。") }}</p></div></div>
+  <div class="card" style="padding:6px 20px">
+    <div class="set"><div><b>{{ t("Daily check-in time","每日签到时间") }}</b><div class="muted small">{{ t("Local time. Channels without their own time use this.","本地时间；未单独设置的渠道都用这个时间。") }}
+      {% if schedule.installed %}· {{ t("installed via","已安装：") }} {{ schedule.installed }}{% endif %}</div></div>
+      <input type="time" id="g-time" value="{{ schedule.time }}" aria-label="daily time"><span></span></div>
+    {% for st3 in settings if st3.enabled or st3.eligible %}
+    <div class="set" data-id="{{ st3.id }}"><div><b>{{ st3.name }}</b>
+      <div class="muted small">{% if st3.tos == "forbidden" %}{{ t("Site forbids automation: you get a reminder, you click.","该站禁止自动化：只提醒，需你手动点。") }}
+      {% elif st3.cadence == "cooldown" %}<span class="en">Every {{ st3.cooldown|int }} h (cooldown)</span><span class="zh">每 {{ st3.cooldown|int }} 小时（冷却制）</span>
+      {% elif st3.cadence == "monthly" %}{{ t("Monthly claim","每月领取") }}{% else %}{{ t("Resets","重置") }} {{ st3.reset }}{% endif %}
+      {% if not st3.eligible %} · {{ t("not eligible with your settings","按你的条件不可用") }}{% endif %}</div></div>
+      <input type="time" class="c-time" value="{{ st3.time }}" title="per-channel time (optional)" aria-label="{{ st3.name }} time">
+      <label class="sw"><input type="checkbox" class="c-on" aria-label="{{ st3.name }} enabled" {% if st3.enabled %}checked{% endif %} {% if not st3.eligible and not st3.enabled %}disabled{% endif %}><i></i></label>
+    </div>
+    {% endfor %}
+    <div class="row" style="padding:16px 0"><button class="btn" id="save" type="button">{{ t("Save settings","保存设置") }}</button>
+      <button class="btn ghost" id="export" type="button">{{ t("Export config snippet","导出配置片段") }}</button>
+      <span class="muted small" id="msg"></span></div>
+    <pre id="snippet"></pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><svg aria-hidden="true"><use href="#fa-logo"/></svg><span>FreeAll</span><span class="dim small" style="font-weight:400">v{{ version }}</span></div>
+    <p>{{ t("Official public offers only. One person, one account. Phone, card, ID and captcha steps are always done by you.","只收录官方公开福利；一人一号；手机、银行卡、实名、验证码一律由你本人完成。") }}
+    {{ t("Values marked ≈ are FreeAll estimates.","标 ≈ 的价值为 FreeAll 估算。") }}</p>
+    <p>{{ t("Generated","生成于") }} {{ generated }} · {{ t("Everything in this report stays on your machine.","本报告所有数据都只在你本机。") }}</p>
+  </div>
+</footer>
+
 <script id="ctx" type="application/json">{{ context_json|safe }}</script>
 <script>
 (function(){
-  var ctx = JSON.parse(document.getElementById('ctx').textContent);
-  var root = document.documentElement;
-  var saved = null; try { saved = localStorage.getItem('freeall-lang'); } catch(e) {}
-  var lang = saved || ctx.lang || ((navigator.language||'').toLowerCase().indexOf('zh')===0 ? 'zh' : 'en');
-  function setLang(l){ root.dataset.lang = l; root.lang = l==='zh'?'zh-CN':'en'; try{localStorage.setItem('freeall-lang', l);}catch(e){} }
+  var root=document.documentElement; root.classList.add('js');
+  var ctx=JSON.parse(document.getElementById('ctx').textContent);
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saved=null; try{saved=localStorage.getItem('freeall-lang');}catch(e){}
+  var lang=saved||ctx.lang||((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en');
+  var q=document.getElementById('q');
+  function setLang(l){root.dataset.lang=l;root.lang=l==='zh'?'zh-CN':'en';try{localStorage.setItem('freeall-lang',l);}catch(e){}
+    if(q){q.placeholder=q.dataset['ph'+(l==='zh'?'Zh':'En')];}}
   setLang(lang);
-  document.getElementById('lang').onclick = function(){ setLang(root.dataset.lang==='zh'?'en':'zh'); };
-  function collect(){
-    var out = {time: document.getElementById('g-time').value || ctx.time, channels: {}};
-    document.querySelectorAll('.set[data-id]').forEach(function(el){
-      out.channels[el.dataset.id] = {enabled: el.querySelector('.c-on').checked, time: el.querySelector('.c-time').value || ''};
-    });
-    return out;
+  document.getElementById('lang').addEventListener('click',function(){setLang(root.dataset.lang==='zh'?'en':'zh');});
+
+  // count-up numbers
+  function fmt(v,dec){return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+  function countUp(el){var to=parseFloat(el.dataset.count);if(isNaN(to))return;var dec=(String(el.dataset.count).split('.')[1]||'').length;dec=Math.min(dec,2);
+    var t0=null,dur=1100;function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur);var e=1-Math.pow(1-p,3);el.textContent=fmt(to*e,dec);if(p<1)requestAnimationFrame(step);}
+    el.textContent=fmt(0,dec);requestAnimationFrame(step);}
+  // ring
+  function ring(){var a=document.querySelector('.ring .arc');if(!a)return;var pct=parseFloat(a.dataset.pct)||0;a.style.strokeDashoffset=100;requestAnimationFrame(function(){requestAnimationFrame(function(){a.style.strokeDashoffset=100-pct;});});}
+  // bars grow
+  function bars(box){box.querySelectorAll('.bar i').forEach(function(i){i.style.transform='scaleY(0)';});requestAnimationFrame(function(){requestAnimationFrame(function(){box.querySelectorAll('.bar i').forEach(function(i,k){i.style.transitionDelay=(k*12)+'ms';i.style.transform='scaleY(1)';});});});}
+  var reveals=[].slice.call(document.querySelectorAll('.reveal'));
+  function show(el){if(el.classList.contains('in'))return;el.classList.add('in');if(reduce)return;
+    el.querySelectorAll('[data-count]').forEach(countUp);if(el.classList.contains('hero'))ring();if(el.id==='history')bars(el);}
+  if(reduce||!('IntersectionObserver' in window)){reveals.forEach(function(el){el.classList.add('in');});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -6% 0px'});
+    reveals.forEach(function(el){io.observe(el);});}
+
+  // filters
+  var state={hgroup:'all',hstatus:'all',dgroup:'all'};
+  function apply(){
+    var term=(q&&q.value||'').trim().toLowerCase(),shown=0;
+    document.querySelectorAll('details.h').forEach(function(c){
+      var ok=(state.hgroup==='all'||c.dataset.group===state.hgroup);
+      if(state.hstatus==='ending')ok=ok&&c.dataset.ending==='1';else if(state.hstatus!=='all')ok=ok&&c.dataset.status===state.hstatus;
+      if(term)ok=ok&&c.dataset.search.indexOf(term)>=0;
+      c.classList.toggle('hidden',!ok);if(ok)shown++;});
+    document.querySelectorAll('#holdings .group').forEach(function(g){g.classList.toggle('hidden',!g.querySelector('details.h:not(.hidden)'));});
+    var no=document.getElementById('noh');if(no)no.classList.toggle('hidden',shown>0);
+    document.querySelectorAll('a.dsc').forEach(function(c){c.classList.toggle('hidden',!(state.dgroup==='all'||c.dataset.group===state.dgroup));});
   }
-  function yaml(s){
-    var y = 'schedule:\n  time: "' + s.time + '"\nchannels:\n';
-    Object.keys(s.channels).forEach(function(k){ var c = s.channels[k];
-      y += '  ' + k + ':\n    enabled: ' + c.enabled + '\n' + (c.time ? '    time: "' + c.time + '"\n' : ''); });
-    return y;
-  }
-  var msg = document.getElementById('msg'), pre = document.getElementById('snippet');
-  function showSnippet(){ var s = collect(); pre.textContent = '# freeall settings apply -   (paste this, then Ctrl-D)\n' + yaml(s);
-    pre.style.display = 'block'; if (navigator.clipboard) navigator.clipboard.writeText(yaml(s)).catch(function(){}); }
-  document.getElementById('export').onclick = showSnippet;
-  document.getElementById('save').onclick = function(){
-    var s = collect();
-    if (!ctx.serve) { showSnippet(); msg.textContent = root.dataset.lang==='zh'
-      ? '静态报告无法直接写回：运行 `freeall serve` 后在本地页面保存，或复制下方片段。'
-      : 'Static report: run `freeall serve` to save in place, or copy the snippet below.'; return; }
-    fetch(ctx.serve.endpoint, {method:'POST', headers:{'Content-Type':'application/json','X-FreeAll-Token':ctx.serve.token}, body: JSON.stringify(s)})
-      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||r.status); return j; }); })
-      .then(function(j){ msg.textContent = (root.dataset.lang==='zh' ? '已保存 ✓ ' : 'Saved ✓ ') + (j.schedule||''); })
-      .catch(function(e){ msg.textContent = 'Error: ' + e.message; });
-  };
+  document.querySelectorAll('[data-filter]').forEach(function(box){
+    box.addEventListener('click',function(ev){var b=ev.target.closest('.chip');if(!b)return;
+      box.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      state[box.dataset.filter]=b.dataset.v;apply();});});
+  if(q)q.addEventListener('input',apply);
+  var dg=document.getElementById('dgrid'),dm=document.getElementById('dmore'),dmb=document.getElementById('dmore-box');
+  if(dg&&dm){dg.classList.add('collapsed');if(window.matchMedia('(max-width:520px)').matches)dmb.classList.remove('hidden');
+    dm.addEventListener('click',function(){dg.classList.remove('collapsed');dmb.classList.add('hidden');});
+    document.querySelector('[data-filter="dgroup"]').addEventListener('click',function(){dg.classList.remove('collapsed');dmb.classList.add('hidden');});}
+
+  // settings
+  function collect(){var out={time:document.getElementById('g-time').value||ctx.time,channels:{}};
+    document.querySelectorAll('.set[data-id]').forEach(function(el){out.channels[el.dataset.id]={enabled:el.querySelector('.c-on').checked,time:el.querySelector('.c-time').value||''};});return out;}
+  function yaml(s){var y='schedule:\n  time: "'+s.time+'"\nchannels:\n';Object.keys(s.channels).forEach(function(k){var c=s.channels[k];
+    y+='  '+k+':\n    enabled: '+c.enabled+'\n'+(c.time?'    time: "'+c.time+'"\n':'');});return y;}
+  var msg=document.getElementById('msg'),pre=document.getElementById('snippet');
+  function showSnippet(){var s=collect();pre.textContent='# freeall settings apply -   (paste this, then Ctrl-D)\n'+yaml(s);pre.style.display='block';
+    if(navigator.clipboard)navigator.clipboard.writeText(yaml(s)).catch(function(){});}
+  document.getElementById('export').addEventListener('click',showSnippet);
+  document.getElementById('save').addEventListener('click',function(){var s=collect();
+    if(!ctx.serve){showSnippet();msg.textContent=root.dataset.lang==='zh'?'静态报告无法直接写回：运行 `freeall serve` 后在本地页面保存，或复制下方片段。':'Static report: run `freeall serve` to save in place, or copy the snippet below.';return;}
+    fetch(ctx.serve.endpoint,{method:'POST',headers:{'Content-Type':'application/json','X-FreeAll-Token':ctx.serve.token},body:JSON.stringify(s)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);return j;});})
+      .then(function(j){msg.textContent=(root.dataset.lang==='zh'?'已保存 ✓ ':'Saved ✓ ')+(j.schedule||'');})
+      .catch(function(e){msg.textContent='Error: '+e.message;});});
 })();
 </script>
 </body>

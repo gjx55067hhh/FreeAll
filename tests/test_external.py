@@ -174,7 +174,7 @@ def test_report_shows_held_items_ending_soon_and_counts_only_todays_work():
     later = {a["id"]: a for a in report.build_context(cfg, state, now=now)["assets"]}
     assert later["runway-welcome"]["account_status"] == "expired"
     html = report.render(ctx)
-    assert "me@example.com" in html and "Use it before it ends" in html
+    assert "me@example.com" in html and "Use it before it ends" in html and "到期前用掉" in html
 
 
 def test_report_out_directory_writes_dated_and_latest(tmp_path):
