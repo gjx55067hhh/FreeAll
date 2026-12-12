@@ -46,7 +46,9 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:la
 .asset.bad{border-color:var(--bad)}
 .todo{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.todo:last-child{border-bottom:0}
 .dot{width:8px;height:8px;border-radius:50%;margin-top:8px;flex:none}.d-bad{background:var(--bad)}.d-warn{background:var(--warn)}.d-new{background:var(--accent)}
-.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.note{font-size:12.5px}
+.as-pending{background:var(--line);color:var(--muted)}.as-needs_user,.as-blocked{background:var(--warn-soft);color:var(--warn)}.as-expired,.as-closed{background:var(--line);color:var(--muted)}
 h3{font-size:13px;color:var(--muted);margin:4px 0 4px;text-transform:uppercase;letter-spacing:.04em}
 .set{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
 .set:last-child{border-bottom:0}
@@ -94,23 +96,29 @@ td.hide-sm,th.hide-sm{display:none}}
   <tr><td><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.name }}</a> <span class="muted">{{ r.time }}</span></td>
   <td><span class="pill s-{{ r.status }}">{{ t(r.label[0], r.label[1]) }}</span></td>
   <td class="num">{% if r.gained %}+{{ r.gained|num }} <span class="muted">{{ r.unit }}</span>{% else %}—{% endif %}</td>
-  <td class="num">{{ r.streak or "—" }}</td><td class="hide-sm muted">{{ r.message }}</td></tr>
+  <td class="num">{{ r.streak or "—" }}</td><td class="hide-sm muted">{{ r.message }}{% if r.via == "human" %} <span class="pill s-skipped">{{ t("by you","本人") }}</span>{% endif %}</td></tr>
   {% endfor %}</tbody></table>
+  {% if summary.pending %}<div class="muted" style="padding:8px 0 12px">{{ t("Still open today:","今天还没做：") }} {{ summary.pending|join(", ") }}</div>{% endif %}
   {% else %}<div class="empty">{{ t("No check-ins have run today yet. Run `freeall checkin`.","今天还没有签到记录。运行 `freeall checkin`。") }}</div>{% endif %}
 </section>
 
 <section id="assets">
-  <h2>{{ t("My assets","我的资产") }} <small>{{ assets|length }} {{ t("channels","个渠道") }}</small></h2>
-  {% if assets %}<div class="grid">
-  {% for a in assets %}
-  <div class="asset{% if a.login_expired %} bad{% endif %}">
-    <div><span class="tier t{{ a.tier }}">{{ a.tier }}</span><a href="{{ a.url }}" target="_blank" rel="noopener"><b>{{ a.name }}</b></a></div>
-    <div class="bal">{% if a.login_expired %}<span class="pill s-login_expired">{{ t("Login expired","登录失效") }}</span>{% else %}{{ a.balance|num }} <small>{{ a.unit or "" }}</small>{% endif %}</div>
+  <h2>{{ t("My assets","我的资产") }} <small>{{ assets|length }} {{ t("held","项") }}</small></h2>
+  {% for g in asset_groups %}
+  <h3>{{ t(g.label[0], g.label[1]) }} <span class="muted">· {{ g["items"]|length }}</span></h3>
+  <div class="grid">
+  {% for a in g["items"] %}
+  <div class="asset{% if a.login_expired or a.account_status in ('needs_user','blocked') %} bad{% endif %}">
+    <div><span class="tier t{{ a.tier }}">{{ a.tier }}</span><a href="{{ a.url }}" target="_blank" rel="noopener"><b>{{ a.name }}</b></a>
+      {% if a.account_status and a.account_status != "active" %}<span class="pill as-{{ a.account_status }}">{{ t(ACCOUNT_LABEL[a.account_status][0], ACCOUNT_LABEL[a.account_status][1]) }}</span>{% endif %}</div>
+    <div class="bal">{% if a.login_expired %}<span class="pill s-login_expired">{{ t("Login expired","登录失效") }}</span>{% elif a.balance is not none %}{{ a.balance|num }} <small>{{ a.unit or "" }}</small>{% else %}<small>{{ t(a.offer, a.offer_zh) }}</small>{% endif %}</div>
     <div class="muted">{{ t(a.what, a.what_zh) }}</div>
-    <div class="muted">{% if a.expires %}{{ t("Expires","到期") }}: {{ a.expires }} · {% endif %}{{ t("Value","价值") }} {{ a.value }}</div>
+    {% if a.account %}<div class="muted">👤 {{ a.account }}</div>{% endif %}
+    {% if a.note %}<div class="muted note">{{ a.note }}</div>{% endif %}
+    <div class="muted">{% if a.expires %}{{ t("Ends","到期") }}: {{ a.expires }} · {% endif %}{% if a.as_of %}{{ t("as of","更新于") }} {{ a.as_of }} · {% endif %}{{ a.value }}</div>
   </div>
   {% endfor %}</div>
-  {% else %}<div class="empty">{{ t("Nothing tracked yet. Run `freeall init`.","还没有追踪的渠道。运行 `freeall init`。") }}</div>{% endif %}
+  {% else %}<div class="empty">{{ t("Nothing tracked yet. Run `freeall init` or `freeall track <id>`.","还没有追踪的渠道。运行 `freeall init` 或 `freeall track <id>`。") }}</div>{% endfor %}
 </section>
 
 <section id="todo">
@@ -119,7 +127,11 @@ td.hide-sm,th.hide-sm{display:none}}
     <div><h3>{{ t("Needs you","需要你本人") }}</h3>
       {% for h in human %}<div class="todo"><span class="dot d-bad"></span><div><b>{{ h.name }}</b><div class="muted">{{ h.text }}</div></div></div>
       {% else %}<div class="empty">{{ t("Nothing. 🎉","没有待处理。🎉") }}</div>{% endfor %}</div>
-    <div><h3>{{ t("Expiring soon","即将截止") }}</h3>
+    <div><h3>{{ t("Use it before it ends","你手里快到期的") }}</h3>
+      {% for u in use_soon %}<div class="todo"><span class="dot d-warn"></span><div><a href="{{ u.url }}" target="_blank" rel="noopener"><b>{{ u.name }}</b></a>
+      <div class="muted"><b>{% if u.days == 0 %}{{ t("last day","今天截止") }}{% else %}{{ u.days }} {{ t("days left","天后到期") }}{% endif %}</b> ({{ u.expires }}){% if u.account %} · {{ u.account }}{% endif %}</div></div></div>
+      {% else %}<div class="empty">{{ t("Nothing you hold ends in the next 3 weeks.","未来 3 周没有到期的。") }}</div>{% endfor %}</div>
+    <div><h3>{{ t("Claim before it closes","快截止、还没领") }}</h3>
       {% for e in expiring %}<div class="todo"><span class="dot d-warn"></span><div><a href="{{ e.url }}" target="_blank" rel="noopener"><b>{{ e.name }}</b></a>
       <div class="muted">{{ t(e.offer, e.offer_zh) }}</div><div class="muted"><b>{{ e.days }}</b> {{ t("days left","天后截止") }} ({{ e.expires }})</div></div></div>
       {% else %}<div class="empty">{{ t("No deadlines in the next 3 weeks.","未来 3 周没有截止。") }}</div>{% endfor %}</div>

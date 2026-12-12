@@ -13,6 +13,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from . import __version__, paths
 from . import catalog as cat
 from .core import config as cfgmod
+from .core import scheduler
 from .core import state as st
 
 STATUS_LABEL = {
@@ -27,8 +28,19 @@ STATUS_LABEL = {
 }
 
 
+ACCOUNT_LABEL = {
+    "active": ("Active", "有效"),
+    "pending": ("Pending", "等待中"),
+    "needs_user": ("Needs you", "需要你"),
+    "blocked": ("Blocked", "受阻"),
+    "expired": ("Expired", "已过期"),
+    "closed": ("Closed", "已关闭"),
+}
+
+
 def _env() -> Environment:
     env = Environment(loader=FileSystemLoader(str(paths.templates_dir())), autoescape=select_autoescape(["html", "j2"]))
+    env.globals["ACCOUNT_LABEL"] = ACCOUNT_LABEL
     env.filters["num"] = lambda v: "—" if v is None else (f"{v:,.0f}" if float(v).is_integer() else f"{v:,.2f}")
     return env
 
@@ -49,7 +61,13 @@ def build_context(
     enabled = set(cfgmod.enabled_channels(cfg))
 
     # ---- Today
-    runs = [r for r in st.runs_on(state, today) if r["channel"] in by_id]
+    zone = now.tzinfo
+
+    def local(ts: str) -> dt.datetime:
+        d = dt.datetime.fromisoformat(ts)
+        return d.astimezone(zone) if d.tzinfo else d
+
+    runs = [r for r in st.runs_on(state, today, zone) if r["channel"] in by_id]
     latest: dict[str, dict] = {}
     for r in runs:
         if r["action"] == "checkin" and r.get("status") != "skipped":
@@ -70,14 +88,24 @@ def build_context(
                 "unit": r.get("unit"),
                 "streak": r.get("streak"),
                 "message": r.get("message", ""),
-                "time": r["ts"][11:16],
+                "via": r.get("via"),
+                "time": local(r["ts"]).strftime("%H:%M"),
             }
         )
     order = {"failed": 0, "login_expired": 1, "needs_human": 2, "reminder": 3, "ok": 4, "already": 5}
     today_rows.sort(key=lambda x: (order.get(x["status"], 9), x["name"]))
+    # a channel counts toward today's total if it ran today or is still due today (a monthly claim already
+    # taken this month, or a cooldown that opens tomorrow, is not part of today's work)
+    todays = {r["id"] for r in today_rows}
+    for c in enabled:
+        if c in by_id and by_id[c].category == "daily-checkin" and c not in todays:
+            d = scheduler.is_due(c, by_id[c], cfg, state, now=now, any_time=True)
+            if d.due or d.reason.startswith("login expired"):
+                todays.add(c)
     summary = {
         "ok": sum(1 for r in today_rows if r["status"] in {"ok", "already"}),
-        "total": len([c for c in enabled if c in by_id and by_id[c].category == "daily-checkin"]),
+        "total": len(todays),
+        "pending": sorted(todays - {r["id"] for r in today_rows}),
         "failed": sum(1 for r in today_rows if r["status"] in {"failed", "login_expired"}),
         "human": sum(1 for r in today_rows if r["status"] in {"needs_human", "reminder"}),
         "gained": dict(gained),
@@ -90,13 +118,19 @@ def build_context(
         if cid not in by_id:
             continue
         o, chs = by_id[cid], state.get("channels", {}).get(cid, {})
+        as_of = chs.get("as_of") or chs.get("last_ok")
         assets.append(
             {
                 "id": cid,
                 "name": o.name,
                 "what": o.what,
                 "what_zh": o.what_zh,
-                "url": o.url,
+                "url": chs.get("where") or o.url,
+                "account": chs.get("account"),
+                "account_status": chs.get("account_status") or ("active" if cid in enabled else None),
+                "note": chs.get("note"),
+                "as_of": local(as_of).strftime("%m-%d %H:%M") if as_of else None,
+                "local": o.local,
                 "category": o.category,
                 "tier": o.tier,
                 "balance": chs.get("balance"),
@@ -110,6 +144,22 @@ def build_context(
             }
         )
     assets.sort(key=lambda a: (cat.CATEGORIES.index(a["category"]), cat.TIER_ORDER[a["tier"]], a["name"]))
+    asset_groups = [
+        {"category": c, "label": cat.CATEGORY_LABEL[c], "items": [a for a in assets if a["category"] == c]}
+        for c in cat.CATEGORIES
+    ]
+    asset_groups = [g for g in asset_groups if g["items"]]
+
+    # ---- What you hold that runs out soon (use it before it is gone)
+    use_soon = []
+    for a in assets:
+        exp = _as_date(a["expires"])
+        if exp is None or a["account_status"] in {"expired", "closed"}:
+            continue
+        days = (exp - today).days
+        if 0 <= days <= 21:
+            use_soon.append({**a, "days": days, "expires": exp.isoformat()})
+    use_soon.sort(key=lambda x: x["days"])
 
     # ---- To-do
     claimed = set(state.get("channels", {})) | enabled
@@ -178,6 +228,8 @@ def build_context(
         "summary": summary,
         "today_rows": today_rows,
         "assets": assets,
+        "asset_groups": asset_groups,
+        "use_soon": use_soon,
         "expiring": expiring,
         "human": human,
         "new": new[:8],
@@ -187,6 +239,17 @@ def build_context(
         "eligible_count": len(elig),
         "serve": None,  # filled by `freeall serve`: {"token": ..., "endpoint": ...}
     }
+
+
+def _as_date(v: Any) -> dt.date | None:
+    if isinstance(v, dt.date):
+        return v
+    if not isinstance(v, str) or len(v) < 10:
+        return None
+    try:
+        return dt.date.fromisoformat(v[:10])
+    except ValueError:
+        return None
 
 
 def render(context: dict[str, Any]) -> str:
@@ -201,13 +264,35 @@ def render(context: dict[str, Any]) -> str:
 
 
 def write(context: dict[str, Any], out: Path | None = None) -> Path:
-    out = out or (paths.home() / "reports" / f"report-{context['today']}.html")
+    """Write the report. `out` may be a file, or a directory that gets report-<date>.html plus latest.html.
+    Default: FREEALL_HOME/reports/."""
+    dated = out is None or out.is_dir() or out.suffix == ""
+    if dated:
+        out = (out or paths.home() / "reports") / f"report-{context['today']}.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(render(context), encoding="utf-8")
-    latest = out.parent / "latest.html"
-    if out.name != "latest.html" and out.parent.name == "reports":
-        latest.write_text(out.read_text(encoding="utf-8"), encoding="utf-8")
+    html = render(context)
+    out.write_text(html, encoding="utf-8")
+    if dated:
+        (out.parent / "latest.html").write_text(html, encoding="utf-8")
     return out
+
+
+def screenshot(html: Path, png: Path, width: int = 1100) -> Path:
+    """Full-page PNG of a report (needs the optional Playwright extra)."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError as e:
+        raise RuntimeError("PNG needs Playwright: pip install 'freeall[browser]' && playwright install chromium") from e
+    png.parent.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        try:
+            pg = b.new_page(viewport={"width": width, "height": 900}, device_scale_factor=2)
+            pg.goto(html.resolve().as_uri())
+            pg.screenshot(path=str(png), full_page=True)
+        finally:
+            b.close()
+    return png
 
 
 # ---------------- demo data (fake, for report/sample.html and screenshots) ----------------
