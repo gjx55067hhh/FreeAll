@@ -80,8 +80,10 @@ section.block{padding:44px 0 8px;scroll-margin-top:70px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;min-width:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
 .card:hover{transform:translateY(-2px);border-color:var(--line2);background:rgba(255,255,255,.05)}
-.card .name{font-weight:650;font-size:16px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;min-width:0}
-.card .name span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.name{font-weight:650;font-size:16px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;min-width:0}
+.name span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.name.small{font-size:14px}
+.soon .name span.t{white-space:normal;overflow:visible;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .muted{color:var(--t2)}
 .dim{color:var(--t3)}
 .small{font-size:13px}
@@ -213,6 +215,7 @@ footer p{margin:10px 0 0;max-width:52em}
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .js .reveal.in{opacity:1;transform:none}
 .hidden{display:none!important}
+.gmore{display:none;margin-top:12px}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -239,6 +242,8 @@ footer p{margin:10px 0 0;max-width:52em}
   body{font-size:14.5px}
   .headline{font-size:40px}
   .more-d.collapsed .dsc:nth-child(n+7){display:none}
+  .group.collapsed details.h:nth-child(n+4){display:none}
+  .gmore:not(.hidden){display:block!important}
   .wrap{padding:0 18px}
   .grid,.soon{grid-template-columns:1fr}
   .metrics{gap:10px;margin-top:28px}
@@ -252,7 +257,7 @@ footer p{margin:10px 0 0;max-width:52em}
   .bars{height:130px}
   .xl .wd{display:none}
   .set{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
-  .set .c-time{grid-column:1}
+  .set .c-time{grid-column:1;justify-self:start}
   .chart,.stat{padding:18px}
 }
 </style>
@@ -343,7 +348,7 @@ footer p{margin:10px 0 0;max-width:52em}
     <div class="card"><span class="edge tone-bad"></span>
       <div class="between"><div class="name"><span class="t">Kling AI</span></div>
         <span class="pill tone-bad"><span class="en">Sign in again</span><span class="zh">重新登录</span></span></div>
-      <div class="msg">Session expired: sign in again</div>
+      <div class="msg"><span class="en">Session expired: sign in again</span><span class="zh">Session expired: sign in again</span></div>
       <div style="margin-top:12px"><a class="link" href="https://kling.ai" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
     </div>
     
@@ -351,7 +356,7 @@ footer p{margin:10px 0 0;max-width:52em}
     <div class="card"><span class="edge tone-warn"></span>
       <div class="between"><div class="name"><span class="t">Altare</span></div>
         <span class="pill tone-warn"><span class="en">Claim by hand</span><span class="zh">手动领取</span></span></div>
-      <div class="msg">Open the daily rewards page and press claim yourself (automation is not allowed).</div>
+      <div class="msg"><span class="en">Open the daily rewards page and press claim yourself (automation is not allowed).</span><span class="zh">Open the daily rewards page and press claim yourself (automation is not allowed).</span></div>
       <div style="margin-top:12px"><a class="link" href="https://altare.gg" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
     </div>
     
@@ -359,7 +364,7 @@ footer p{margin:10px 0 0;max-width:52em}
     <div class="card"><span class="edge tone-warn"></span>
       <div class="between"><div class="name"><span class="t">Kaggle Notebooks GPU</span></div>
         <span class="pill tone-warn"><span class="en">Your step</span><span class="zh">需要你操作</span></span></div>
-      <div class="msg">Verify your phone number in Kaggle settings to unlock GPUs</div>
+      <div class="msg"><span class="en">Verify your phone number in Kaggle settings to unlock GPUs</span><span class="zh">Verify your phone number in Kaggle settings to unlock GPUs</span></div>
       <div style="margin-top:12px"><a class="link" href="https://www.kaggle.com/code" target="_blank" rel="noopener noreferrer"><span class="en">Open</span><span class="zh">打开</span> ↗</a></div>
     </div>
     
@@ -508,7 +513,7 @@ footer p{margin:10px 0 0;max-width:52em}
         </summary>
         <div class="more">
           <dl class="facts">
-            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Free rate-limited access to Gemini Flash / Flash-Lite and Gemma models with an AI Studio key</span><span class="zh">AI Studio Key 免费调用 Gemini Flash / Flash-Lite / Gemma（限速）</span></dd>
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Free rate-limited access to Gemini Flash /<wbr> Flash-Lite and Gemma models with an AI Studio key</span><span class="zh">AI Studio Key 免费调用 Gemini Flash /<wbr> Flash-Lite /<wbr> Gemma（限速）</span></dd>
             <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$20/mo</span><span class="zh">≈$20/月</span></dd>
             <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
             <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Evergreen</span><span class="zh">长期免费</span></dd>
@@ -586,7 +591,7 @@ footer p{margin:10px 0 0;max-width:52em}
         </summary>
         <div class="more">
           <dl class="facts">
-            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Free &#39;:free&#39; models at 20 RPM and 50 requests/day (1,000/day after ever buying $10 of credit)</span><span class="zh">免费模型每天 50 次（累计充值 10 美元后 1,000 次/天），20 RPM</span></dd>
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Free &#39;:free&#39; models at 20 RPM and 50 requests/<wbr>day (1,000/<wbr>day after ever buying $10 of credit)</span><span class="zh">免费模型每天 50 次（累计充值 10 美元后 1,000 次/<wbr>天），20 RPM</span></dd>
             <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$10/mo</span><span class="zh">≈$10/月</span></dd>
             <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
             <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Evergreen</span><span class="zh">长期免费</span></dd>
@@ -603,6 +608,7 @@ footer p{margin:10px 0 0;max-width:52em}
       </details>
       
     </div>
+    
   </div>
   
   <div class="group" data-group="image-video">
@@ -616,7 +622,7 @@ footer p{margin:10px 0 0;max-width:52em}
         <summary>
           <div class="between">
             <div><div class="name"><span class="tier tier-B">B</span><span class="t">Dreamina</span></div>
-              <div class="what"><span class="en">CapCut&#39;s AI image and video generator (international Jimeng)</span><span class="zh">剪映国际版 AI 图片/视频（海外即梦）</span></div></div>
+              <div class="what"><span class="en">CapCut&#39;s AI image and video generator (international Jimeng)</span><span class="zh">剪映国际版 AI 图片/<wbr>视频（海外即梦）</span></div></div>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>
           <div class="hfoot">
@@ -633,7 +639,7 @@ footer p{margin:10px 0 0;max-width:52em}
         </summary>
         <div class="more">
           <dl class="facts">
-            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Daily free credits (about 120/day in the US; amount varies by region); claimable 24 h after the previous claim; expire end of day</span><span class="zh">每日免费积分（美区约 120，各地区不同），距上次领取满 24 小时可再领，当日过期</span></dd>
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Daily free credits (about 120/<wbr>day in the US; amount varies by region); claimable 24 h after the previous claim; expire end of day</span><span class="zh">每日免费积分（美区约 120，各地区不同），距上次领取满 24 小时可再领，当日过期</span></dd>
             <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$8/mo</span><span class="zh">≈$8/月</span></dd>
             <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
             <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Every 24 h</span><span class="zh">每 24 小时</span></dd>
@@ -655,7 +661,7 @@ footer p{margin:10px 0 0;max-width:52em}
         <summary>
           <div class="between">
             <div><div class="name"><span class="tier tier-B">B</span><span class="t">Kling AI</span></div>
-              <div class="what"><span class="en">Kuaishou&#39;s AI video and image generator</span><span class="zh">快手可灵 AI 视频/图片</span></div></div>
+              <div class="what"><span class="en">Kuaishou&#39;s AI video and image generator</span><span class="zh">快手可灵 AI 视频/<wbr>图片</span></div></div>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>
           <div class="hfoot">
@@ -767,6 +773,7 @@ footer p{margin:10px 0 0;max-width:52em}
       </details>
       
     </div>
+    <button class="chip gmore" type="button"><span class="en">Show all 4</span><span class="zh">显示全部 4 项</span></button>
   </div>
   
   <div class="group" data-group="voice-audio">
@@ -780,7 +787,7 @@ footer p{margin:10px 0 0;max-width:52em}
         <summary>
           <div class="between">
             <div><div class="name"><span class="tier tier-S">S</span><span class="t">Deepgram $200</span></div>
-              <div class="what"><span class="en">Speech-to-text, TTS and voice-agent API</span><span class="zh">语音转文字/TTS/语音智能体 API</span></div></div>
+              <div class="what"><span class="en">Speech-to-text, TTS and voice-agent API</span><span class="zh">语音转文字/<wbr>TTS/<wbr>语音智能体 API</span></div></div>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>
           <div class="hfoot">
@@ -819,7 +826,7 @@ footer p{margin:10px 0 0;max-width:52em}
         <summary>
           <div class="between">
             <div><div class="name"><span class="tier tier-B">B</span><span class="t">ElevenLabs Free</span></div>
-              <div class="what"><span class="en">Leading AI voice, TTS, dubbing and music platform</span><span class="zh">顶级 AI 配音/语音/音乐</span></div></div>
+              <div class="what"><span class="en">Leading AI voice, TTS, dubbing and music platform</span><span class="zh">顶级 AI 配音/<wbr>语音/<wbr>音乐</span></div></div>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>
           <div class="hfoot">
@@ -853,6 +860,7 @@ footer p{margin:10px 0 0;max-width:52em}
       </details>
       
     </div>
+    
   </div>
   
   <div class="group" data-group="coding">
@@ -883,7 +891,7 @@ footer p{margin:10px 0 0;max-width:52em}
         </summary>
         <div class="more">
           <dl class="facts">
-            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">2,000 code completions per month plus a limited AI-credit allowance for chat and agent mode; no card</span><span class="zh">每月 2,000 次补全 + 少量对话/智能体额度，无需信用卡</span></dd>
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">2,000 code completions per month plus a limited AI-credit allowance for chat and agent mode; no card</span><span class="zh">每月 2,000 次补全 + 少量对话/<wbr>智能体额度，无需信用卡</span></dd>
             <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">$10/mo</span><span class="zh">$10/月</span></dd>
             <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
             <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Evergreen</span><span class="zh">长期免费</span></dd>
@@ -900,6 +908,7 @@ footer p{margin:10px 0 0;max-width:52em}
       </details>
       
     </div>
+    
   </div>
   
   <div class="group" data-group="agents">
@@ -986,6 +995,7 @@ footer p{margin:10px 0 0;max-width:52em}
       </details>
       
     </div>
+    
   </div>
   
   <div class="group" data-group="cloud">
@@ -999,7 +1009,7 @@ footer p{margin:10px 0 0;max-width:52em}
         <summary>
           <div class="between">
             <div><div class="name"><span class="tier tier-B">B</span><span class="t">Altare</span></div>
-              <div class="what"><span class="en">Free always-on cloud containers and app/game-server hosting</span><span class="zh">永久免费云主机/容器</span></div></div>
+              <div class="what"><span class="en">Free always-on cloud containers and app/<wbr>game-server hosting</span><span class="zh">永久免费云主机/<wbr>容器</span></div></div>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>
           <div class="hfoot">
@@ -1016,7 +1026,7 @@ footer p{margin:10px 0 0;max-width:52em}
         </summary>
         <div class="more">
           <dl class="facts">
-            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Always Free team resources (no expiry) plus daily Bolts: 13.33/day +0.67 per streak day (max 20); Bolts buy permanent RAM/CPU</span><span class="zh">永久免费套餐 + 每日签到 Bolts（13.33 起，连签递增，上限 20），可兑换永久资源</span></dd>
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Always Free team resources (no expiry) plus daily Bolts: 13.33/<wbr>day +0.67 per streak day (max 20); Bolts buy permanent RAM/<wbr>CPU</span><span class="zh">永久免费套餐 + 每日签到 Bolts（13.33 起，连签递增，上限 20），可兑换永久资源</span></dd>
             <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$4/mo</span><span class="zh">≈$4/月</span></dd>
             <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
             <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Daily</span><span class="zh">每日</span></dd>
@@ -1033,6 +1043,7 @@ footer p{margin:10px 0 0;max-width:52em}
       </details>
       
     </div>
+    
   </div>
   
   <div class="group" data-group="dev-tools">
@@ -1062,7 +1073,7 @@ footer p{margin:10px 0 0;max-width:52em}
         </summary>
         <div class="more">
           <dl class="facts">
-            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Full WebStorm, Rider, CLion, RustRover, RubyMine and DataGrip free for non-commercial use (yearly renewal)</span><span class="zh">WebStorm/Rider/CLion/RustRover/RubyMine/DataGrip 非商业用途免费（按年续）</span></dd>
+            <dt><span class="en">You get</span><span class="zh">内容</span></dt><dd><span class="en">Full WebStorm, Rider, CLion, RustRover, RubyMine and DataGrip free for non-commercial use (yearly renewal)</span><span class="zh">WebStorm/<wbr>Rider/<wbr>CLion/<wbr>RustRover/<wbr>RubyMine/<wbr>DataGrip 非商业用途免费（按年续）</span></dd>
             <dt><span class="en">Value</span><span class="zh">价值</span></dt><dd><span class="en">≈$25/mo</span><span class="zh">≈$25/月</span></dd>
             <dt><span class="en">Account</span><span class="zh">账号</span></dt><dd class="mono">demo@example.com</dd>
             <dt><span class="en">Cadence</span><span class="zh">频率</span></dt><dd><span class="en">Evergreen</span><span class="zh">长期免费</span></dd>
@@ -1079,6 +1090,7 @@ footer p{margin:10px 0 0;max-width:52em}
       </details>
       
     </div>
+    
   </div>
   
   <div class="empty hidden" id="noh"><span class="en">No holdings match.</span><span class="zh">没有匹配的资产。</span></div>
@@ -1238,7 +1250,7 @@ footer p{margin:10px 0 0;max-width:52em}
       <div class="between"><div><div class="name"><span class="tier tier-A">A</span><span class="t">NVIDIA NIM free endpoints</span></div>
         <div class="dim small"><span class="en">LLM APIs</span><span class="zh">大模型 API</span></div></div>
         <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$20/mo</span><span class="zh">≈$20/月</span></span></div>
-      <div class="what"><span class="en">Dozens of &#39;Free Endpoint&#39; models (Kimi, GLM, Nemotron...) at ~40 RPM for prototyping, no token billing</span><span class="zh">数十个免费端点模型（Kimi/GLM/Nemotron 等），约 40 RPM，原型开发不计 token</span></div>
+      <div class="what"><span class="en">Dozens of &#39;Free Endpoint&#39; models (Kimi, GLM, Nemotron...) at ~40 RPM for prototyping, no token billing</span><span class="zh">数十个免费端点模型（Kimi/<wbr>GLM/<wbr>Nemotron 等），约 40 RPM，原型开发不计 token</span></div>
       <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="req req-h"><span class="en">Phone</span><span class="zh">手机号</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
       <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
         <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
@@ -1248,7 +1260,7 @@ footer p{margin:10px 0 0;max-width:52em}
       <div class="between"><div><div class="name"><span class="tier tier-A">A</span><span class="t">Fortytwo free tier</span></div>
         <div class="dim small"><span class="en">LLM APIs</span><span class="zh">大模型 API</span></div></div>
         <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$15/mo</span><span class="zh">≈$15/月</span></span></div>
-      <div class="what"><span class="en">Free tier on :free models: 3M input + 1M output tokens per day, 10 RPM / 250 requests per hour, no card</span><span class="zh">免费档：每天 300 万输入 + 100 万输出 token，10 RPM / 每小时 250 次，无需绑卡</span></div>
+      <div class="what"><span class="en">Free tier on :free models: 3M input + 1M output tokens per day, 10 RPM /<wbr> 250 requests per hour, no card</span><span class="zh">免费档：每天 300 万输入 + 100 万输出 token，10 RPM /<wbr> 每小时 250 次，无需绑卡</span></div>
       <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
       <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
         <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-12</span></div>
@@ -1288,7 +1300,7 @@ footer p{margin:10px 0 0;max-width:52em}
       <div class="between"><div><div class="name"><span class="tier tier-A">A</span><span class="t">Z.ai GLM Flash models</span></div>
         <div class="dim small"><span class="en">LLM APIs</span><span class="zh">大模型 API</span></div></div>
         <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$10/mo</span><span class="zh">≈$10/月</span></span></div>
-      <div class="what"><span class="en">GLM-4.7-Flash (200K ctx), GLM-4.6V-Flash vision, CogView/CogVideoX Flash at $0, no cap</span><span class="zh">GLM-4.7-Flash、GLM-4.6V-Flash 视觉等 Flash 模型 0 元不限量</span></div>
+      <div class="what"><span class="en">GLM-4.7-Flash (200K ctx), GLM-4.6V-Flash vision, CogView/<wbr>CogVideoX Flash at $0, no cap</span><span class="zh">GLM-4.7-Flash、GLM-4.6V-Flash 视觉等 Flash 模型 0 元不限量</span></div>
       <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
       <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
         <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
@@ -1308,7 +1320,7 @@ footer p{margin:10px 0 0;max-width:52em}
       <div class="between"><div><div class="name"><span class="tier tier-A">A</span><span class="t">Meta Muse Ember 1.1 free week</span></div>
         <div class="dim small"><span class="en">LLM APIs</span><span class="zh">大模型 API</span></div></div>
         <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$20</span><span class="zh">≈$20</span></span></div>
-      <div class="what"><span class="en">$0 calls on OpenRouter (meta/muse-ember-1.1:free) and Meta API during launch week</span><span class="zh">上线周内 OpenRouter / Meta API 免费调用</span></div>
+      <div class="what"><span class="en">$0 calls on OpenRouter (meta/<wbr>muse-ember-1.1:free) and Meta API during launch week</span><span class="zh">上线周内 OpenRouter /<wbr> Meta API 免费调用</span></div>
       <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">One-time</span><span class="zh">一次性</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
       <div class="between" style="margin-top:10px"><span class="cd hot"><span class="en">2 days left</span><span class="zh">还剩 2 天</span></span>
         <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-12</span></div>
@@ -1318,7 +1330,7 @@ footer p{margin:10px 0 0;max-width:52em}
       <div class="between"><div><div class="name"><span class="tier tier-B">B</span><span class="t">Lovable Free</span></div>
         <div class="dim small"><span class="en">Coding agents &amp; app builders</span><span class="zh">编程智能体与应用生成</span></div></div>
         <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$7.5/mo</span><span class="zh">≈$7.5/月</span></span></div>
-      <div class="what"><span class="en">5 build credits per day (max 30/month) plus monthly Cloud and AI grants</span><span class="zh">每天 5 个建造点（每月上限 30）+ 每月 Cloud/AI 赠送额度</span></div>
+      <div class="what"><span class="en">5 build credits per day (max 30/<wbr>month) plus monthly Cloud and AI grants</span><span class="zh">每天 5 个建造点（每月上限 30）+ 每月 Cloud/<wbr>AI 赠送额度</span></div>
       <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
       <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
         <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-12</span></div>
@@ -1328,7 +1340,7 @@ footer p{margin:10px 0 0;max-width:52em}
       <div class="between"><div><div class="name"><span class="tier tier-B">B</span><span class="t">Render free tier</span></div>
         <div class="dim small"><span class="en">Cloud, compute &amp; hosting</span><span class="zh">云计算、算力与托管</span></div></div>
         <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$7/mo</span><span class="zh">≈$7/月</span></span></div>
-      <div class="what"><span class="en">Free web service (750 h/mo, sleeps after 15 min idle), static sites, Key Value, Postgres (30 days)</span><span class="zh">免费 Web 服务（每月 750 小时，闲置 15 分钟休眠）+ 静态站 + Postgres（30 天）</span></div>
+      <div class="what"><span class="en">Free web service (750 h/<wbr>mo, sleeps after 15 min idle), static sites, Key Value, Postgres (30 days)</span><span class="zh">免费 Web 服务（每月 750 小时，闲置 15 分钟休眠）+ 静态站 + Postgres（30 天）</span></div>
       <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
       <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
         <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
@@ -1368,7 +1380,7 @@ footer p{margin:10px 0 0;max-width:52em}
       <div class="between"><div><div class="name"><span class="tier tier-B">B</span><span class="t">Groq free plan</span></div>
         <div class="dim small"><span class="en">LLM APIs</span><span class="zh">大模型 API</span></div></div>
         <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$5/mo</span><span class="zh">≈$5/月</span></span></div>
-      <div class="what"><span class="en">Free access to gpt-oss-120b/20b, Qwen and Whisper with daily request caps</span><span class="zh">免费调用 gpt-oss-120b/20b、Qwen、Whisper（按日限次）</span></div>
+      <div class="what"><span class="en">Free access to gpt-oss-120b/<wbr>20b, Qwen and Whisper with daily request caps</span><span class="zh">免费调用 gpt-oss-120b/<wbr>20b、Qwen、Whisper（按日限次）</span></div>
       <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
       <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
         <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-12</span></div>
@@ -1408,7 +1420,7 @@ footer p{margin:10px 0 0;max-width:52em}
       <div class="between"><div><div class="name"><span class="tier tier-B">B</span><span class="t">Bolt.new Free</span></div>
         <div class="dim small"><span class="en">Coding agents &amp; app builders</span><span class="zh">编程智能体与应用生成</span></div></div>
         <span class="bal" style="font-size:17px;white-space:nowrap"><span class="en">≈$3/mo</span><span class="zh">≈$3/月</span></span></div>
-      <div class="what"><span class="en">1M tokens per month (300K/day cap) on the Free plan</span><span class="zh">免费版每月 100 万 token（每天上限 30 万）</span></div>
+      <div class="what"><span class="en">1M tokens per month (300K/<wbr>day cap) on the Free plan</span><span class="zh">免费版每月 100 万 token（每天上限 30 万）</span></div>
       <div class="row" style="margin-top:12px;gap:6px"><span class="req"><span class="en">Email</span><span class="zh">邮箱</span></span><span class="tag"><span class="en">Evergreen</span><span class="zh">长期免费</span></span><span class="tag"><span class="en">Global</span><span class="zh">全球</span></span></div>
       <div class="between" style="margin-top:10px"><span class="cd cool"><span class="en">No end date</span><span class="zh">不限期</span></span>
         <span class="dim small"><span class="en">Verified</span><span class="zh">核实</span> 2026-12-11</span></div>
@@ -1527,8 +1539,14 @@ footer p{margin:10px 0 0;max-width:52em}
 
   // filters
   var state={hgroup:'all',hstatus:'all',dgroup:'all'};
+  var mobile=window.matchMedia&&window.matchMedia('(max-width:520px)').matches;
+  var groupsEl=[].slice.call(document.querySelectorAll('#holdings .group'));
+  if(mobile)groupsEl.forEach(function(g){g.classList.add('collapsed');});
+  groupsEl.forEach(function(g){var b=g.querySelector('.gmore');if(b)b.addEventListener('click',function(){g.classList.remove('collapsed');b.classList.add('hidden');});});
+  function expandAll(){groupsEl.forEach(function(g){g.classList.remove('collapsed');var b=g.querySelector('.gmore');if(b)b.classList.add('hidden');});}
   function apply(){
     var term=(q&&q.value||'').trim().toLowerCase(),shown=0;
+    if(term||state.hgroup!=='all'||state.hstatus!=='all')expandAll();
     document.querySelectorAll('details.h').forEach(function(c){
       var ok=(state.hgroup==='all'||c.dataset.group===state.hgroup);
       if(state.hstatus==='ending')ok=ok&&c.dataset.ending==='1';else if(state.hstatus!=='all')ok=ok&&c.dataset.status===state.hstatus;

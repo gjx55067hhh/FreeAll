@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup, escape
 
 from . import __version__, paths
 from . import catalog as cat
@@ -48,6 +49,30 @@ SIGNUP_LABEL = {
 }
 HISTORY_DAYS = 14
 
+#: why a channel is still open today, in both languages (reasons come from scheduler.is_due)
+REASON_ZH = {
+    "due": ("Not checked in yet", "尚未签到"),
+    "monthly claim": ("This month's claim not taken yet", "本月的领取还没做"),
+    "cooldown elapsed": ("Claim is open again", "已可再次领取"),
+    "reminder only (site forbids automation)": (
+        "Claim it yourself (site forbids automation)",
+        "需你手动领取（该站禁止自动化）",
+    ),
+}
+
+
+def _reason(text: str) -> tuple[str, str]:
+    if text in REASON_ZH:
+        return REASON_ZH[text]
+    if text.startswith("login expired"):
+        return ("Login expired: sign in again", "登录已失效，请重新登录")
+    return (text, text)
+
+
+def _wbr(value: Any) -> Markup:
+    """Escape, then allow line breaks after slashes so long 'A/B/C' lists wrap between words, not inside them."""
+    return Markup(str(escape(value if value is not None else "")).replace("/", "/<wbr>"))
+
 
 def _num(v: Any) -> str:
     if v is None:
@@ -64,6 +89,7 @@ def _env() -> Environment:
     env.globals["CADENCE_LABEL"] = cat.CADENCE_LABEL
     env.globals["REQUIREMENT_LABEL"] = cat.REQUIREMENT_LABEL
     env.filters["num"] = _num
+    env.filters["wbr"] = _wbr
     return env
 
 
@@ -177,7 +203,8 @@ def build_context(
                         "unit": None,
                         "streak": None,
                         "via": None,
-                        "message": d.reason,
+                        "message": _reason(d.reason)[0],
+                        "message_zh": _reason(d.reason)[1],
                         "time": "",
                     }
                 )
@@ -236,12 +263,21 @@ def build_context(
                 "days_left": (ends - today).days if ends else None,
                 "login_expired": bool(chs.get("login_expired")),
                 "spark": _spark(series.get(cid, [])),
+                "spark_flat": len({v for _, v in series.get(cid, [])}) == 1,
                 "spark_n": len(series.get(cid, [])),
                 "last_ok": local(chs["last_ok"]).strftime("%m-%d %H:%M") if chs.get("last_ok") else None,
             }
         )
-    assets.sort(key=lambda a: (list(cat.GROUPS).index(a["group"]), cat.TIER_ORDER[a["tier"]], a["name"]))
-    live = [a for a in assets if a["account_status"] not in {"expired", "closed"}]
+    status_order = {"active": 0, "pending": 1, "needs_user": 2, "blocked": 3, "expired": 4, "closed": 5}
+    assets.sort(
+        key=lambda a: (
+            list(cat.GROUPS).index(a["group"]),
+            status_order.get(a["account_status"], 9),
+            cat.TIER_ORDER[a["tier"]],
+            a["name"],
+        )
+    )
+    live = [a for a in assets if a["account_status"] == "active"]  # only what you can use today counts
     summary["holdings"] = len(live)
     summary["value_monthly"] = round(sum(by_id[a["id"]].value_monthly for a in live), 2)
     summary["value_once"] = round(sum(by_id[a["id"]].value_once for a in live), 2)
@@ -269,7 +305,9 @@ def build_context(
 
     # ---- What you hold that runs out soon (use it before it is gone)
     use_soon = []
-    for a in live:
+    for a in assets:
+        if a["account_status"] in {"expired", "closed"}:
+            continue
         if a["days_left"] is not None and 0 <= a["days_left"] <= 21:
             use_soon.append({**a, "days": a["days_left"], "expires": a["expires_date"]})
     use_soon.sort(key=lambda x: x["days"])
@@ -299,7 +337,7 @@ def build_context(
     needs: list[dict[str, Any]] = []
     seen: set[tuple[str, str]] = set()
 
-    def need(cid: str, kind: str, text: str) -> None:
+    def need(cid: str, kind: str, text: str, text_zh: str | None = None) -> None:
         if (cid, kind) in seen:
             return
         seen.add((cid, kind))
@@ -310,13 +348,14 @@ def build_context(
                 "name": o.name if o else cid,
                 "kind": kind,
                 "text": text,
+                "text_zh": text_zh or text,
                 "url": (state.get("channels", {}).get(cid, {}).get("where") or (o.url if o else None)),
             }
         )
 
     for r in today_rows:
         if r["status"] in {"failed", "login_expired", "needs_human", "reminder"}:
-            need(r["id"], r["status"], r.get("message") or r["label"][0])
+            need(r["id"], r["status"], r.get("message") or r["label"][0], r.get("message") or r["label"][1])
     for t in human:
         kind = {"login": "login_expired", "signup": "needs_human"}.get(t["kind"], "needs_human")
         if (t["channel"], "login_expired") in seen or (t["channel"], "needs_human") in seen:
@@ -326,7 +365,7 @@ def build_context(
         need(i["id"], "needs_human", i.get("reason") or "Finish signing up: " + ", ".join(i["steps"]))
     for a in use_soon:
         if a["days"] <= 1:
-            need(a["id"], "use_soon", f"ends {a['expires']}")
+            need(a["id"], "use_soon", f"Ends {a['expires']}: use it first", f"{a['expires']} 到期，抓紧用掉")
     attention = {n["id"] for n in needs if n["kind"] != "use_soon"}
     summary["attention"] = len(attention)
     summary["needs"] = len(needs)
