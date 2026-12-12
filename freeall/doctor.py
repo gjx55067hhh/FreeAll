@@ -23,6 +23,7 @@ from . import catalog as cat
 from .core import clock, onboarding
 from .core import config as cfgmod
 from .core import state as st
+from .errors import ConfigError, StateError
 
 AGENTS = ("claude-code", "codex", "cursor", "gemini-cli", "mcp", "other")
 BROWSERS = ("playwright", "agent")
@@ -97,7 +98,11 @@ def _writable(p: Path) -> bool:
 
 
 def run(agent: str | None = None, browser: str | None = None) -> dict[str, Any]:
-    cfg = cfgmod.load() if cfgmod.exists() else None
+    cfg_error: ConfigError | None = None
+    try:
+        cfg = cfgmod.load() if cfgmod.exists() else None
+    except ConfigError as e:  # doctor is where a broken config gets diagnosed, not where it crashes
+        cfg, cfg_error = None, e
     ag = cfg.get("agent", {}) if cfg else {}
     agent = agent or ag.get("name")
     browser = browser or ag.get("browser")
@@ -112,18 +117,26 @@ def run(agent: str | None = None, browser: str | None = None) -> dict[str, Any]:
         _check(
             "config",
             cfg is not None,
-            "config.yaml found" if cfg else "not set up yet",
-            "freeall init",
+            "config.yaml found" if cfg else (cfg_error.message if cfg_error else "not set up yet"),
+            (cfg_error.hint if cfg_error else None) or "freeall init",
         )
     )
     tz = clock.tz_name()
+    tz_ok = True
+    if tz:
+        try:
+            clock.validate_tz(tz)
+        except ValueError:
+            tz_ok = False
     checks.append(
         _check(
             "timezone",
-            bool(tz),
-            f"timezone {tz}" if tz else "no timezone set: 'today' follows the machine clock",
+            bool(tz) and tz_ok,
+            (f"timezone {tz}" if tz_ok else f"unknown timezone '{tz}'")
+            if tz
+            else "no timezone set: 'today' follows the machine clock",
             "freeall init --yes --timezone Area/City",
-            required=False,
+            required=bool(tz) and not tz_ok,
         )
     )
     pw_mod, pw_browser, pw_detail = _playwright()
@@ -158,7 +171,19 @@ def run(agent: str | None = None, browser: str | None = None) -> dict[str, Any]:
         )
     )
 
-    state = st.load()
+    state_error: StateError | None = None
+    try:
+        state = st.load()
+    except StateError as e:
+        state, state_error = {"runs": [], "channels": {}, "todos": [], "signups": {}}, e
+    checks.append(
+        _check(
+            "state",
+            state_error is None,
+            "state.json readable" if state_error is None else state_error.message,
+            state_error.hint if state_error else None,
+        )
+    )
     steps: list[dict[str, Any]] = []
 
     def step(sid: str, done: bool, title: str, command: str, ask: str | None = None, optional: bool = False) -> None:
@@ -167,7 +192,7 @@ def run(agent: str | None = None, browser: str | None = None) -> dict[str, Any]:
         )
 
     for c in checks:
-        if c["required"] and not c["ok"] and c["id"] not in {"config"}:
+        if c["required"] and not c["ok"] and (c["id"] != "config" or cfg_error):
             step(f"fix-{c['id']}", False, f"Fix: {c['detail']}", c["fix"] or "")
     step(
         "choose-agent",

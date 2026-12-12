@@ -159,10 +159,37 @@ def detect() -> str:
     return {"Darwin": "launchd", "Windows": "schtasks"}.get(s, "cron")
 
 
-def render_cron(time_hhmm: str, catch_up: bool, cmd: list[str], log: Path) -> str:
+def machine_time(
+    time_hhmm: str, tz_name: str | None, machine_tz: dt.tzinfo | None = None, on: dt.date | None = None
+) -> tuple[str, bool]:
+    """The user's HH:MM (in `tz_name`) expressed on the machine's clock, for schedulers that only know the machine
+    zone (launchd, Task Scheduler). Returns (HH:MM, converted?). Uses today's offset; the hourly catch-up covers
+    the hour a daylight-saving change can shift it by."""
+    if not tz_name:
+        return time_hhmm, False
+    from zoneinfo import ZoneInfo
+
+    t = _parse_hhmm(time_hhmm)
+    day = on or dt.date.today()
+    user = dt.datetime.combine(day, t, tzinfo=ZoneInfo(tz_name))
+    local = user.astimezone(machine_tz) if machine_tz else user.astimezone()
+    out = f"{local:%H:%M}"
+    return out, out != time_hhmm
+
+
+def render_cron(time_hhmm: str, catch_up: bool, cmd: list[str], log: Path, tz_name: str | None = None) -> str:
+    """crontab block. With a configured timezone the block sets CRON_TZ so the times are the user's own clock
+    (cronie, systemd-cron, busybox and macOS cron honour it). `checkin --due` itself also checks the time on the
+    user's clock, so on a cron without CRON_TZ the hourly catch-up still runs it within the hour after the slot."""
     t = _parse_hhmm(time_hhmm)
     c = " ".join(shlex.quote(x) for x in cmd) + f" >> {shlex.quote(str(log))} 2>&1"
-    lines = [MARK_BEGIN, f"{t.minute} {t.hour} * * * {c}"]
+    lines = [MARK_BEGIN]
+    if tz_name:
+        lines += [
+            f"# times below are {tz_name} (your FreeAll timezone); keep this block last in the crontab",
+            f"CRON_TZ={tz_name}",
+        ]
+    lines.append(f"{t.minute} {t.hour} * * * {c}")
     if catch_up:
         lines.append(f"{(t.minute + 7) % 60} * * * * {c}")
     lines.append(MARK_END)
@@ -227,20 +254,25 @@ def render_schtasks(time_hhmm: str, catch_up: bool, cmd: list[str]) -> list[list
 def install(cfg: dict[str, Any], kind: str | None = None, dry_run: bool = False) -> str:
     """Install (or replace) the scheduler entry. Returns a human-readable description."""
     kind = kind or detect()
-    time_hhmm = cfg["schedule"]["time"]
+    user_time = cfg["schedule"]["time"]
+    tz_name = cfg.get("timezone") or clock.tz_name()
     catch_up = bool(cfg["schedule"].get("catch_up", True))
     from .. import paths
 
     log = paths.home() / "checkin.log"
     cmd = command()
+    zone = f" {tz_name}" if tz_name else ""
     if kind == "cron":
-        block = render_cron(time_hhmm, catch_up, cmd, log)
+        block = render_cron(user_time, catch_up, cmd, log, tz_name)
         if dry_run:
             return block
         cur = subprocess.run(["crontab", "-l"], capture_output=True, text=True)
         existing = cur.stdout if cur.returncode == 0 else ""
         subprocess.run(["crontab", "-"], input=merge_crontab(existing, block), text=True, check=True)
-        return f"cron: daily {time_hhmm}" + (" + hourly catch-up" if catch_up else "")
+        return f"cron: daily {user_time}{zone}" + (" + hourly catch-up" if catch_up else "")
+    # launchd and Task Scheduler only know the machine's zone: convert the user's time to it
+    time_hhmm, converted = machine_time(user_time, tz_name)
+    note = f" (= {user_time}{zone})" if converted else ""
     if kind == "launchd":
         plist = render_launchd(time_hhmm, catch_up, cmd, log)
         if dry_run:
@@ -250,14 +282,14 @@ def install(cfg: dict[str, Any], kind: str | None = None, dry_run: bool = False)
         subprocess.run(["launchctl", "unload", str(p)], capture_output=True)
         p.write_text(plist, encoding="utf-8")
         subprocess.run(["launchctl", "load", str(p)], check=True)
-        return f"launchd: {p}"
+        return f"launchd: {p} daily {time_hhmm} machine time{note}"
     if kind == "schtasks":
         cmds = render_schtasks(time_hhmm, catch_up, cmd)
         if dry_run:
             return "\n".join(subprocess.list2cmdline(c) for c in cmds)
         for c in cmds:
             subprocess.run(c, check=True, capture_output=True)
-        return f"Task Scheduler: {WIN_TASK} daily {time_hhmm}"
+        return f"Task Scheduler: {WIN_TASK} daily {time_hhmm} machine time{note}"
     raise ValueError(f"unknown scheduler '{kind}'")
 
 

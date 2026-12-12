@@ -105,7 +105,7 @@ Pull requests that break these rules are closed.
 | `freeall mcp` | Starts the MCP server on stdio. |
 
 Agents: every command that returns data accepts `--json` (`login`, `serve`, `secret` and `mcp` are interactive).
-Exit code `0` ok · `1` error · `2` needs an answer from the user · `3` needs a human step.
+Exit code `0` ok · `1` error · `2` needs an answer from the user (or a usage error) · `3` needs a human step. With `--json`, errors are JSON too (`status: error`, `message`, `hint`), never a traceback.
 
 ## The report
 

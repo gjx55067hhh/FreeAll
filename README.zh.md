@@ -93,7 +93,7 @@ freeall report --open        #    打开今日日报（深色、中英双语、�
 | `freeall import <file.json>` · `freeall accounts` | 批量写入 track/record（全部成功才生效）· 列出你持有的全部福利 |
 | `freeall mcp` | 启动 MCP 服务（工具：doctor、onboard、onboard_mark、schedule_propose、list_offers、claim、checkin、plan、record、track、report） |
 
-退出码：`0` 成功 · `1` 出错 · `2` 需要你回答问题 · `3` 需要你本人操作。
+退出码：`0` 成功 · `1` 出错 · `2` 需要你回答问题（或参数用法错误） · `3` 需要你本人操作。加 `--json` 时出错也输出 JSON（`status: error`、`message`、`hint`），不会出现 Python 报错堆栈。
 
 ### 日报
 

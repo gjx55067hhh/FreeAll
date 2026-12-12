@@ -38,7 +38,7 @@ browser = ["playwright>=1.45"]
 dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10", "types-PyYAML"]
 
 [project.scripts]
-freeall = "freeall.cli:app"
+freeall = "freeall.cli:main"
 freeall-mcp = "freeall.mcp.server:main"
 
 [project.urls]

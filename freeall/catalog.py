@@ -283,7 +283,9 @@ def get(offer_id: str, directory: Path | None = None) -> Offer:
     for o in load(directory):
         if o.id == offer_id:
             return o
-    raise KeyError(f"unknown offer '{offer_id}' (see `freeall list`)")
+    from .errors import UnknownOffer
+
+    raise UnknownOffer(f"unknown offer '{offer_id}'", "See `freeall list` for the ids.")
 
 
 def validate(directory: Path | None = None, sop_directory: Path | None = None, local: bool = False) -> ValidationReport:

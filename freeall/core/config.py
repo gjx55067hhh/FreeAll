@@ -12,6 +12,7 @@ from typing import Any
 import yaml
 
 from .. import paths
+from ..errors import ConfigError
 
 DEFAULT_TIME = "09:10"
 TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
@@ -53,10 +54,55 @@ def _merge(base: dict, over: dict) -> dict:
     return out
 
 
+_FIX = "Fix or delete it, then run `freeall doctor` (or `freeall init` to write a fresh one)."
+
+
+def _check_shape(cfg: dict[str, Any], p: Path) -> None:
+    """Refuse a config whose sections have the wrong type, with a message that names the bad key."""
+    for key in ("profile", "schedule", "agent", "channels", "retry", "browser", "serve"):
+        if not isinstance(cfg.get(key), dict):
+            raise ConfigError(f"{p}: '{key}' must be a mapping, got {type(cfg.get(key)).__name__}", _FIX)
+    for cid, ch in cfg["channels"].items():
+        if not isinstance(ch, dict):
+            raise ConfigError(
+                f"{p}: channels.{cid} must be a mapping like {{enabled: true}}, got {ch!r}",
+                _FIX,
+            )
+        if ch.get("time") and not TIME_RE.match(str(ch["time"])):
+            raise ConfigError(f"{p}: channels.{cid}.time must be HH:MM (24h), got {ch['time']!r}", _FIX)
+    if not TIME_RE.match(str(cfg["schedule"].get("time") or "")):
+        raise ConfigError(f"{p}: schedule.time must be HH:MM (24h), got {cfg['schedule'].get('time')!r}", _FIX)
+    if not isinstance(cfg["profile"].get("accept") or [], list):
+        raise ConfigError(f"{p}: profile.accept must be a list", _FIX)
+    tz = cfg.get("timezone")
+    if tz is not None:
+        from . import clock
+
+        try:
+            clock.validate_tz(str(tz))
+        except ValueError as e:
+            raise ConfigError(
+                f"{p}: {e}", "Set `timezone:` to an IANA name such as Asia/Shanghai, or remove it."
+            ) from e
+
+
 def load() -> dict[str, Any]:
     p = path()
-    data = yaml.safe_load(p.read_text(encoding="utf-8")) if p.exists() else {}
-    cfg = _merge(DEFAULTS, data or {})
+    data: Any = {}
+    if p.exists():
+        try:
+            data = yaml.safe_load(p.read_text(encoding="utf-8"))
+        except yaml.YAMLError as e:
+            first = str(e).strip().splitlines()[0] if str(e).strip() else "invalid YAML"
+            raise ConfigError(f"{p} is not valid YAML ({first})", _FIX) from e
+        except (OSError, UnicodeDecodeError) as e:
+            raise ConfigError(f"cannot read {p}: {e}", _FIX) from e
+    if data is None:
+        data = {}
+    if not isinstance(data, dict):
+        raise ConfigError(f"{p} must be a YAML mapping, got {type(data).__name__}", _FIX)
+    cfg = _merge(DEFAULTS, data)
+    _check_shape(cfg, p)
     if not cfg["serve"].get("token"):
         cfg["serve"]["token"] = secrets.token_urlsafe(24)
     return cfg

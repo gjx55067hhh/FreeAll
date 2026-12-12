@@ -4,12 +4,16 @@ from __future__ import annotations
 
 import contextlib
 import json
+import os
 import sys
 import webbrowser
 from pathlib import Path
+from typing import Any
 
+import click
 import typer
 import yaml
+from typer.core import TyperGroup
 
 from . import __version__, doctor, paths, report
 from . import catalog as cat
@@ -18,8 +22,115 @@ from .core import config as cfgmod
 from .core import external as ext
 from .core import state as st
 from .core.human import HumanGate
+from .errors import FreeAllError
+
+EXIT_NEEDS_INPUT = 2
+EXIT_NEEDS_HUMAN = 3
+
+
+def _click_exc(name: str) -> tuple[type[BaseException], ...]:
+    """The click exception class `name`, from click and from the copy newer typer releases vendor."""
+    found: list[type[BaseException]] = []
+    mods: list[Any] = [click.exceptions]
+    with contextlib.suppress(ImportError):
+        import typer._click.exceptions as vendored  # type: ignore[import-not-found,unused-ignore]
+
+        mods.append(vendored)
+    for m in mods:
+        cls = getattr(m, name, None)
+        if isinstance(cls, type) and cls not in found:
+            found.append(cls)
+    return tuple(found)
+
+
+_NO_ARGS = _click_exc("NoArgsIsHelpError")
+_USAGE = _click_exc("UsageError")
+_EXIT = _click_exc("Exit")
+_ABORT = _click_exc("Abort")
+_CLICK = _click_exc("ClickException")
+
+
+class _CleanErrors(TyperGroup):
+    """Every failure ends as a clean message and a documented exit code, never a traceback.
+
+    With --json anywhere on the command line, the message is JSON on stdout (what an agent reads):
+    usage errors -> {"status": "usage_error", ...} exit 2; anything else -> {"status": "error", ...} exit 1.
+    Set FREEALL_DEBUG=1 to see the traceback of an unexpected error.
+    """
+
+    def main(  # type: ignore[override]
+        self,
+        args: Any = None,
+        prog_name: str | None = None,
+        complete_var: str | None = None,
+        standalone_mode: bool = True,
+        **extra: Any,
+    ) -> Any:
+        argv = list(sys.argv[1:] if args is None else args)
+        as_json = "--json" in argv
+        code = 0
+        try:
+            rv = super().main(
+                args=argv, prog_name=prog_name or "freeall", complete_var=complete_var, standalone_mode=False, **extra
+            )
+            code = rv if isinstance(rv, int) else 0
+        except _NO_ARGS as e:
+            ctx = getattr(e, "ctx", None)
+            typer.echo(ctx.get_help() if ctx else "freeall --help")
+            code = 0
+        except _USAGE as e:
+            code = EXIT_NEEDS_INPUT
+            ctx = getattr(e, "ctx", None)
+            cmd = ctx.command_path if ctx else "freeall"
+            if as_json:
+                _emit({"status": "usage_error", "message": e.format_message(), "hint": f"{cmd} --help"})  # type: ignore[attr-defined]
+            else:
+                e.show()  # type: ignore[attr-defined]
+        except _EXIT as e:
+            code = int(getattr(e, "exit_code", 0) or 0)
+        except _ABORT:
+            code = 1
+            _report({"status": "error", "error": "aborted", "message": "aborted", "hint": None}, as_json)
+        except FreeAllError as e:
+            code = 1
+            _report(e.to_json(), as_json)
+        except _CLICK as e:
+            code = int(getattr(e, "exit_code", 1) or 1)
+            _report({"status": "error", "error": "error", "message": e.format_message(), "hint": None}, as_json)  # type: ignore[attr-defined]
+        except Exception as e:  # noqa: BLE001 - last resort: still no traceback for the user
+            if os.environ.get("FREEALL_DEBUG"):
+                raise
+            code = 1
+            msg = f"{type(e).__name__}: {e}"
+            _report(
+                {
+                    "status": "error",
+                    "error": "internal",
+                    "message": msg,
+                    "hint": "This looks like a FreeAll bug. Re-run with FREEALL_DEBUG=1 for details and report it.",
+                },
+                as_json,
+            )
+        if standalone_mode:
+            sys.exit(code)
+        return code
+
+
+def _emit(obj: dict[str, Any]) -> None:
+    typer.echo(json.dumps(obj, ensure_ascii=False, indent=2, default=str))
+
+
+def _report(obj: dict[str, Any], as_json: bool) -> None:
+    if as_json:
+        _emit(obj)
+    else:
+        typer.echo(f"Error: {obj['message']}", err=True)
+        if obj.get("hint"):
+            typer.echo(obj["hint"], err=True)
+
 
 app = typer.Typer(
+    cls=_CleanErrors,
     add_completion=False,
     no_args_is_help=True,
     rich_markup_mode=None,
@@ -36,9 +147,6 @@ app.add_typer(onboard_app, name="onboard")
 app.add_typer(catalog_app, name="catalog")
 app.add_typer(secret_app, name="secret")
 app.add_typer(settings_app, name="settings")
-
-EXIT_NEEDS_INPUT = 2
-EXIT_NEEDS_HUMAN = 3
 
 
 def _out(obj, as_json: bool, text: str | None = None) -> None:
@@ -224,7 +332,7 @@ def list_cmd(
 @app.command()
 def show(offer_id: str, as_json: bool = typer.Option(False, "--json")) -> None:
     """Show one offer and its SOP."""
-    o = cat.get(offer_id)
+    o = _offer_or_exit(offer_id, as_json)
     sop = paths.sop_dir() / f"{o.id}.md"
     sop_text = sop.read_text(encoding="utf-8") if sop.exists() else ""
     _out(
@@ -352,15 +460,16 @@ def _offer_or_exit(offer_id: str, as_json: bool) -> cat.Offer:
     try:
         return cat.get(offer_id)
     except KeyError as e:
-        _out({"status": "error", "message": str(e.args[0])}, True) if as_json else typer.echo(str(e.args[0]), err=True)
+        msg = str(e) if isinstance(e, FreeAllError) else str(e.args[0])
+        _report(
+            {"status": "error", "error": "unknown_offer", "message": msg, "hint": "See `freeall list` for the ids."},
+            as_json,
+        )
         raise typer.Exit(1) from e
 
 
-def _fail(msg: str, as_json: bool) -> None:
-    if as_json:
-        _out({"status": "error", "message": msg}, True)
-    else:
-        typer.echo(msg, err=True)
+def _fail(msg: str, as_json: bool, error: str = "invalid") -> None:
+    _report({"status": "error", "error": error, "message": msg, "hint": None}, as_json)
     raise typer.Exit(1)
 
 
@@ -624,7 +733,11 @@ def onboard_mark(
         extra = (
             " (gave up after 3 tries; reset with --status pending)"
             if rec.get("gave_up")
-            else (f" (retry after {rec.get('next_retry')})")
+            else (
+                f" (still in back-off: same attempt, retry after {rec.get('next_retry')})"
+                if rec.get("early")
+                else f" (retry after {rec.get('next_retry')})"
+            )
         )
     _out(rec, as_json, f"{o.id}: {rec['status']}{extra} · next: {q['next'] or '-'}")
 
@@ -701,6 +814,29 @@ def schedule(
             "Saved. Create these runs in your agent's scheduler:\n"
             + "\n".join(f"  {r['time']}  {r['what']}" for r in prop["runs"]),
         )
+    mode = (cfg.get("agent") or {}).get("browser")
+    if mode == "agent" and kind is None:
+        # FreeAll's own `checkin --due` drives Playwright; with browser: agent the agent does the check-ins,
+        # so an OS entry would run the wrong thing. Point to the agent-managed path instead.
+        cfgmod.save(cfg)
+        prop = scheduler.propose(cfg, st.load())
+        _out(
+            {
+                "status": "needs_input",
+                "mode": "agent",
+                "entry": None,
+                "runs": prop["runs"],
+                "question": "Your agent does the check-ins in its own browser, so FreeAll installs no OS entry. "
+                "Create these runs in your agent's scheduler, then confirm with --agent-managed. "
+                "(To run FreeAll's own Playwright check-ins instead, pass --kind cron|launchd|schtasks.)",
+                "then": f"freeall schedule --time {cfg['schedule']['time']} --agent-managed --json",
+            },
+            as_json,
+            "browser: agent — your agent runs the check-ins, so no cron/launchd entry is installed.\n"
+            + "\n".join(f"  {r['time']}  {r['what']}" for r in prop["runs"])
+            + f"\nCreate these in your agent's scheduler, then: freeall schedule --time {cfg['schedule']['time']} --agent-managed",
+        )
+        raise typer.Exit(EXIT_NEEDS_INPUT)
     k = kind or scheduler.detect()
     if print_only:
         cfgmod.save(cfg)
@@ -748,12 +884,13 @@ def report_cmd(
             raise typer.BadParameter("--lang must be en or zh")
         ctx["lang"] = lang
     p = report.write(ctx, out)
-    shot = None
+    shot: str | None = None
+    shot_error: str | None = None
     if png is not None:
         try:
             shot = str(report.screenshot(p, png, width=png_width))
-        except Exception as e:  # the HTML is still the deliverable
-            shot = "error: " + (str(e).strip().splitlines() or ["unknown"])[0]
+        except Exception as e:  # noqa: BLE001 - the HTML is still the deliverable
+            shot_error = (str(e).strip().splitlines() or ["unknown"])[0]
     if open_:
         webbrowser.open(p.resolve().as_uri())
     _out(
@@ -761,6 +898,7 @@ def report_cmd(
             "status": "ok",
             "path": str(p),
             "png": shot,
+            "png_error": shot_error,
             "date": ctx["today"],
             "summary": ctx["summary"],
             "needs_you": ctx["needs"],
@@ -773,7 +911,7 @@ def report_cmd(
             },
         },
         as_json,
-        str(p),
+        str(p) + (f"\nPNG failed: {shot_error}" if shot_error else (f"\n{shot}" if shot else "")),
     )
 
 
@@ -878,5 +1016,10 @@ def mcp() -> None:
     main()
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Console entry point (`freeall`)."""
     app()
+
+
+if __name__ == "__main__":
+    main()

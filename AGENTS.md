@@ -17,8 +17,11 @@ The flow is always: **0 doctor/init → 1 onboard → 2 schedule → 3 daily che
 - **Never pass secret values to FreeAll** (keys, tokens, passwords, redeem codes). It refuses them; use
   `--credential-ref "<password-manager item>"` instead. Everything stays on the user's machine.
 
-Exit codes: `0` ok · `1` error (message in JSON) · `2` `needs_input`: ask the user the `question`, then run `then` ·
-`3` `needs_human`: the user must do a step.
+Exit codes: `0` ok · `1` error · `2` `needs_input`: ask the user the `question`, then run `then` (or
+`usage_error`: your command line was wrong, read `message` and fix it yourself) · `3` `needs_human`: the user must do a step.
+With `--json`, every outcome is JSON on stdout, errors included: `{"status": "error", "error": "bad_config" | "bad_state" |
+"unknown_offer" | "invalid" | "internal", "message": "...", "hint": "..."}`. Relay `message` + `hint` for `bad_config` /
+`bad_state` (the user's files need fixing); never edit `state.json` by hand to make an error go away.
 
 ## 0. Doctor and setup
 
@@ -125,6 +128,7 @@ in `FREEALL_HOME/catalog/<id>.yaml` (same schema; check with `freeall catalog va
 | Situation | Do |
 |---|---|
 | `needs_input` (exit 2) | Ask the returned question; run the returned `then` with their answer |
+| `usage_error` (exit 2) | Your arguments were wrong (bad time, future `--at`/`--date`, missing option): fix and re-run; don't ask the user |
 | Phone, card, ID, captcha, OAuth approval, email code you can't read | Ask them to do it; mark `needs_human` / record `needs_user` meanwhile |
 | A sign-up failed twice | Tell them the reason; ask whether to keep trying or skip |
 | `login_expired` | Ask them to sign in again (or run `freeall login <id>` with them watching) |

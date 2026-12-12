@@ -78,10 +78,21 @@ def mark(
     rec: dict[str, Any] = {"status": status, "updated": now.isoformat(timespec="seconds")}
     if reason:
         rec["reason"] = reason
-    # attempts = failed tries so far; a reset to pending starts over
-    attempts = 0 if status == "pending" else int(prev.get("attempts", 0)) + (status == "failed")
+    # attempts = failed tries so far; a reset to pending starts over. A failure reported again before the
+    # back-off is over is the same attempt (an agent retrying early must not burn the user's 3 tries).
+    early = (
+        status == "failed"
+        and prev.get("status") == "failed"
+        and not prev.get("gave_up")
+        and bool(prev.get("next_retry"))
+        and clock.to_local(prev["next_retry"]) > now
+    )
+    attempts = 0 if status == "pending" else int(prev.get("attempts", 0)) + (status == "failed" and not early)
     rec["attempts"] = attempts
-    if status == "failed":
+    if early:
+        rec["next_retry"] = prev["next_retry"]
+        rec["early"] = True
+    elif status == "failed":
         if attempts >= MAX_ATTEMPTS:
             rec["gave_up"] = True
         else:
@@ -124,7 +135,9 @@ def blocks_checkin(state: dict[str, Any], oid: str) -> str | None:
         return None
     rec = _signups(state).get(oid) or {}
     if s == "failed":
-        return f"sign-up failed: {rec.get('reason', 'unknown')} (freeall onboard next)"
+        if rec.get("gave_up"):
+            return f"sign-up failed: {rec.get('reason', 'unknown')} (gave up after {MAX_ATTEMPTS} tries; reset with `freeall onboard mark {oid} --status pending`)"
+        return f"sign-up failed: {rec.get('reason', 'unknown')} (retried by `freeall onboard next` after the back-off)"
     if s == "needs_human":
         return f"sign-up waits on you: {', '.join(rec.get('steps') or ['a human step'])}"
     if s == "skipped":

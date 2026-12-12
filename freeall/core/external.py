@@ -94,10 +94,25 @@ def normalize_status(s: str) -> str:
     return STATUS_ALIASES[key]
 
 
+#: how far ahead of the clock a back-dated `--at` may be (clock skew between machines), no more
+FUTURE_SLACK = dt.timedelta(minutes=5)
+
+
 def parse_at(at: str | None) -> dt.datetime:
+    """When a result happened. Refuses unparseable and future times (a result can't be recorded ahead of time)."""
+    now = clock.now()
     if not at:
-        return clock.now()
-    return clock.to_local(at)
+        return now
+    try:
+        when = clock.to_local(at)
+    except ValueError as e:
+        raise ValueError(f"--at must be an ISO time such as 2026-12-12T09:15:00+08:00, got '{at}'") from e
+    if when > now + FUTURE_SLACK:
+        raise ValueError(
+            f"--at {when.isoformat(timespec='minutes')} is in the future (now {now.isoformat(timespec='minutes')}); "
+            "record a result after it happened"
+        )
+    return when
 
 
 def _num(v: Any) -> float | None:
