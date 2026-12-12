@@ -28,7 +28,12 @@ DEFAULTS: dict[str, Any] = {
     "schedule": {
         "time": DEFAULT_TIME,  # daily check-in time, local clock
         "catch_up": True,  # hourly catch-up run for cooldown channels and retries
-        "installed": None,  # cron | launchd | schtasks
+        "max_attempts": 3,  # failed check-ins are retried at most this many times a day
+        "installed": None,  # cron | launchd | schtasks | agent
+    },
+    "agent": {
+        "name": None,  # claude-code | codex | cursor | gemini-cli | mcp | other
+        "browser": None,  # playwright (FreeAll drives a local browser) | agent (the agent uses its own browser)
     },
     "channels": {},  # id -> {enabled: bool, time: "HH:MM", cooldown_hours: n}
     "retry": {"attempts": 3, "base_seconds": 2.0, "max_seconds": 30.0},

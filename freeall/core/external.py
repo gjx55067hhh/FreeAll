@@ -248,6 +248,7 @@ def plan(
             "One person, one account: use only the account listed.",
             "Never solve captchas, KYC, phone or card steps for the user: record --status needs_user with a note.",
             "human_only channels (tos: forbidden): remind the user; record what they report.",
+            "Channels whose sign-up is not signed_up are not due; see `freeall onboard next`.",
             "Never pass secret values to FreeAll.",
         ],
     }

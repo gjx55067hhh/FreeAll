@@ -68,3 +68,43 @@ def test_settings_apply_from_snippet():
     assert r.exit_code == 0, r.output
     cfg = cfgmod.load()
     assert cfg["schedule"]["time"] == "07:30" and cfg["channels"]["pixai"] == {"enabled": True, "time": "06:00"}
+
+
+def test_doctor_json_lists_checks_and_steps():
+    r = runner.invoke(app, ["doctor", "--agent", "codex", "--browser", "agent", "--json"])
+    assert r.exit_code == 0, r.output
+    rep = json.loads(r.output)
+    assert {c["id"] for c in rep["checks"]} >= {"python", "home", "config", "playwright", "scheduler", "mcp"}
+    ids = [s["id"] for s in rep["steps"]]
+    assert ids.index("init") < ids.index("onboard") < ids.index("schedule") < ids.index("daily")
+    assert "mcp_servers.freeall" in rep["mcp_setup"]["snippet"]
+    assert rep["next"]["id"] in ids
+    text = runner.invoke(app, ["doctor"]).output
+    assert "Next steps" in text
+
+
+def test_init_stores_agent_and_browser():
+    r = runner.invoke(
+        app, ["init", "--yes", "--region", "US", "--agent", "claude-code", "--browser", "agent", "--json"]
+    )
+    assert r.exit_code == 0, r.output
+    assert cfgmod.load()["agent"] == {"name": "claude-code", "browser": "agent"}
+    assert runner.invoke(app, ["init", "--yes", "--agent", "nope"]).exit_code != 0
+
+
+def test_schedule_propose_and_agent_managed():
+    runner.invoke(app, ["init", "--yes", "--region", "US", "--browser", "agent", "--json"])
+    r = runner.invoke(app, ["schedule", "--propose", "--json"])
+    assert r.exit_code == 2
+    prop = json.loads(r.output)
+    assert prop["time"] == "09:10" and prop["mode"] == "agent" and prop["max_attempts"] == 3
+    assert any("evening" in x["what"] for x in prop["runs"]) and "09:10" in prop["question"]
+    r = runner.invoke(app, ["schedule", "--time", "08:30", "--agent-managed", "--json"])
+    assert r.exit_code == 0 and json.loads(r.output)["kind"] == "agent"
+    assert cfgmod.load()["schedule"]["installed"] == "agent"
+
+
+def test_list_has_group_cadence_region():
+    r = runner.invoke(app, ["list", "--group", "llm-api", "--json"])
+    rows = json.loads(r.output)
+    assert rows and all(x["group"] == "llm-api" and x["cadence"] and x["region"] for x in rows)

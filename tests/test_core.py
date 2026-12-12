@@ -76,18 +76,19 @@ def _cfg(**channels):
 def test_is_due_daily_and_cooldown():
     pixai, dreamina, altare = cat.get("pixai"), cat.get("dreamina"), cat.get("altare")
     cfg = _cfg(pixai={"enabled": True}, dreamina={"enabled": True}, altare={"enabled": True})
-    state = {"runs": [], "channels": {}, "todos": []}
+    held = {"account": "demo@example.com"}
+    state = {"runs": [], "channels": {"pixai": dict(held), "dreamina": dict(held), "altare": dict(held)}, "todos": []}
     early = dt.datetime(2026, 12, 12, 8, 0, tzinfo=TZ)
     later = dt.datetime(2026, 12, 12, 9, 30, tzinfo=TZ)
     assert not scheduler.is_due("pixai", pixai, cfg, state, early).due
     assert scheduler.is_due("pixai", pixai, cfg, state, later).due
     state["runs"].append({"ts": later.isoformat(), "channel": "pixai", "action": "checkin", "status": "ok"})
     assert scheduler.is_due("pixai", pixai, cfg, state, later + dt.timedelta(hours=1)).reason == "done today"
-    state["channels"]["dreamina"] = {"next_eligible": (later + dt.timedelta(hours=4)).isoformat()}
+    state["channels"]["dreamina"] = {**held, "next_eligible": (later + dt.timedelta(hours=4)).isoformat()}
     assert not scheduler.is_due("dreamina", dreamina, cfg, state, later).due
     assert scheduler.is_due("dreamina", dreamina, cfg, state, later + dt.timedelta(hours=5)).due
     assert "forbids" in scheduler.is_due("altare", altare, cfg, state, later).reason
-    state["channels"]["pixai"] = {"login_expired": later.isoformat()}
+    state["channels"]["pixai"] = {**held, "login_expired": later.isoformat()}
     assert "login expired" in scheduler.is_due("pixai", pixai, cfg, state, later).reason
 
 

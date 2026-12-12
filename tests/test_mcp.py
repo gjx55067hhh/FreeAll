@@ -8,7 +8,19 @@ def test_initialize_and_list_tools():
     assert r["result"]["serverInfo"]["name"] == "freeall"
     assert handle({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None
     names = {t["name"] for t in handle({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})["result"]["tools"]}
-    assert names == {"list_offers", "claim", "checkin", "plan", "record", "track", "report"}
+    assert names == {
+        "doctor",
+        "onboard",
+        "onboard_mark",
+        "schedule_propose",
+        "list_offers",
+        "claim",
+        "checkin",
+        "plan",
+        "record",
+        "track",
+        "report",
+    }
 
 
 def _call(name, args, mid=10):

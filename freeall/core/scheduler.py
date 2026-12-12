@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from .. import catalog as cat
-from . import clock
+from . import clock, onboarding
 from . import config as cfgmod
 from . import state as st
 
@@ -55,6 +55,9 @@ def is_due(
     chcfg = cfg.get("channels", {}).get(cid, {})
     if not chcfg.get("enabled"):
         return Due(cid, False, "disabled")
+    blocked = onboarding.blocks_checkin(state, cid)
+    if blocked:
+        return Due(cid, False, blocked)
     chstate = state.get("channels", {}).get(cid, {})
     if chstate.get("login_expired"):
         return Due(cid, False, f"login expired — run `freeall login {cid}`")
@@ -76,9 +79,69 @@ def is_due(
         return Due(cid, True, "monthly claim")
     if st.done_today(state, cid, day=now.date()):
         return Due(cid, False, "done today")
+    cap = int(cfg.get("schedule", {}).get("max_attempts") or 3)
+    fails = st.done_today(state, cid, day=now.date(), statuses=frozenset({"failed"}), count=True)
+    if fails >= cap:
+        return Due(cid, False, f"failed {fails}x today; next try tomorrow")
     if offer is not None and offer.tos == "forbidden":
         return Due(cid, True, "reminder only (site forbids automation)")
     return Due(cid, True, "due")
+
+
+def propose(cfg: dict[str, Any], state: dict[str, Any], offers: list[cat.Offer] | None = None) -> dict[str, Any]:
+    """A recommended daily schedule to show the user before installing anything.
+
+    - one main run at the user's time (default 09:10 local);
+    - Playwright mode: an hourly catch-up (missed runs when the machine slept, cooldown channels, retries);
+    - agent-browser mode: the agent schedules its own runs, so we suggest a second pass when a cooldown
+      channel opens later in the day and an evening sweep for anything that failed;
+    - failed check-ins are retried at most `max_attempts` times a day.
+    """
+    offers = offers or cat.load()
+    by_id = {o.id: o for o in offers}
+    sched = cfg.get("schedule", {})
+    main = sched.get("time") or cfgmod.DEFAULT_TIME
+    mode = (cfg.get("agent") or {}).get("browser") or "playwright"
+    main_t = _parse_hhmm(main)
+    second: list[dict[str, Any]] = []
+    for cid in cfgmod.enabled_channels(cfg):
+        o = by_id.get(cid)
+        if o is None or o.cadence != "cooldown":
+            continue
+        nxt = state.get("channels", {}).get(cid, {}).get("next_eligible")
+        if nxt:
+            at = clock.to_local(nxt) + dt.timedelta(minutes=10)
+            hhmm = f"{at:%H:%M}"
+        else:
+            hhmm = cfgmod.channel_time(cfg, cid)
+        if _parse_hhmm(hhmm) > main_t:
+            second.append({"channel": cid, "time": hhmm, "why": "claim opens after the main run (cooldown)"})
+    runs = [{"time": main, "what": "main daily run", "command": _run_command(mode)}]
+    if mode == "agent":
+        for s in sorted(second, key=lambda x: x["time"]):
+            runs.append({"time": s["time"], "what": f"second pass for {s['channel']}", "command": _run_command(mode)})
+        runs.append({"time": "20:10", "what": "evening sweep: retry anything still due", "command": _run_command(mode)})
+    return {
+        "mode": mode,
+        "time": main,
+        "timezone": clock.tz_name(),
+        "catch_up": mode != "agent" and bool(sched.get("catch_up", True)),
+        "max_attempts": int(sched.get("max_attempts") or 3),
+        "runs": runs,
+        "second_pass": second,
+        "installed": sched.get("installed"),
+        "question": f"Shall I run your daily check-in every day at {main} (your local time)? "
+        "Say another time if you prefer.",
+        "then": "freeall schedule --time HH:MM --yes --json"
+        if mode != "agent"
+        else "create these runs in your agent's own scheduler, then: freeall schedule --time HH:MM --agent-managed --json",
+    }
+
+
+def _run_command(mode: str) -> str:
+    if mode == "agent":
+        return "freeall plan --json  ->  do each due channel  ->  freeall record ...  ->  freeall report --json"
+    return "freeall checkin --due --quiet   (writes today's report)"
 
 
 # ---------------- installers ----------------

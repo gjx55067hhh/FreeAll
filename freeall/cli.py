@@ -11,9 +11,9 @@ from pathlib import Path
 import typer
 import yaml
 
-from . import __version__, paths, report
+from . import __version__, doctor, paths, report
 from . import catalog as cat
-from .core import clock, runner, scheduler
+from .core import clock, onboarding, runner, scheduler
 from .core import config as cfgmod
 from .core import external as ext
 from .core import state as st
@@ -28,6 +28,11 @@ app = typer.Typer(
 catalog_app = typer.Typer(help="Catalog maintenance (validate, README table, link-check).")
 secret_app = typer.Typer(help="Local credential store (OS keyring). Secrets never leave this machine.")
 settings_app = typer.Typer(help="Apply settings exported from the report.")
+onboard_app = typer.Typer(
+    help="Sign-up queue: pending -> signed_up | failed (reason) | needs_human (steps) | skipped.",
+    no_args_is_help=True,
+)
+app.add_typer(onboard_app, name="onboard")
 app.add_typer(catalog_app, name="catalog")
 app.add_typer(secret_app, name="secret")
 app.add_typer(settings_app, name="settings")
@@ -69,10 +74,14 @@ def init(
     timezone: str | None = typer.Option(
         None, "--timezone", help="Your IANA timezone, e.g. Asia/Tokyo (decides 'today')."
     ),
+    agent: str | None = typer.Option(None, "--agent", help="Your agent: " + " | ".join(doctor.AGENTS)),
+    browser: str | None = typer.Option(
+        None, "--browser", help="playwright (FreeAll's local browser) | agent (your agent's own browser)"
+    ),
     yes: bool = typer.Option(False, "--yes", "-y", help="Non-interactive: use flags/defaults, ask nothing."),
     as_json: bool = typer.Option(False, "--json"),
 ) -> None:
-    """Set up: emails, region, which requirements you accept. Filters the catalog to what you can take."""
+    """Set up: agent + browser, emails, region, timezone, which requirements you accept."""
     cfg = cfgmod.load()
     prof = cfg["profile"]
     interactive = not yes and sys.stdin.isatty()
@@ -83,13 +92,21 @@ def init(
                 "questions": [
                     {"key": "email", "question": "Which email(s) do you sign up with? (kept on this machine only)"},
                     {"key": "region", "question": "Which country are you in? (ISO code, e.g. US, CN, JP)"},
+                    {"key": "timezone", "question": "Which timezone? (IANA name, e.g. Asia/Shanghai)"},
+                    {
+                        "key": "agent",
+                        "question": "Which agent runs FreeAll, and does it use its own browser or FreeAll's Playwright?",
+                        "choices": list(doctor.AGENTS),
+                        "browser_choices": list(doctor.BROWSERS),
+                    },
                     {
                         "key": "accept",
                         "question": "Which can you provide? email, github, google, phone, card, id, desktop-app, application",
                         "default": "email,github,google",
                     },
                 ],
-                "then": "freeall init --yes --email X --region XX --accept email,github,google",
+                "then": "freeall init --yes --email X --region XX --timezone Area/City --accept email,github,google "
+                "--agent claude-code --browser agent",
             },
             True,
         )
@@ -105,6 +122,14 @@ def init(
             "Requirements you accept (" + ",".join(cat.REQUIREMENTS) + ")",
             default=",".join(prof.get("accept") or ["email", "github", "google"]),
         )
+    if agent:
+        if agent not in doctor.AGENTS:
+            raise typer.BadParameter(f"--agent must be one of {', '.join(doctor.AGENTS)}")
+        cfg.setdefault("agent", {})["name"] = agent
+    if browser:
+        if browser not in doctor.BROWSERS:
+            raise typer.BadParameter(f"--browser must be one of {', '.join(doctor.BROWSERS)}")
+        cfg.setdefault("agent", {})["browser"] = browser
     if timezone:
         try:
             cfg["timezone"] = clock.validate_tz(timezone)
@@ -140,19 +165,38 @@ def init(
             "config": str(p),
             "eligible": by_cat,
             "enabled": sorted(chosen),
-            "next": ["freeall claim --all", "freeall schedule"],
+            "agent": cfg.get("agent"),
+            "next": ["freeall onboard next --json", "freeall schedule --propose --json"],
         },
         as_json,
         f"Saved {p}\nEligible: {len(elig)} of {len(offers)} offers "
         + " · ".join(f"{cat.CATEGORY_LABEL[c][0]} {len(v)}" for c, v in by_cat.items())
-        + f"\nEnabled channels: {', '.join(sorted(chosen)) or '-'}\nNext: freeall claim --all, then freeall schedule",
+        + f"\nCheck-in channels (start once you've signed up): {', '.join(sorted(chosen)) or '-'}"
+        + "\nNext: freeall onboard next   (sign up, one offer at a time), then freeall schedule --propose",
     )
+
+
+# ---------------------------------------------------------------- doctor
+@app.command("doctor")
+def doctor_cmd(
+    agent: str | None = typer.Option(None, "--agent", help="Your agent: " + " | ".join(doctor.AGENTS)),
+    browser: str | None = typer.Option(None, "--browser", help="playwright | agent"),
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    """Check the environment and print the exact next steps (start here)."""
+    if agent and agent not in doctor.AGENTS:
+        raise typer.BadParameter(f"--agent must be one of {', '.join(doctor.AGENTS)}")
+    if browser and browser not in doctor.BROWSERS:
+        raise typer.BadParameter(f"--browser must be one of {', '.join(doctor.BROWSERS)}")
+    rep = doctor.run(agent, browser)
+    _out(rep, as_json, doctor.format_text(rep))
 
 
 # ---------------------------------------------------------------- list / show
 @app.command("list")
 def list_cmd(
     category: str | None = typer.Option(None, help="one-time | daily-checkin | evergreen"),
+    group: str | None = typer.Option(None, help="Product group: " + " | ".join(cat.GROUPS)),
     eligible: bool = typer.Option(False, "--eligible", help="Only offers your config makes you eligible for."),
     as_json: bool = typer.Option(False, "--json"),
 ) -> None:
@@ -163,22 +207,12 @@ def list_cmd(
         offers = cat.eligible(offers, prof.get("region"), prof.get("accept", []), prof.get("min_tier", "B"))
     if category:
         offers = [o for o in offers if o.category == category]
-    rows = [
-        {
-            "id": o.id,
-            "name": o.name,
-            "category": o.category,
-            "tier": o.tier,
-            "value": o.value_label(),
-            "requirements": o.requirements,
-            "expires": o.expires,
-            "url": o.data.get("claim_url") or o.url,
-            "what": o.what,
-        }
-        for o in offers
-    ]
+    if group:
+        offers = [o for o in offers if o.group == group]
+    rows = [o.summary() for o in offers]
     text = "\n".join(
-        f"{r['tier']}  {r['id']:<26} {r['value']:<10} {','.join(r['requirements']):<22} {r['what']}" for r in rows
+        f"{r['tier']}  {r['id']:<26} {r['value']:<10} {r['cadence']:<10} {','.join(r['requirements']):<22} {r['what']}"
+        for r in rows
     )
     _out(rows, as_json, text or "(no offers)")
 
@@ -190,7 +224,7 @@ def show(offer_id: str, as_json: bool = typer.Option(False, "--json")) -> None:
     sop = paths.sop_dir() / f"{o.id}.md"
     sop_text = sop.read_text(encoding="utf-8") if sop.exists() else ""
     _out(
-        {**o.data, "sop": sop_text},
+        {**o.data, **o.summary(), "sop": sop_text},
         as_json,
         yaml.safe_dump(o.data, sort_keys=False, allow_unicode=True) + "\n" + sop_text,
     )
@@ -227,11 +261,14 @@ def claim(
     state = st.load()
     if all_:
         prof = cfg["profile"]
-        done = set(state.get("channels", {}))
         targets = [
             o
             for o in cat.eligible(cat.load(), prof.get("region"), prof.get("accept", []), prof.get("min_tier", "B"))
-            if o.id not in done
+            if onboarding.status_of(state, o.id) == "pending"
+            or (
+                onboarding.status_of(state, o.id) == "failed"
+                and onboarding.retry_due(onboarding.record_of(state, o.id))
+            )
         ]
     else:
         if not offers:
@@ -247,13 +284,27 @@ def claim(
         human_steps = sorted(set(o.requirements) & {"phone", "card", "id"})
         if human_steps:
             res["human_steps"] = human_steps
+        if not dry_run:
+            res["signup"] = _claim_to_signup(state, o, res)
         results.append(res)
-        if res["status"] in {"ok", "reminder"} and o.category == "daily-checkin":
+        if res["status"] in {"ok", "already", "reminder"} and o.category == "daily-checkin":
             cfgmod.channel(cfg, o.id)["enabled"] = True
     if not dry_run:
         st.save(state)
         cfgmod.save(cfg)
     raise typer.Exit(_print_results(results, as_json))
+
+
+def _claim_to_signup(state: dict, o: cat.Offer, res: dict) -> str:
+    """Map an adapter claim result onto the sign-up queue."""
+    s = res.get("status")
+    if s in {"ok", "already"}:
+        onboarding.mark(state, o, "signed_up")
+    elif s == "needs_human":
+        onboarding.mark(state, o, "needs_human", reason=res.get("message") or None, steps=res.get("human_steps"))
+    elif s in {"failed", "login_expired"}:
+        onboarding.mark(state, o, "failed", reason=res.get("message") or s)
+    return onboarding.status_of(state, o.id)
 
 
 @app.command()
@@ -470,20 +521,137 @@ def accounts(as_json: bool = typer.Option(False, "--json")) -> None:
     _out(rows, as_json, text or "(nothing tracked yet)")
 
 
+# ---------------------------------------------------------------- onboarding
+def _onboard_queue(cfg: dict, state: dict) -> dict:
+    prof = cfg["profile"]
+    offers = cat.load()
+    elig = {o.id for o in cat.eligible(offers, prof.get("region"), prof.get("accept", []), prof.get("min_tier", "B"))}
+    return onboarding.queue(state, offers, elig)
+
+
+@onboard_app.command("list")
+def onboard_list(
+    status: str | None = typer.Option(None, "--status", help="Only one state: " + " | ".join(onboarding.STATES)),
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    """The sign-up queue with every offer's state."""
+    q = _onboard_queue(cfgmod.load(), st.load())
+    if status:
+        q["items"] = [i for i in q["items"] if i["status"] == status]
+    head = " · ".join(f"{k} {v}" for k, v in q["counts"].items())
+    rows = "\n".join(
+        f"{i['status']:<12} {i['id']:<26} {i['value']:<10} {','.join(i['requirements']):<20} "
+        + (i["reason"] or (", ".join(i["steps"]) if i["steps"] else ""))
+        for i in q["items"]
+    )
+    _out(q, as_json, f"{head}\nnext: {q['next'] or '-'}\n{rows}")
+
+
+@onboard_app.command("next")
+def onboard_next(as_json: bool = typer.Option(False, "--json")) -> None:
+    """The next offer to sign up for: what you get, what it needs, the SOP, and how to report the outcome."""
+    cfg, state = cfgmod.load(), st.load()
+    q = _onboard_queue(cfg, state)
+    if not q["next"]:
+        _out(
+            {"status": "done", "counts": q["counts"], "waiting_on_you": q["waiting_on_you"]},
+            as_json,
+            "Nothing left to sign up for right now."
+            + (f" Waiting on you: {', '.join(q['waiting_on_you'])}" if q["waiting_on_you"] else ""),
+        )
+        return
+    item = next(i for i in q["items"] if i["id"] == q["next"])
+    sop = paths.sop_dir() / f"{item['id']}.md"
+    out = {
+        "status": "next",
+        "offer": item,
+        "sop": sop.read_text(encoding="utf-8") if sop.exists() else None,
+        "human_steps": item["human_steps"],
+        "ask_user": (
+            f"{item['name']} needs your {', '.join(item['human_steps'])}. Do it yourself when the page asks; I'll wait."
+            if item["human_steps"]
+            else None
+        ),
+        "then": [
+            f"freeall onboard mark {item['id']} --status signed_up --account <your email>",
+            f'freeall onboard mark {item["id"]} --status failed --reason "what went wrong"',
+            f"freeall onboard mark {item['id']} --status needs_human --steps phone,card",
+            f"freeall onboard mark {item['id']} --status skipped",
+        ],
+        "counts": q["counts"],
+    }
+    text = (
+        f"Next: {item['name']} ({item['tier']}, {item['value']}) — {item['offer']}\n"
+        f"Needs: {', '.join(item['requirements'])} · {item['region']} · {item['cadence']}\n"
+        f"Go to: {item['url']}\n"
+        + (f"You do: {', '.join(item['human_steps'])}\n" if item["human_steps"] else "")
+        + ("(retry after a failed attempt: " + str(item["reason"]) + ")\n" if item["status"] == "failed" else "")
+        + "Then: freeall onboard mark "
+        + item["id"]
+        + " --status signed_up|failed|needs_human|skipped"
+    )
+    _out(out, as_json, text)
+
+
+@onboard_app.command("mark")
+def onboard_mark(
+    offer_id: str = typer.Argument(..., help="Offer id."),
+    status: str = typer.Option(..., "--status", help=" | ".join(onboarding.STATES)),
+    reason: str | None = typer.Option(None, "--reason", help="Why it failed / what is needed. Never a secret."),
+    steps: str | None = typer.Option(None, "--steps", help="needs_human: comma list, e.g. phone,card,captcha"),
+    account: str | None = typer.Option(None, "--account", help="signed_up: which of YOUR accounts (email/handle)."),
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    """Record how a sign-up went. A failed sign-up is retried later; check-ins wait until it's signed_up."""
+    o = _offer_or_exit(offer_id, as_json)
+    cfg, state = cfgmod.load(), st.load()
+    try:
+        rec = onboarding.mark(state, o, status, reason=reason, steps=_csv(steps) or None, account=account)
+    except ValueError as e:
+        _fail(str(e), as_json)
+    if rec["status"] == "signed_up" and o.category == "daily-checkin":
+        cfgmod.channel(cfg, o.id)["enabled"] = True
+    st.save(state)
+    cfgmod.save(cfg)
+    q = _onboard_queue(cfg, state)
+    rec["queue"] = {"counts": q["counts"], "next": q["next"]}
+    extra = ""
+    if rec["status"] == "failed":
+        extra = (
+            " (gave up after 3 tries; reset with --status pending)"
+            if rec.get("gave_up")
+            else (f" (retry after {rec.get('next_retry')})")
+        )
+    _out(rec, as_json, f"{o.id}: {rec['status']}{extra} · next: {q['next'] or '-'}")
+
+
 # ---------------------------------------------------------------- schedule
 @app.command()
 def schedule(
     time: str | None = typer.Option(None, "--time", help="Daily check-in time HH:MM (local). Default 09:10."),
     channel: list[str] = typer.Option(None, "--channel", help="Per-channel time, e.g. dreamina=14:10 (repeatable)."),
     catch_up: bool = typer.Option(True, "--catch-up/--no-catch-up", help="Hourly catch-up for cooldowns and retries."),
+    max_attempts: int | None = typer.Option(None, "--max-attempts", help="Retries per channel per day (default 3)."),
     kind: str | None = typer.Option(None, help="cron | launchd | schtasks (auto-detected)."),
+    propose: bool = typer.Option(False, "--propose", help="Show the recommended schedule and the question to ask."),
+    agent_managed: bool = typer.Option(
+        False, "--agent-managed", help="Your agent runs its own scheduler: save the time, install nothing."
+    ),
     print_only: bool = typer.Option(False, "--print", help="Show the entry without installing it."),
     uninstall: bool = typer.Option(False, "--uninstall"),
     yes: bool = typer.Option(False, "--yes", "-y", help="Accept the default time without asking."),
     as_json: bool = typer.Option(False, "--json"),
 ) -> None:
-    """Install the daily check-in in cron / launchd / Task Scheduler. Asks you for the time first."""
+    """Propose, then install the daily check-in (cron / launchd / Task Scheduler, or your agent's scheduler)."""
     cfg = cfgmod.load()
+    if propose:
+        prop = scheduler.propose(cfg, st.load())
+        lines = [f"{r['time']}  {r['what']}: {r['command']}" for r in prop["runs"]]
+        if prop["catch_up"]:
+            lines.append("hourly  catch-up: missed runs, cooldown channels, retries")
+        lines.append(f"retries: at most {prop['max_attempts']} per channel per day")
+        _out({"status": "needs_input", **prop}, as_json, "\n".join(lines) + "\n" + prop["question"])
+        raise typer.Exit(EXIT_NEEDS_INPUT)
     if uninstall:
         msg = scheduler.uninstall(kind or cfg["schedule"].get("installed"))
         cfg["schedule"]["installed"] = None
@@ -508,23 +676,35 @@ def schedule(
                 True,
             )
             raise typer.Exit(EXIT_NEEDS_INPUT)
-    cfg["schedule"]["time"] = cfgmod.validate_time(time)
+    try:
+        cfg["schedule"]["time"] = cfgmod.validate_time(time)
+        for spec in channel or []:
+            cid, _, hhmm = spec.partition("=")
+            cfgmod.channel(cfg, cid.strip())["time"] = cfgmod.validate_time(hhmm)
+    except ValueError as e:
+        raise typer.BadParameter(str(e)) from e
     cfg["schedule"]["catch_up"] = catch_up
-    for spec in channel or []:
-        cid, _, hhmm = spec.partition("=")
-        cfgmod.channel(cfg, cid.strip())["time"] = cfgmod.validate_time(hhmm)
+    if max_attempts is not None:
+        cfg["schedule"]["max_attempts"] = max(1, max_attempts)
+    per = {c: v["time"] for c, v in cfg.get("channels", {}).items() if v.get("time")}
+    if agent_managed:
+        cfg["schedule"]["installed"] = "agent"
+        cfgmod.save(cfg)
+        prop = scheduler.propose(cfg, st.load())
+        return _out(
+            {"status": "ok", "kind": "agent", "time": cfg["schedule"]["time"], "runs": prop["runs"]},
+            as_json,
+            "Saved. Create these runs in your agent's scheduler:\n"
+            + "\n".join(f"  {r['time']}  {r['what']}" for r in prop["runs"]),
+        )
     k = kind or scheduler.detect()
     if print_only:
         cfgmod.save(cfg)
-        return _out(
-            {"status": "ok", "kind": k, "entry": scheduler.install(cfg, k, dry_run=True)},
-            as_json,
-            scheduler.install(cfg, k, dry_run=True),
-        )
+        entry = scheduler.install(cfg, k, dry_run=True)
+        return _out({"status": "ok", "kind": k, "entry": entry}, as_json, entry)
     msg = scheduler.install(cfg, k)
     cfg["schedule"]["installed"] = k
     cfgmod.save(cfg)
-    per = {c: v["time"] for c, v in cfg.get("channels", {}).items() if v.get("time")}
     _out(
         {"status": "ok", "kind": k, "time": cfg["schedule"]["time"], "per_channel": per, "message": msg},
         as_json,
@@ -542,6 +722,7 @@ def report_cmd(
     ),
     png: Path | None = typer.Option(None, "--png", help="Also save a full-page PNG (needs Playwright)."),
     lang: str | None = typer.Option(None, "--lang", help="Default language of the page: en | zh (viewer can switch)."),
+    date: str | None = typer.Option(None, "--date", help="Render a past day (YYYY-MM-DD) instead of today."),
     demo: bool = typer.Option(False, "--demo", help="Render with fake demo data."),
     open_: bool = typer.Option(False, "--open", help="Open in the browser."),
     as_json: bool = typer.Option(False, "--json"),
@@ -549,10 +730,14 @@ def report_cmd(
     """Generate today's HTML report (single self-contained file)."""
     if demo:
         cfg, state = report.demo()
-        ctx = report.build_context(cfg, state, now=report.DEMO_NOW)
+        ctx = report.build_context(cfg, state, now=report.DEMO_NOW, generated=report.DEMO_NOW)
     else:
         cfg, state = cfgmod.load(), st.load()
-        ctx = report.build_context(cfg, state)
+        try:
+            when = report.end_of_day(date) if date else None
+        except ValueError as e:
+            raise typer.BadParameter(str(e)) from e
+        ctx = report.build_context(cfg, state, now=when)
     if lang:
         if lang not in {"en", "zh"}:
             raise typer.BadParameter("--lang must be en or zh")
@@ -571,7 +756,10 @@ def report_cmd(
             "status": "ok",
             "path": str(p),
             "png": shot,
+            "date": ctx["today"],
             "summary": ctx["summary"],
+            "needs_you": ctx["needs"],
+            "onboarding": ctx["onboard"]["counts"],
             "todo": {
                 "needs_human": ctx["human"],
                 "use_soon": [{"id": u["id"], "days": u["days"], "expires": u["expires"]} for u in ctx["use_soon"]],

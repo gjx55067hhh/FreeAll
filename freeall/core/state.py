@@ -25,7 +25,7 @@ def load(p: Path | None = None) -> dict[str, Any]:
     p = p or path()
     if p.exists():
         return json.loads(p.read_text(encoding="utf-8"))
-    return {"runs": [], "channels": {}, "todos": []}
+    return {"runs": [], "channels": {}, "todos": [], "signups": {}}
 
 
 def save(state: dict[str, Any], p: Path | None = None) -> None:
@@ -98,8 +98,13 @@ def done_today(
     action: str = "checkin",
     day: dt.date | None = None,
     statuses: frozenset[str] = frozenset({"ok", "already"}),
-) -> bool:
+    count: bool = False,
+) -> Any:
+    """True when the channel has a run with one of `statuses` on `day` (or how many, with count=True)."""
     day = day or now().date()
-    return any(
-        r["channel"] == channel and r["action"] == action and r.get("status") in statuses for r in runs_on(state, day)
+    n = sum(
+        1
+        for r in runs_on(state, day)
+        if r["channel"] == channel and r["action"] == action and r.get("status") in statuses
     )
+    return n if count else n > 0

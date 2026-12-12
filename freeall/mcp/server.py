@@ -1,6 +1,7 @@
 """Minimal MCP server (stdio, JSON-RPC 2.0, newline-delimited) with no SDK dependency.
 
-Tools: list_offers, claim, checkin, plan, record, track, report. Add to an MCP client as:
+Tools: doctor, list_offers, onboard, onboard_mark, claim, schedule_propose, checkin, plan, record, track, report.
+Add to an MCP client as:
     {"command": "freeall-mcp"}        (or: "command": "python", "args": ["-m", "freeall.mcp.server"])
 Human-only steps come back as status "needs_human": the agent must ask its user, never improvise.
 """
@@ -11,16 +12,60 @@ import json
 import sys
 from typing import Any
 
-from .. import __version__, report
+from .. import __version__, doctor, report
 from .. import catalog as cat
 from ..core import config as cfgmod
-from ..core import external, runner
+from ..core import external, onboarding, runner, scheduler
 from ..core import state as st
 from ..core.human import HumanGate
 
 PROTOCOL = "2024-11-05"
 
 TOOLS = [
+    {
+        "name": "doctor",
+        "description": "START HERE. Checks the environment (Python, Playwright, scheduler, config, timezone) and returns "
+        "ordered next steps with exact commands and the questions to ask the user (ask_user).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "agent": {"type": "string", "enum": list(doctor.AGENTS)},
+                "browser": {"type": "string", "enum": list(doctor.BROWSERS)},
+            },
+        },
+    },
+    {
+        "name": "onboard",
+        "description": "The sign-up queue: counts per state (pending, signed_up, failed, needs_human, skipped), every "
+        "eligible offer with what it gives, needs, region and cadence, and `next`: the offer to sign up for now.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"status": {"type": "string", "enum": list(onboarding.STATES)}},
+        },
+    },
+    {
+        "name": "onboard_mark",
+        "description": "Record how a sign-up went. status: signed_up | failed (reason required) | needs_human (steps: "
+        "phone, card, id, captcha, approval...) | skipped | pending (reset). Check-ins only start once signed_up; "
+        "a failed sign-up is retried after 1 day, then 3 days, and gives up after 3 tries.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["offer_id", "status"],
+            "properties": {
+                "offer_id": {"type": "string"},
+                "status": {"type": "string", "enum": list(onboarding.STATES)},
+                "reason": {"type": "string"},
+                "steps": {"type": "array", "items": {"type": "string"}},
+                "account": {"type": "string", "description": "which of the user's accounts (email/handle)"},
+            },
+        },
+    },
+    {
+        "name": "schedule_propose",
+        "description": "The recommended daily schedule (default 09:10 local, catch-up, retry cap, second pass for "
+        "cooldown channels) and the question to ask the user before installing it with `freeall schedule`.",
+        "inputSchema": {"type": "object", "properties": {}},
+    },
     {
         "name": "list_offers",
         "description": "List high-value official free offers in the FreeAll catalog. "
@@ -29,6 +74,7 @@ TOOLS = [
             "type": "object",
             "properties": {
                 "category": {"type": "string", "enum": list(cat.CATEGORIES)},
+                "group": {"type": "string", "enum": list(cat.GROUPS)},
                 "eligible_only": {"type": "boolean", "default": False},
                 "min_tier": {"type": "string", "enum": ["S", "A", "B"]},
             },
@@ -106,8 +152,15 @@ TOOLS = [
     },
     {
         "name": "report",
-        "description": "Generate today's HTML report and return its path plus a summary and to-dos.",
-        "inputSchema": {"type": "object", "properties": {}},
+        "description": "Generate the HTML report (today, or a past `date`) and return its path plus a summary, "
+        "what needs the user, onboarding counts and things to use before they end.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "date": {"type": "string", "description": "YYYY-MM-DD (default today)"},
+                "lang": {"type": "string", "enum": ["en", "zh"]},
+            },
+        },
     },
 ]
 
@@ -119,24 +172,47 @@ def _list_offers(args: dict[str, Any]) -> Any:
         offers = cat.eligible(offers, prof.get("region"), prof.get("accept", []), prof.get("min_tier", "B"))
     if args.get("category"):
         offers = [o for o in offers if o.category == args["category"]]
+    if args.get("group"):
+        offers = [o for o in offers if o.group == args["group"]]
     if args.get("min_tier"):
         offers = [o for o in offers if cat.TIER_ORDER[o.tier] <= cat.TIER_ORDER[args["min_tier"]]]
-    return [
-        {
-            "id": o.id,
-            "name": o.name,
-            "category": o.category,
-            "tier": o.tier,
-            "what": o.what,
-            "offer": o.offer,
-            "value": o.value_label(),
-            "requirements": o.requirements,
-            "expires": o.expires,
-            "url": o.data.get("claim_url") or o.url,
-            "verified": o.verified,
-        }
-        for o in offers
-    ]
+    return [o.summary() for o in offers]
+
+
+def _doctor(args: dict[str, Any]) -> Any:
+    return doctor.run(args.get("agent"), args.get("browser"))
+
+
+def _queue() -> dict[str, Any]:
+    cfg, state = cfgmod.load(), st.load()
+    prof = cfg["profile"]
+    offers = cat.load()
+    elig = {o.id for o in cat.eligible(offers, prof.get("region"), prof.get("accept", []), prof.get("min_tier", "B"))}
+    return onboarding.queue(state, offers, elig)
+
+
+def _onboard(args: dict[str, Any]) -> Any:
+    q = _queue()
+    if args.get("status"):
+        q["items"] = [i for i in q["items"] if i["status"] == args["status"]]
+    return q
+
+
+def _onboard_mark(args: dict[str, Any]) -> Any:
+    o = cat.get(args["offer_id"])
+    cfg, state = cfgmod.load(), st.load()
+    rec = onboarding.mark(
+        state, o, args["status"], reason=args.get("reason"), steps=args.get("steps"), account=args.get("account")
+    )
+    if rec["status"] == "signed_up" and o.category == "daily-checkin":
+        cfgmod.channel(cfg, o.id)["enabled"] = True
+    st.save(state)
+    cfgmod.save(cfg)
+    return rec | {"next": _queue()["next"]}
+
+
+def _schedule_propose(args: dict[str, Any]) -> Any:
+    return scheduler.propose(cfgmod.load(), st.load())
 
 
 def _claim(args: dict[str, Any]) -> Any:
@@ -154,11 +230,16 @@ def _checkin(args: dict[str, Any]) -> Any:
 
 
 def _report(args: dict[str, Any]) -> Any:
-    ctx = report.build_context(cfgmod.load(), st.load())
+    when = report.end_of_day(args["date"]) if args.get("date") else None
+    ctx = report.build_context(cfgmod.load(), st.load(), now=when)
+    if args.get("lang") in {"en", "zh"}:
+        ctx["lang"] = args["lang"]
     p = report.write(ctx)
     return {
         "path": str(p),
         "summary": ctx["summary"],
+        "needs_you": ctx["needs"],
+        "onboarding": ctx["onboard"]["counts"],
         "needs_human": ctx["human"],
         "use_soon": [{"id": u["id"], "days": u["days"]} for u in ctx["use_soon"]],
         "expiring": [{"id": e["id"], "days": e["days"]} for e in ctx["expiring"]],
@@ -191,6 +272,10 @@ def _track(args: dict[str, Any]) -> Any:
 
 
 HANDLERS = {
+    "doctor": _doctor,
+    "onboard": _onboard,
+    "onboard_mark": _onboard_mark,
+    "schedule_propose": _schedule_propose,
     "list_offers": _list_offers,
     "claim": _claim,
     "checkin": _checkin,
