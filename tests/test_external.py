@@ -140,6 +140,7 @@ def test_backfilled_older_result_does_not_overwrite_newer():
     ext.record(state, o, "ok", balance=100, at="2026-12-11T09:00:00+08:00")
     assert state["channels"]["pixai"]["balance"] == 200
     assert [r["balance"] for r in state["runs"]] == [100, 200]
+    assert state["channels"]["pixai"]["as_of"].startswith("2026-12-12")  # as_of follows the newest result
 
 
 def test_local_catalog_overlay(freeall_home):

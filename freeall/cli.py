@@ -721,6 +721,7 @@ def report_cmd(
         None, "--out", help="Output HTML file, or a directory (gets report-<date>.html + latest.html)."
     ),
     png: Path | None = typer.Option(None, "--png", help="Also save a full-page PNG (needs Playwright)."),
+    png_width: int = typer.Option(1440, "--png-width", help="PNG viewport width in CSS px (390 = iPhone)."),
     lang: str | None = typer.Option(None, "--lang", help="Default language of the page: en | zh (viewer can switch)."),
     date: str | None = typer.Option(None, "--date", help="Render a past day (YYYY-MM-DD) instead of today."),
     demo: bool = typer.Option(False, "--demo", help="Render with fake demo data."),
@@ -746,7 +747,7 @@ def report_cmd(
     shot = None
     if png is not None:
         try:
-            shot = str(report.screenshot(p, png))
+            shot = str(report.screenshot(p, png, width=png_width))
         except Exception as e:  # the HTML is still the deliverable
             shot = "error: " + (str(e).strip().splitlines() or ["unknown"])[0]
     if open_:

@@ -509,7 +509,14 @@ def screenshot(html: Path, png: Path, width: int = 1440) -> Path:
     with sync_playwright() as p:
         b = p.chromium.launch()
         try:
-            pg = b.new_page(viewport={"width": width, "height": 900}, device_scale_factor=2, reduced_motion="reduce")
+            mobile = width < 700
+            pg = b.new_page(
+                viewport={"width": width, "height": 844 if mobile else 900},
+                device_scale_factor=2 if mobile else 1.5,
+                is_mobile=mobile,
+                has_touch=mobile,
+                reduced_motion="reduce",
+            )
             pg.goto(html.resolve().as_uri())
             pg.wait_for_timeout(300)
             pg.screenshot(path=str(png), full_page=True)

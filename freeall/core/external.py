@@ -145,9 +145,10 @@ def record(
             timespec="minutes"
         )
     st.record(state, offer.id, action, result, ts=when)
-    if result.get("balance") is not None:
+    latest = not any(r["channel"] == offer.id and clock.to_local(r["ts"]) > when for r in state["runs"])
+    if latest and result.get("balance") is not None:
         state["channels"][offer.id]["as_of"] = when.isoformat(timespec="seconds")
-    if status == "needs_human":
+    if latest and status == "needs_human":
         state["channels"][offer.id]["account_status"] = "needs_user"
     return {"channel": offer.id, "action": action, "ts": when.isoformat(timespec="seconds"), **result}
 
