@@ -1,6 +1,6 @@
 # AGENTS.md: running FreeAll for your user
 
-You are an AI agent (Claude Code, Cursor, Codex, …) and your user has asked you to "run FreeAll".
+You are an AI agent (Claude Code, Cursor, Codex, a hosted browser agent, …) and your user has asked you to "run FreeAll".
 Follow this end to end. Use `--json` on every command and act on its output.
 
 ## 0. Ground rules you must follow
