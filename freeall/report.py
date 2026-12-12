@@ -187,8 +187,8 @@ def build_context(
     todays = {r["id"] for r in today_rows}
     for c in sorted(enabled):
         if c in by_id and by_id[c].category == "daily-checkin" and c not in todays:
-            d = scheduler.is_due(c, by_id[c], cfg, state, now=now, any_time=True)
-            if d.due or d.reason.startswith("login expired"):
+            due = scheduler.is_due(c, by_id[c], cfg, state, now=now, any_time=True)
+            if due.due or due.reason.startswith("login expired"):
                 todays.add(c)
                 today_rows.append(
                     {
@@ -203,8 +203,8 @@ def build_context(
                         "unit": None,
                         "streak": None,
                         "via": None,
-                        "message": _reason(d.reason)[0],
-                        "message_zh": _reason(d.reason)[1],
+                        "message": _reason(due.reason)[0],
+                        "message_zh": _reason(due.reason)[1],
                         "time": "",
                     }
                 )
@@ -385,7 +385,7 @@ def build_context(
             "tier": o.tier,
         }
         for o in elig
-        if o.days_left(today) is not None and 0 <= o.days_left(today) <= 21 and o.id not in claimed
+        if _ends_within(o.days_left(today), 21) and o.id not in claimed
     ]
     expiring.sort(key=lambda x: x["days"])
     fresh_cut = today - dt.timedelta(days=14)
@@ -407,32 +407,32 @@ def build_context(
     ]
 
     # ---- History (last 14 days)
-    days = []
+    days: list[dict[str, Any]] = []
     for k in range(HISTORY_DAYS - 1, -1, -1):
-        d = today - dt.timedelta(days=k)
+        day = today - dt.timedelta(days=k)
         drs: dict[str, dict] = {}
         for r in all_runs:
-            if r["action"] == "checkin" and r.get("status") != "skipped" and local(r["ts"]).date() == d:
+            if r["action"] == "checkin" and r.get("status") != "skipped" and local(r["ts"]).date() == day:
                 drs[r["channel"]] = r
         ok = sum(1 for r in drs.values() if r["status"] in {"ok", "already"})
         bad = sum(1 for r in drs.values() if r["status"] in {"failed", "login_expired"})
         other = len(drs) - ok - bad
         days.append(
             {
-                "date": d.isoformat(),
-                "label": d.strftime("%m-%d"),
-                "dow": d.weekday(),
+                "date": day.isoformat(),
+                "label": day.strftime("%m-%d"),
+                "dow": day.weekday(),
                 "ok": ok,
                 "failed": bad,
                 "other": other,
                 "total": len(drs),
             }
         )
-    peak = max((d["total"] for d in days), default=0) or 1
-    for d in days:
-        d["h_ok"] = round(d["ok"] / peak * 100, 1)
-        d["h_failed"] = round(d["failed"] / peak * 100, 1)
-        d["h_other"] = round(d["other"] / peak * 100, 1)
+    peak = max((row["total"] for row in days), default=0) or 1
+    for row in days:
+        row["h_ok"] = round(row["ok"] / peak * 100, 1)
+        row["h_failed"] = round(row["failed"] / peak * 100, 1)
+        row["h_other"] = round(row["other"] / peak * 100, 1)
     recorded = [d for d in days if d["total"]]
     first_day = today - dt.timedelta(days=HISTORY_DAYS - 1)
     gains: dict[str, float] = defaultdict(float)
@@ -497,6 +497,10 @@ def build_context(
     }
 
 
+def _ends_within(days: int | None, limit: int) -> bool:
+    return days is not None and 0 <= days <= limit
+
+
 def _as_date(v: Any) -> dt.date | None:
     if isinstance(v, dt.date):
         return v
@@ -528,7 +532,7 @@ def write(context: dict[str, Any], out: Path | None = None) -> Path:
     """Write the report. `out` may be a file, or a directory that gets report-<date>.html plus latest.html.
     Default: FREEALL_HOME/reports/."""
     dated = out is None or out.is_dir() or out.suffix == ""
-    if dated:
+    if out is None or dated:
         out = (out or paths.home() / "reports") / f"report-{context['today']}.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     html = render(context)
@@ -729,7 +733,7 @@ def demo(now: dt.datetime | None = None) -> tuple[dict[str, Any], dict[str, Any]
         },
     ]
     day_iso = (now + dt.timedelta(days=10)).date().isoformat()
-    held = {
+    held: dict[str, dict[str, Any]] = {
         "pixai": {"balance": bal["pixai"] + 18000, "unit": "credits", "streak": 14, "last_ok": ts},
         "genspark": {"balance": 300, "unit": "credits", "last_ok": ts, "note": "Daily gift expires 24 h after grant"},
         "pixverse": {"balance": 60, "unit": "credits", "last_ok": ts, "note": "Daily credits expire the same day"},

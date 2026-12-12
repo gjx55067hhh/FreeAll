@@ -23,6 +23,8 @@ jobs:
         run: |
           ruff check .
           ruff format --check .
+      - name: Type check
+        run: mypy freeall
       - name: Validate catalog
         run: freeall catalog validate
       - name: Tests

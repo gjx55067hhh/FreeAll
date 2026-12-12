@@ -45,20 +45,19 @@ def record(
     runs.append({"ts": ts_s, "channel": channel, "action": action, **result})
     if len(runs) > 1 and clock.to_local(runs[-2]["ts"]) > when:  # back-filled: keep runs in time order
         runs.sort(key=lambda r: clock.to_local(r["ts"]))
-    ts = ts_s
     ch = state["channels"].setdefault(channel, {})
     newer = any(r["channel"] == channel and clock.to_local(r["ts"]) > when for r in runs)
     if newer:  # an older result arriving late must not overwrite newer balances or todos
         return
     status = result.get("status")
     if status in {"ok", "already"}:
-        ch["last_ok"] = ts
+        ch["last_ok"] = ts_s
         ch.pop("login_expired", None)
         resolve_todo(state, channel, "login")
         if action == "checkin":
             resolve_todo(state, channel, "human")
     if status == "login_expired":
-        ch["login_expired"] = ts
+        ch["login_expired"] = ts_s
         add_todo(state, channel, "login", f"Session expired: run `freeall login {channel}`")
     if status == "needs_human":
         add_todo(state, channel, "human", result.get("message") or "Needs a human step")
