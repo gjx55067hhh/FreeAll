@@ -128,6 +128,11 @@ def retry_due(rec: dict[str, Any], now: dt.datetime | None = None) -> bool:
     return not nxt or clock.to_local(nxt) <= (now or clock.now())
 
 
+def blocked(state: dict[str, Any], oid: str) -> bool:
+    """The account is marked blocked (`freeall track <id> --account-status blocked`): only the user unblocks it."""
+    return state.get("channels", {}).get(oid, {}).get("account_status") == "blocked"
+
+
 def blocks_checkin(state: dict[str, Any], oid: str) -> str | None:
     """Why a check-in channel can't run yet (None when it can)."""
     s = status_of(state, oid)
@@ -170,7 +175,9 @@ def queue(
                 "next_retry": rec.get("next_retry"),
                 "gave_up": bool(rec.get("gave_up")),
                 "steps": rec.get("steps") or [],
-                "retry_due": retry_due(rec, now),
+                # a failed sign-up whose account you marked blocked waits for your decision: no auto-retry
+                "blocked": blocked(state, o.id),
+                "retry_due": retry_due(rec, now) and not blocked(state, o.id),
                 "updated": rec.get("updated"),
             }
         )

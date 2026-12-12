@@ -105,3 +105,21 @@ def test_onboard_cli_flow():
     assert cfgmod.load()["channels"]["pixai"]["enabled"] is True
     r = runner.invoke(app, ["onboard", "list", "--status", "failed", "--json"])
     assert [i["id"] for i in json.loads(r.output)["items"]] == [oid]
+
+
+def test_blocked_failed_signup_is_not_retried():
+    import datetime as dt
+
+    from freeall import catalog as cat
+    from freeall.core import clock, onboarding
+
+    state: dict = {"runs": [], "channels": {}, "todos": [], "signups": {}}
+    o = cat.get("oracle-always-free")
+    t0 = clock.now() - dt.timedelta(days=5)
+    onboarding.mark(state, o, "failed", reason="card declined", now=t0)
+    q = onboarding.queue(state, cat.load(), {o.id})
+    assert q["next"] == o.id or any(i["id"] == o.id and i["retry_due"] for i in q["items"])
+    state["channels"][o.id] = {"account_status": "blocked"}
+    q = onboarding.queue(state, cat.load(), {o.id})
+    row = next(i for i in q["items"] if i["id"] == o.id)
+    assert row["blocked"] and not row["retry_due"] and q["next"] != o.id

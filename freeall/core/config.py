@@ -86,6 +86,21 @@ def _check_shape(cfg: dict[str, Any], p: Path) -> None:
             ) from e
 
 
+def _hhmm(v: Any) -> Any:
+    """YAML 1.1 reads an unquoted 10:30 as the base-60 integer 630; turn it back into "10:30"."""
+    if isinstance(v, int) and not isinstance(v, bool) and 0 <= v < 24 * 60:
+        return f"{v // 60:02d}:{v % 60:02d}"
+    return v
+
+
+def _fix_times(cfg: dict[str, Any]) -> None:
+    if isinstance(cfg.get("schedule"), dict):
+        cfg["schedule"]["time"] = _hhmm(cfg["schedule"].get("time"))
+    for ch in (cfg.get("channels") or {}).values() if isinstance(cfg.get("channels"), dict) else []:
+        if isinstance(ch, dict) and "time" in ch:
+            ch["time"] = _hhmm(ch["time"])
+
+
 def load() -> dict[str, Any]:
     p = path()
     data: Any = {}
@@ -102,6 +117,7 @@ def load() -> dict[str, Any]:
     if not isinstance(data, dict):
         raise ConfigError(f"{p} must be a YAML mapping, got {type(data).__name__}", _FIX)
     cfg = _merge(DEFAULTS, data)
+    _fix_times(cfg)
     _check_shape(cfg, p)
     if not cfg["serve"].get("token"):
         cfg["serve"]["token"] = secrets.token_urlsafe(24)

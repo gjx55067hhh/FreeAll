@@ -40,6 +40,20 @@ ACCOUNT_LABEL = {
 
 
 PENDING_LABEL = ("Not yet", "未完成")
+MISSED_LABEL = ("Missed", "漏签")
+#: check-in reset descriptions from the catalog, in Chinese
+RESET_ZH = {"24h rolling": "24 小时滚动", "1st of month": "每月 1 日", "00:00 UTC": "UTC 0 点"}
+#: human steps (sign-up `steps`) in both languages, beyond the requirement labels
+STEP_LABEL = {
+    "phone": ("phone", "手机验证"),
+    "card": ("card", "绑卡"),
+    "id": ("ID check", "实名认证"),
+    "captcha": ("captcha", "验证码"),
+    "oauth": ("OAuth approval", "授权确认"),
+    "login": ("sign-in", "登录"),
+    "email-code": ("email code", "邮箱验证码"),
+    "approval": ("approval", "确认"),
+}
 SIGNUP_LABEL = {
     "pending": ("Pending", "待注册"),
     "signed_up": ("Signed up", "已注册"),
@@ -160,11 +174,12 @@ def build_context(
         if r["action"] == "checkin" and r.get("status") != "skipped":
             latest[r["channel"]] = r
     today_rows: list[dict[str, Any]] = []
-    gained: dict[str, float] = defaultdict(float)
+    gains_today: dict[str, float] = defaultdict(float)
+    for r in runs:  # every gain recorded today counts (a second claim the same day adds to the first)
+        if r["action"] == "checkin" and r.get("gained"):
+            gains_today[r["channel"]] += float(r["gained"])
     for cid, r in latest.items():
         o = by_id[cid]
-        if r.get("gained"):
-            gained[r.get("unit") or "credits"] += r["gained"]
         today_rows.append(
             {
                 "id": cid,
@@ -185,6 +200,7 @@ def build_context(
     # a channel counts toward today's total if it ran today or is still due today (a monthly claim already
     # taken this month, or a cooldown that opens tomorrow, is not part of today's work)
     todays = {r["id"] for r in today_rows}
+    is_past = today < (generated or clock.now()).date()
     for c in sorted(enabled):
         if c in by_id and by_id[c].category == "daily-checkin" and c not in todays:
             due = scheduler.is_due(c, by_id[c], cfg, state, now=now, any_time=True)
@@ -196,8 +212,8 @@ def build_context(
                         "name": by_id[c].name,
                         "group": by_id[c].group,
                         "url": state.get("channels", {}).get(c, {}).get("where") or by_id[c].url,
-                        "status": "pending",
-                        "label": PENDING_LABEL,
+                        "status": "missed" if is_past else "pending",
+                        "label": MISSED_LABEL if is_past else PENDING_LABEL,
                         "gained": None,
                         "balance": None,
                         "unit": None,
@@ -208,7 +224,16 @@ def build_context(
                         "time": "",
                     }
                 )
-    order = {"failed": 0, "login_expired": 1, "needs_human": 2, "reminder": 3, "pending": 4, "ok": 5, "already": 6}
+    order = {
+        "failed": 0,
+        "login_expired": 1,
+        "needs_human": 2,
+        "reminder": 3,
+        "missed": 4,
+        "pending": 4,
+        "ok": 5,
+        "already": 6,
+    }
     today_rows.sort(key=lambda x: (order.get(x["status"], 9), x["name"]))
     streaks = [(r.get("streak") or 0, r["name"]) for r in today_rows]
     best = max(streaks, default=(0, None))
@@ -216,9 +241,10 @@ def build_context(
         "ok": sum(1 for r in today_rows if r["status"] in {"ok", "already"}),
         "total": len(todays),
         "pending": sorted(r["name"] for r in today_rows if r["status"] == "pending"),
+        "missed": sorted(r["name"] for r in today_rows if r["status"] == "missed"),
         "failed": sum(1 for r in today_rows if r["status"] in {"failed", "login_expired"}),
         "human": sum(1 for r in today_rows if r["status"] in {"needs_human", "reminder"}),
-        "gained": dict(gained),
+        **_gains(gains_today, latest, by_id),
         "best_streak": best[0],
         "best_streak_name": best[1] if best[0] else None,
     }
@@ -360,9 +386,18 @@ def build_context(
         kind = {"login": "login_expired", "signup": "needs_human"}.get(t["kind"], "needs_human")
         if (t["channel"], "login_expired") in seen or (t["channel"], "needs_human") in seen:
             continue
-        need(t["channel"], kind, t["text"])
+        need(t["channel"], kind, *_todo_text(t["text"], t["channel"]))
     for i in onboard["waiting"]:
-        need(i["id"], "needs_human", i.get("reason") or "Finish signing up: " + ", ".join(i["steps"]))
+        steps = i["steps"] or ["approval"]
+        if i.get("reason"):
+            need(i["id"], "needs_human", i["reason"])
+        else:
+            need(
+                i["id"],
+                "needs_human",
+                "Finish signing up: " + ", ".join(STEP_LABEL.get(x, (x, x))[0] for x in steps),
+                "完成注册：" + "、".join(STEP_LABEL.get(x, (x, x))[1] for x in steps),
+            )
     for a in use_soon:
         if a["days"] <= 1:
             need(a["id"], "use_soon", f"Ends {a['expires']}: use it first", f"{a['expires']} 到期，抓紧用掉")
@@ -417,6 +452,8 @@ def build_context(
         ok = sum(1 for r in drs.values() if r["status"] in {"ok", "already"})
         bad = sum(1 for r in drs.values() if r["status"] in {"failed", "login_expired"})
         other = len(drs) - ok - bad
+        if day == today:  # same reading as the hero: everything due today, still-open channels included
+            other += summary["total"] - len(drs) if summary["total"] > len(drs) else 0
         days.append(
             {
                 "date": day.isoformat(),
@@ -425,7 +462,7 @@ def build_context(
                 "ok": ok,
                 "failed": bad,
                 "other": other,
-                "total": len(drs),
+                "total": ok + bad + other,
             }
         )
     peak = max((row["total"] for row in days), default=0) or 1
@@ -436,17 +473,25 @@ def build_context(
     recorded = [d for d in days if d["total"]]
     first_day = today - dt.timedelta(days=HISTORY_DAYS - 1)
     gains: dict[str, float] = defaultdict(float)
+    last_run: dict[str, dict] = {}
     for r in all_runs:
         if r["action"] == "checkin" and r.get("gained") and local(r["ts"]).date() >= first_day:
-            gains[r.get("unit") or "credits"] += float(r["gained"])
+            gains[r["channel"]] += float(r["gained"])
+            last_run[r["channel"]] = r
+    g14 = _gains(gains, last_run, by_id)
+    first_idx = next((k for k, d in enumerate(days) if d["total"]), None)
     history = {
         "days": days,
+        "shown": days[first_idx:] if first_idx is not None else [],  # the chart starts at the first record
         "recorded": len(recorded),
         "ok": sum(d["ok"] for d in days),
         "failed": sum(d["failed"] for d in days),
+        "expected": sum(d["total"] for d in days),
         "rate": round(100 * sum(d["ok"] for d in days) / max(1, sum(d["total"] for d in days))),
         "first": recorded[0]["date"] if recorded else None,
-        "gained": dict(sorted(gains.items(), key=lambda kv: -kv[1])),
+        "gained": g14["gained"],
+        "gained_usd": g14["gained_usd"],
+        "gained_usd_complete": g14["gained_usd_complete"],
     }
 
     # ---- Settings
@@ -466,6 +511,9 @@ def build_context(
                 "cadence": o.data.get("checkin", {}).get("cadence"),
                 "cooldown": o.data.get("checkin", {}).get("cooldown_hours"),
                 "reset": o.data.get("checkin", {}).get("reset", ""),
+                "reset_zh": RESET_ZH.get(
+                    o.data.get("checkin", {}).get("reset", ""), o.data.get("checkin", {}).get("reset", "")
+                ),
             }
         )
 
@@ -474,7 +522,7 @@ def build_context(
         "generated": (generated or clock.now()).strftime("%Y-%m-%d %H:%M"),
         "today": today.isoformat(),
         "weekday": today.weekday(),
-        "is_past": today < (generated or clock.now()).date(),
+        "is_past": is_past,
         "summary": summary,
         "today_rows": today_rows,
         "assets": assets,
@@ -495,6 +543,46 @@ def build_context(
         "lang": None,  # default page language (en / zh); None = follow the browser
         "serve": None,  # filled by `freeall serve`: {"token": ..., "endpoint": ...}
     }
+
+
+def _gains(amounts: dict[str, float], runs: dict[str, dict], by_id: dict[str, cat.Offer]) -> dict[str, Any]:
+    """Gains per channel, never summed across channels (different sites' credits are different currencies).
+    A USD equivalent is given per channel when the catalog states what one unit is worth, and as a total
+    only over those channels (`gained_usd_complete` says whether every channel had a value)."""
+    rows: list[dict[str, Any]] = []
+    for cid, amount in amounts.items():
+        if not amount:
+            continue
+        unit = (runs.get(cid) or {}).get("unit") or "credits"
+        per = cat.usd_per_unit(by_id.get(cid), unit)
+        rows.append(
+            {
+                "id": cid,
+                "name": by_id[cid].name if cid in by_id else cid,
+                "amount": amount,
+                "unit": unit,
+                "usd": round(amount * per, 2) if per is not None else None,
+            }
+        )
+    rows.sort(key=lambda r: (-(r["usd"] or 0), -r["amount"], r["name"]))
+    priced: list[float] = [float(r["usd"]) for r in rows if r["usd"] is not None]
+    return {
+        "gained": rows,
+        "gained_usd": round(sum(priced), 2) if priced else None,
+        "gained_usd_complete": bool(rows) and len(priced) == len(rows),
+    }
+
+
+def _todo_text(text: str, cid: str) -> tuple[str, str]:
+    """English + Chinese for to-do texts FreeAll itself writes; anything else is the user's own words."""
+    if text.startswith("Session expired"):
+        return text, f"登录已失效：运行 `freeall login {cid}` 重新登录"
+    if text.startswith("Finish signing up: "):
+        steps = [x.strip() for x in text.split(":", 1)[1].split(",") if x.strip()]
+        return text, "完成注册：" + "、".join(STEP_LABEL.get(x, (x, x))[1] for x in steps)
+    if text == "Needs a human step":
+        return text, "需要你本人操作一步"
+    return text, text
 
 
 def _ends_within(days: int | None, limit: int) -> bool:

@@ -7,7 +7,9 @@ from freeall import report
 def test_demo_report_renders_all_sections(tmp_path):
     cfg, state = report.demo()
     ctx = report.build_context(cfg, state, now=report.DEMO_NOW)
-    assert ctx["summary"]["gained"]["credits"] == 18100
+    gained = {g["id"]: g for g in ctx["summary"]["gained"]}
+    assert gained["pixai"]["amount"] == 18000 and gained["genspark"]["amount"] == 100  # per channel, never summed
+    assert ctx["summary"]["gained_usd"] == round(gained["pixai"]["usd"] + gained["genspark"]["usd"], 2)
     assert ctx["summary"]["failed"] == 1  # kling login expired
     assert any(h["kind"] == "login" for h in ctx["human"])
     assert any(e["id"] == "muse-ember-free-week" for e in ctx["expiring"])
@@ -62,7 +64,7 @@ def test_demo_report_has_every_section_filled():
     assert not ctx["is_past"] and ctx["generated"] == "2026-12-12 09:12"
     html = report.render(ctx)
     assert "Verification email never arrived" in html  # failed sign-up reason is shown
-    assert html.count('class="card h"') == len(ctx["assets"])
+    assert html.count('<details class="h') == len(ctx["assets"])
 
 
 def test_past_day_report_only_counts_what_had_happened(monkeypatch):

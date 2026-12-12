@@ -380,6 +380,7 @@ def claim(
             or (
                 onboarding.status_of(state, o.id) == "failed"
                 and onboarding.retry_due(onboarding.record_of(state, o.id))
+                and not onboarding.blocked(state, o.id)
             )
         ]
     else:
