@@ -1,6 +1,6 @@
 """Minimal MCP server (stdio, JSON-RPC 2.0, newline-delimited) with no SDK dependency.
 
-Tools: list_offers, claim, checkin, report. Add to an MCP client as:
+Tools: list_offers, claim, checkin, plan, record, track, report. Add to an MCP client as:
     {"command": "freeall-mcp"}        (or: "command": "python", "args": ["-m", "freeall.mcp.server"])
 Human-only steps come back as status "needs_human": the agent must ask its user, never improvise.
 """
@@ -14,7 +14,7 @@ from typing import Any
 from .. import __version__, report
 from .. import catalog as cat
 from ..core import config as cfgmod
-from ..core import runner
+from ..core import external, runner
 from ..core import state as st
 from ..core.human import HumanGate
 
@@ -49,6 +49,58 @@ TOOLS = [
             "properties": {
                 "channels": {"type": "array", "items": {"type": "string"}},
                 "due_only": {"type": "boolean", "default": True},
+            },
+        },
+    },
+    {
+        "name": "plan",
+        "description": "Today's check-in work list for an agent that does check-ins with its own browser: each "
+        "enabled channel, whether it is due, the URL, the account to use and how to claim. Then call record.",
+        "inputSchema": {"type": "object", "properties": {"respect_time": {"type": "boolean", "default": False}}},
+    },
+    {
+        "name": "record",
+        "description": "Record the outcome of a check-in / claim / balance read the agent or user did itself. "
+        "status: ok, already, failed, needs_user, login_expired, reminder. Never pass secret values.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["offer_id", "status"],
+            "properties": {
+                "offer_id": {"type": "string"},
+                "status": {"type": "string"},
+                "action": {"type": "string", "enum": ["checkin", "claim", "balance"], "default": "checkin"},
+                "gained": {"type": "number"},
+                "balance": {"type": "number"},
+                "unit": {"type": "string"},
+                "streak": {"type": "integer"},
+                "next_eligible": {"type": "string", "description": "ISO time the next claim opens"},
+                "expires": {"type": "string"},
+                "note": {"type": "string"},
+                "at": {"type": "string", "description": "ISO time it happened (default now)"},
+                "via": {"type": "string", "enum": ["agent", "human", "adapter"], "default": "agent"},
+            },
+        },
+    },
+    {
+        "name": "track",
+        "description": "Keep the facts about an offer the user holds: account, where to use it, account_status "
+        "(active, pending, needs_user, blocked, expired, closed), expiry, balance, note. "
+        "credential_ref is a password-manager reference, never the secret.",
+        "inputSchema": {
+            "type": "object",
+            "required": ["offer_id"],
+            "properties": {
+                "offer_id": {"type": "string"},
+                "account": {"type": "string"},
+                "where": {"type": "string"},
+                "credential_ref": {"type": "string"},
+                "account_status": {"type": "string"},
+                "claimed": {"type": "string"},
+                "expires": {"type": "string"},
+                "balance": {"type": "number"},
+                "unit": {"type": "string"},
+                "note": {"type": "string"},
+                "enabled": {"type": "boolean"},
             },
         },
     },
@@ -108,12 +160,45 @@ def _report(args: dict[str, Any]) -> Any:
         "path": str(p),
         "summary": ctx["summary"],
         "needs_human": ctx["human"],
+        "use_soon": [{"id": u["id"], "days": u["days"]} for u in ctx["use_soon"]],
         "expiring": [{"id": e["id"], "days": e["days"]} for e in ctx["expiring"]],
         "new": [n["id"] for n in ctx["new"]],
     }
 
 
-HANDLERS = {"list_offers": _list_offers, "claim": _claim, "checkin": _checkin, "report": _report}
+def _plan(args: dict[str, Any]) -> Any:
+    return external.plan(cfgmod.load(), st.load(), any_time=not args.get("respect_time", False))
+
+
+def _record(args: dict[str, Any]) -> Any:
+    args = dict(args)
+    o = cat.get(args.pop("offer_id"))
+    state = st.load()
+    res = external.record(state, o, **args)
+    st.save(state)
+    return res
+
+
+def _track(args: dict[str, Any]) -> Any:
+    args = dict(args)
+    o = cat.get(args.pop("offer_id"))
+    enable = args.pop("enabled", None)
+    cfg, state = cfgmod.load(), st.load()
+    res = external.track(state, cfg, o, enable=enable, **args)
+    st.save(state)
+    cfgmod.save(cfg)
+    return res
+
+
+HANDLERS = {
+    "list_offers": _list_offers,
+    "claim": _claim,
+    "checkin": _checkin,
+    "plan": _plan,
+    "record": _record,
+    "track": _track,
+    "report": _report,
+}
 
 
 def handle(msg: dict[str, Any]) -> dict[str, Any] | None:

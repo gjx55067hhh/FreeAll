@@ -8,7 +8,25 @@ def test_initialize_and_list_tools():
     assert r["result"]["serverInfo"]["name"] == "freeall"
     assert handle({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None
     names = {t["name"] for t in handle({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})["result"]["tools"]}
-    assert names == {"list_offers", "claim", "checkin", "report"}
+    assert names == {"list_offers", "claim", "checkin", "plan", "record", "track", "report"}
+
+
+def _call(name, args, mid=10):
+    r = handle({"jsonrpc": "2.0", "id": mid, "method": "tools/call", "params": {"name": name, "arguments": args}})
+    return r["result"]
+
+
+def test_track_record_plan_tools():
+    res = _call("track", {"offer_id": "pixai", "account": "demo@example.com"})
+    assert not res.get("isError"), res
+    plan = json.loads(_call("plan", {})["content"][0]["text"])
+    assert "pixai" in plan["due"]
+    res = _call("record", {"offer_id": "pixai", "status": "ok", "gained": 10000, "balance": 20000})
+    assert json.loads(res["content"][0]["text"])["status"] == "ok"
+    plan = json.loads(_call("plan", {})["content"][0]["text"])
+    assert "pixai" not in plan["due"]
+    bad = _call("record", {"offer_id": "pixai", "status": "ok", "note": "key " + "sk-" + "d" * 24})
+    assert bad.get("isError")
 
 
 def test_list_offers_tool():

@@ -13,8 +13,9 @@ import yaml
 
 from . import __version__, paths, report
 from . import catalog as cat
+from .core import clock, runner, scheduler
 from .core import config as cfgmod
-from .core import runner, scheduler
+from .core import external as ext
 from .core import state as st
 from .core.human import HumanGate
 
@@ -65,6 +66,9 @@ def init(
     accept: str | None = typer.Option(None, help="Requirements you accept, comma list: " + ",".join(cat.REQUIREMENTS)),
     min_tier: str = typer.Option("B", help="Lowest tier to include: S, A or B."),
     enable: str | None = typer.Option(None, help="Channels to enable: comma list, 'checkins' (default) or 'all'."),
+    timezone: str | None = typer.Option(
+        None, "--timezone", help="Your IANA timezone, e.g. Asia/Tokyo (decides 'today')."
+    ),
     yes: bool = typer.Option(False, "--yes", "-y", help="Non-interactive: use flags/defaults, ask nothing."),
     as_json: bool = typer.Option(False, "--json"),
 ) -> None:
@@ -101,6 +105,11 @@ def init(
             "Requirements you accept (" + ",".join(cat.REQUIREMENTS) + ")",
             default=",".join(prof.get("accept") or ["email", "github", "google"]),
         )
+    if timezone:
+        try:
+            cfg["timezone"] = clock.validate_tz(timezone)
+        except ValueError as e:
+            raise typer.BadParameter(str(e)) from e
     if email:
         prof["emails"] = list(email)
     if region:
@@ -283,6 +292,184 @@ def balance(channels: list[str] = typer.Argument(None), as_json: bool = typer.Op
     raise typer.Exit(_print_results(results, as_json))
 
 
+# ---------------------------------------------------------------- external agents: plan / record / track / import
+def _offer_or_exit(offer_id: str, as_json: bool) -> cat.Offer:
+    try:
+        return cat.get(offer_id)
+    except KeyError as e:
+        _out({"status": "error", "message": str(e.args[0])}, True) if as_json else typer.echo(str(e.args[0]), err=True)
+        raise typer.Exit(1) from e
+
+
+def _fail(msg: str, as_json: bool) -> None:
+    if as_json:
+        _out({"status": "error", "message": msg}, True)
+    else:
+        typer.echo(msg, err=True)
+    raise typer.Exit(1)
+
+
+@app.command()
+def plan(
+    respect_time: bool = typer.Option(False, "--respect-time", help="Only channels whose scheduled time has passed."),
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    """Today's check-in work list for an agent that does the check-ins itself (see `freeall record`)."""
+    out = ext.plan(cfgmod.load(), st.load(), any_time=not respect_time)
+    text = "\n".join(
+        f"{'DUE ' if c['due'] else '    '}{c['id']:<14} {c['reason']:<34} {c['account'] or '-':<24} {c['url']}"
+        for c in out["channels"]
+    )
+    _out(out, as_json, text or "(no check-in channels enabled; run `freeall track <id>` or `freeall init`)")
+
+
+@app.command()
+def record(
+    offer_id: str = typer.Argument(..., help="Offer id from the catalog (or your local catalog)."),
+    status: str = typer.Option(..., "--status", help="ok | already | failed | needs_user | login_expired | reminder"),
+    action: str = typer.Option("checkin", "--action", help="checkin | claim | balance"),
+    gained: str | None = typer.Option(None, "--gained", help="Amount gained by this action."),
+    balance: str | None = typer.Option(None, "--balance", help="Balance after the action."),
+    unit: str | None = typer.Option(None, "--unit", help="credits, USD, tokens/day ..."),
+    streak: int | None = typer.Option(None, "--streak"),
+    next_eligible: str | None = typer.Option(None, "--next-eligible", help="ISO time the next claim opens."),
+    expires: str | None = typer.Option(None, "--expires", help="When the balance or offer expires (YYYY-MM-DD)."),
+    note: str | None = typer.Option(None, "--note", help="What happened, in a sentence. Never a secret."),
+    at: str | None = typer.Option(None, "--at", help="ISO time it happened (default: now)."),
+    via: str = typer.Option("agent", "--via", help="Who did it: agent | human | adapter."),
+    report_after: bool = typer.Option(False, "--report/--no-report", help="Regenerate today's report afterwards."),
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    """Record a claim / check-in / balance that an agent or the user did outside FreeAll's own browser."""
+    o = _offer_or_exit(offer_id, as_json)
+    state = st.load()
+    try:
+        res = ext.record(
+            state,
+            o,
+            status,
+            action=action,
+            gained=gained,
+            balance=balance,
+            unit=unit,
+            streak=streak,
+            next_eligible=next_eligible,
+            expires=expires,
+            note=note,
+            at=at,
+            via=via,
+        )
+    except ValueError as e:
+        _fail(str(e), as_json)
+    st.save(state)
+    if report_after:
+        report.write(report.build_context(cfgmod.load(), state))
+    _out(res, as_json, f"recorded {res['channel']} {res['action']}: {res['status']}")
+
+
+@app.command()
+def track(
+    offer_id: str = typer.Argument(..., help="Offer id from the catalog (or your local catalog)."),
+    account: str | None = typer.Option(None, "--account", help="Which of YOUR accounts holds it (email/handle)."),
+    where: str | None = typer.Option(None, "--where", help="URL where you use it (console, dashboard)."),
+    credential_ref: str | None = typer.Option(
+        None, "--credential-ref", help="Password-manager item id/name. Never the secret."
+    ),
+    account_status: str | None = typer.Option(
+        None, "--account-status", help="active | pending | needs_user | blocked | expired | closed"
+    ),
+    claimed: str | None = typer.Option(None, "--claimed", help="Date you claimed it (YYYY-MM-DD)."),
+    expires: str | None = typer.Option(None, "--expires", help="When it runs out (YYYY-MM-DD) or a short phrase."),
+    balance: str | None = typer.Option(None, "--balance"),
+    unit: str | None = typer.Option(None, "--unit"),
+    note: str | None = typer.Option(None, "--note", help="What it is for / what is left to do. Never a secret."),
+    enable: bool | None = typer.Option(
+        None, "--enable/--disable", help="Include in daily check-ins (default: on for check-in offers)."
+    ),
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    """Keep the facts about an offer you hold: account, where to use it, status, expiry, balance."""
+    o = _offer_or_exit(offer_id, as_json)
+    cfg, state = cfgmod.load(), st.load()
+    try:
+        res = ext.track(
+            state,
+            cfg,
+            o,
+            enable=enable,
+            account=account,
+            where=where,
+            credential_ref=credential_ref,
+            account_status=account_status,
+            claimed=claimed,
+            expires=expires,
+            balance=balance,
+            unit=unit,
+            note=note,
+        )
+    except ValueError as e:
+        _fail(str(e), as_json)
+    st.save(state)
+    cfgmod.save(cfg)
+    _out(res, as_json, f"tracking {o.id}: {res.get('account_status')}")
+
+
+@app.command("import")
+def import_cmd(
+    source: str = typer.Argument("-", help="JSON file with {accounts: [...], results: [...]}, or - for stdin."),
+    report_after: bool = typer.Option(True, "--report/--no-report", help="Regenerate today's report afterwards."),
+    as_json: bool = typer.Option(False, "--json"),
+) -> None:
+    """Apply many `track` and `record` rows at once (all-or-nothing)."""
+    raw = sys.stdin.read() if source == "-" else Path(source).read_text(encoding="utf-8")
+    cfg, state = cfgmod.load(), st.load()
+    try:
+        res = ext.import_payload(state, cfg, json.loads(raw))
+    except (ValueError, TypeError) as e:
+        _fail(str(e), as_json)
+    st.save(state)
+    cfgmod.save(cfg)
+    if report_after:
+        report.write(report.build_context(cfg, state))
+    _out(
+        {"status": "ok", "tracked": res["tracked"], "recorded": len(res["recorded"])},
+        as_json,
+        f"tracked {len(res['tracked'])}, recorded {len(res['recorded'])}",
+    )
+
+
+@app.command()
+def accounts(as_json: bool = typer.Option(False, "--json")) -> None:
+    """Everything you hold, one row per offer: account, status, balance, expiry, where to use it."""
+    offers = {o.id: o for o in cat.load()}
+    state = st.load()
+    rows = []
+    for cid, ch in sorted(state.get("channels", {}).items()):
+        o = offers.get(cid)
+        rows.append(
+            {
+                "id": cid,
+                "name": o.name if o else cid,
+                "category": o.category if o else None,
+                "account": ch.get("account"),
+                "account_status": ch.get("account_status"),
+                "balance": ch.get("balance"),
+                "unit": ch.get("unit"),
+                "as_of": ch.get("as_of"),
+                "expires": ch.get("expires") or (o.expires if o else None),
+                "where": ch.get("where") or (o.url if o else None),
+                "last_ok": ch.get("last_ok"),
+                "note": ch.get("note"),
+            }
+        )
+    text = "\n".join(
+        f"{r['id']:<26} {r['account_status'] or '-':<10} {r['account'] or '-':<24} "
+        f"{'' if r['balance'] is None else r['balance']} {r['unit'] or ''}"
+        for r in rows
+    )
+    _out(rows, as_json, text or "(nothing tracked yet)")
+
+
 # ---------------------------------------------------------------- schedule
 @app.command()
 def schedule(
@@ -350,7 +537,10 @@ def schedule(
 # ---------------------------------------------------------------- report / serve / settings
 @app.command("report")
 def report_cmd(
-    out: Path | None = typer.Option(None, "--out", help="Output HTML path."),
+    out: Path | None = typer.Option(
+        None, "--out", help="Output HTML file, or a directory (gets report-<date>.html + latest.html)."
+    ),
+    png: Path | None = typer.Option(None, "--png", help="Also save a full-page PNG (needs Playwright)."),
     demo: bool = typer.Option(False, "--demo", help="Render with fake demo data."),
     open_: bool = typer.Option(False, "--open", help="Open in the browser."),
     as_json: bool = typer.Option(False, "--json"),
@@ -363,14 +553,26 @@ def report_cmd(
         cfg, state = cfgmod.load(), st.load()
         ctx = report.build_context(cfg, state)
     p = report.write(ctx, out)
+    shot = None
+    if png is not None:
+        try:
+            shot = str(report.screenshot(p, png))
+        except Exception as e:  # the HTML is still the deliverable
+            shot = "error: " + (str(e).strip().splitlines() or ["unknown"])[0]
     if open_:
         webbrowser.open(p.resolve().as_uri())
     _out(
         {
             "status": "ok",
             "path": str(p),
+            "png": shot,
             "summary": ctx["summary"],
-            "todo": {"needs_human": ctx["human"], "expiring": ctx["expiring"], "new": [n["id"] for n in ctx["new"]]},
+            "todo": {
+                "needs_human": ctx["human"],
+                "use_soon": [{"id": u["id"], "days": u["days"], "expires": u["expires"]} for u in ctx["use_soon"]],
+                "expiring": ctx["expiring"],
+                "new": [n["id"] for n in ctx["new"]],
+            },
         },
         as_json,
         str(p),
@@ -435,14 +637,14 @@ def catalog_validate() -> None:
     rep = cat.validate()
     for e in rep.errors:
         typer.echo(e, err=True)
-    n = len(cat.load())
+    n = len(cat.load(local=False))
     typer.echo(f"{n} offers, {len(rep.errors)} errors")
     raise typer.Exit(0 if rep.ok else 1)
 
 
 @catalog_app.command("readme")
 def catalog_readme(root: Path = typer.Option(Path("."), help="Repo root containing README.md / README.zh.md.")) -> None:
-    offers = cat.load()
+    offers = cat.load(local=False)
     changed = []
     for name, lang in (("README.md", "en"), ("README.zh.md", "zh")):
         if cat.inject_table(root / name, cat.readme_table(offers, lang)):
