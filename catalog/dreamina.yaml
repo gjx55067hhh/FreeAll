@@ -11,6 +11,11 @@ offer_zh: 每日免费积分（美区约 120，各地区不同），距上次领
 value_usd:
   monthly: 8
   estimate: true
+unit_value:
+  unit: credits
+  usd: 0.00222
+  estimate: true
+  basis: value_usd.monthly ($8) / (about 120 credits a day x 30)
 requirements:
 - email
 regions:

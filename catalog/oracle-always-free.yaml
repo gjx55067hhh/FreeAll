@@ -4,6 +4,7 @@ vendor: Oracle
 category: evergreen
 group: cloud
 tier: S
+tier_basis: "Category-defining: the largest always-free cloud server (Arm VM up to 4 cores and 24 GB RAM)."
 what: Lifetime free cloud VMs, storage and databases
 what_zh: 永久免费云主机
 offer: Ampere A1 ARM 2 OCPU + 12 GB, 2 AMD micro VMs, 200 GB block, 20 GB object storage, 10 TB/mo egress, 2 Autonomous DBs

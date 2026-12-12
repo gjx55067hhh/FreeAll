@@ -7,8 +7,7 @@
 Signup credits, daily check-ins and free tiers from the big names, all in one catalog.
 Tell Claude Code, Cursor, Codex or any agent to *"run FreeAll"*. It signs you up, checks in every day and sends you a clean daily report.
 
-[![CI](https://github.com/OWNER/FreeAll/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/FreeAll/actions/workflows/ci.yml)
-[![Catalog check](https://github.com/OWNER/FreeAll/actions/workflows/catalog.yml/badge.svg)](https://github.com/OWNER/FreeAll/actions/workflows/catalog.yml)
+<!-- CI badges go here once the repository is public: the owner is not decided yet (placeholder `<OWNER>` below). -->
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Agent-first](https://img.shields.io/badge/agent--first-MCP%20%7C%20CLI%20%7C%20SKILL-8A2BE2)
@@ -42,7 +41,8 @@ it asks of you (email / phone / card / ID), where it's available, when it was la
 ## 60-second quickstart
 
 ```bash
-git clone https://github.com/OWNER/FreeAll && cd FreeAll
+# <OWNER> is a placeholder: FreeAll is not published yet. Use the URL of the copy you were given.
+git clone https://github.com/<OWNER>/FreeAll.git && cd FreeAll
 pip install -e ".[browser]"          # PyPI release coming; then: pipx install "freeall[browser]"
 python -m playwright install chromium  # only if FreeAll's own browser does the check-ins
 
@@ -165,17 +165,17 @@ _Call frontier and open models from your own code: chat, reasoning, long context
 | Tier | Product | What it is | You get | Value | Needs | Cadence | Region | Ends | Verified |
 |---|---|---|---|---|---|---|---|---|---|
 | S | [Gemini API free tier](https://aistudio.google.com/api-keys) | Google's Gemini models via AI Studio API key | Free rate-limited access to Gemini Flash / Flash-Lite and Gemma models with an AI Studio key | ≈$20/mo | G | Evergreen | Global (not CN) | — | 2026-12-11 |
-| S | [Qiniu Conatus free tokens](https://www.qiniu.com/ai/free-models/conatus-2026) | Qiniu's 1M-context blended model API (OpenAI/Anthropic compatible) | 100M tokens per day free during the promotion | ≈$100 | 📱 🪪 | One-time | CN | 2026-12-31 | 2026-12-12 |
 | A | [Cloudflare Workers AI](https://dash.cloudflare.com) | Serverless AI inference API at the edge | 10,000 Neurons per day free on the Workers Free plan (resets 00:00 UTC), plus Workers free requests | ≈$10/mo | ✉️ | Evergreen | Global | — | 2026-12-11 |
 | A | [Fortytwo free tier](https://platform.fortytwo.network) | OpenAI-compatible LLM API with free :free models | Free tier on :free models: 3M input + 1M output tokens per day, 10 RPM / 250 requests per hour, no card | ≈$15/mo | ✉️ | Evergreen | Global | — | 2026-12-12 |
 | A | [ModelScope API-Inference](https://modelscope.cn/my/myaccesstoken) | Free OpenAI-compatible API for Qwen, DeepSeek, GLM, Kimi... | Daily free quota (about 2,000 calls/day class) on many open models plus free CPU notebooks | ≈$15/mo | ✉️ 🪪 | Evergreen | CN | — | 2026-12-11 |
-| A | [Meta Muse Ember 1.1 free week](https://openrouter.ai/meta/muse-ember-1.1:free) | Meta's new 1M-context model, free for a launch week | $0 calls on OpenRouter (meta/muse-ember-1.1:free) and Meta API during launch week | ≈$20 | ✉️ | One-time | Global | 2026-12-14 | 2026-12-12 |
 | A | [Nebius AI Builder Program](https://dev.nebius.com/builders) | Open-model inference API and GPU cloud | About $125 in credits: Token Factory $25, AI Cloud $25, plus partner credits (Tavily, Toloka) | $125 | ✉️ 📝 | One-time | Global | — | 2026-12-11 |
 | A | [NVIDIA NIM free endpoints](https://build.nvidia.com) | OpenAI-compatible hosted endpoints for top open models | Dozens of 'Free Endpoint' models (Kimi, GLM, Nemotron...) at ~40 RPM for prototyping, no token billing | ≈$20/mo | ✉️ 📱 | Evergreen | Global | — | 2026-12-11 |
 | A | [OpenRouter free models](https://openrouter.ai/models?max_price=0) | One API for hundreds of LLMs, incl. ':free' variants | Free ':free' models at 20 RPM and 50 requests/day (1,000/day after ever buying $10 of credit) | ≈$10/mo | ✉️ | Evergreen | Global | — | 2026-12-11 |
-| A | [Volcengine Ark new-user quota](https://console.volcengine.com/ark) | ByteDance Doubao model API platform | 500K free tokens per model across Doubao Seed models; safe mode stops at the limit | ≈$15 | 📱 | One-time | CN | — | 2026-12-11 |
+| A | [Qiniu Conatus free tokens](https://www.qiniu.com/ai/free-models/conatus-2026) | Qiniu's 1M-context blended model API (OpenAI/Anthropic compatible) | 100M tokens per day free during the promotion | ≈$100 | 📱 🪪 | One-time | CN | 2026-12-31 | 2026-12-12 |
 | A | [Z.ai GLM Flash models](https://z.ai) | Zhipu GLM API (international) with free Flash models | GLM-4.7-Flash (200K ctx), GLM-4.6V-Flash vision, CogView/CogVideoX Flash at $0, no cap | ≈$10/mo | ✉️ | Evergreen | Global | — | 2026-12-11 |
 | B | [Groq free plan](https://console.groq.com/keys) | Ultra-fast LLM inference API | Free access to gpt-oss-120b/20b, Qwen and Whisper with daily request caps | ≈$5/mo | ✉️ | Evergreen | Global | — | 2026-12-12 |
+| B | [Meta Muse Ember 1.1 free week](https://openrouter.ai/meta/muse-ember-1.1:free) | Meta's new 1M-context model, free for a launch week | $0 calls on OpenRouter (meta/muse-ember-1.1:free) and Meta API during launch week | ≈$20 | ✉️ | One-time | Global | 2026-12-14 | 2026-12-12 |
+| B | [Volcengine Ark new-user quota](https://console.volcengine.com/ark) | ByteDance Doubao model API platform | 500K free tokens per model across Doubao Seed models; safe mode stops at the limit | ≈$15 | 📱 | One-time | CN | — | 2026-12-11 |
 
 ### AI image & video
 
@@ -211,8 +211,8 @@ _AI pair programmers and chat-to-app builders that write and ship code for you._
 | Tier | Product | What it is | You get | Value | Needs | Cadence | Region | Ends | Verified |
 |---|---|---|---|---|---|---|---|---|---|
 | A | [GitHub Copilot Free](https://github.com/copilot) | AI pair programmer in VS Code, JetBrains and GitHub | 2,000 code completions per month plus a limited AI-credit allowance for chat and agent mode; no card | $10/mo | 🐙 | Evergreen | Global | — | 2026-12-12 |
-| A | [Kiro Pro first-upgrade trial](https://app.kiro.dev) | AWS's agentic AI IDE | First Free->Pro upgrade: rest of the month free plus 500 trial credits | ≈$40 | ✉️ 💳 | One-time | Global | — | 2026-12-11 |
 | B | [Bolt.new Free](https://bolt.new) | Chat-to-app full-stack builder in the browser | 1M tokens per month (300K/day cap) on the Free plan | ≈$3/mo | ✉️ | Evergreen | Global | — | 2026-12-11 |
+| B | [Kiro Pro first-upgrade trial](https://app.kiro.dev) | AWS's agentic AI IDE | First Free->Pro upgrade: rest of the month free plus 500 trial credits | ≈$40 | ✉️ 💳 | One-time | Global | — | 2026-12-11 |
 | B | [Lovable Free](https://lovable.dev) | Chat-to-app full-stack website builder | 5 build credits per day (max 30/month) plus monthly Cloud and AI grants | ≈$7.5/mo | ✉️ | Evergreen | Global | — | 2026-12-12 |
 | B | [v0 Free](https://v0.app) | Vercel's AI UI / front-end generator | $5 of credits every month on the Free plan | $5/mo | ✉️ | Evergreen | Global | — | 2026-12-11 |
 

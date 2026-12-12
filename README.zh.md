@@ -32,7 +32,8 @@ FreeAll 只守一条原则：**只收高价值**。要么每月价值约 10 美�
 ## 60 秒上手
 
 ```bash
-git clone https://github.com/OWNER/FreeAll && cd FreeAll
+# <OWNER> 是占位符：FreeAll 尚未公开发布，请换成你拿到的仓库地址。
+git clone https://github.com/<OWNER>/FreeAll.git && cd FreeAll
 pip install -e ".[browser]"            # 发布到 PyPI 后可用 pipx install "freeall[browser]"
 python -m playwright install chromium  # 只有让 FreeAll 自己的浏览器签到时才需要
 
@@ -127,17 +128,17 @@ _在自己的代码里调用前沿与开源大模型：对话、推理、长上�
 | 级 | 产品 | 是什么 | 送什么 | 价值 | 需要 | 频率 | 地区 | 截止 | 核实 |
 |---|---|---|---|---|---|---|---|---|---|
 | S | [Gemini API free tier](https://aistudio.google.com/api-keys) | 谷歌 Gemini 大模型 API 免费档 | AI Studio Key 免费调用 Gemini Flash / Flash-Lite / Gemma（限速） | ≈$20/月 | G | 长期免费 | 全球（不含 CN） | — | 2026-12-11 |
-| S | [Qiniu Conatus free tokens](https://www.qiniu.com/ai/free-models/conatus-2026) | 七牛云 Conatus 免费大模型（100 万上下文） | 活动期间每天 1 亿 token 免费 | ≈$100 | 📱 🪪 | 一次性 | CN | 2026-12-31 | 2026-12-12 |
 | A | [Cloudflare Workers AI](https://dash.cloudflare.com) | Cloudflare 无服务器 AI 推理 API | 每天 10,000 Neurons 免费额度（UTC 0 点重置）+ Workers 免费套餐 | ≈$10/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-11 |
 | A | [Fortytwo free tier](https://platform.fortytwo.network) | OpenAI 兼容大模型 API（:free 免费模型） | 免费档：每天 300 万输入 + 100 万输出 token，10 RPM / 每小时 250 次，无需绑卡 | ≈$15/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-12 |
 | A | [ModelScope API-Inference](https://modelscope.cn/my/myaccesstoken) | 魔搭社区免费模型推理 API | 每日免费调用额度（Qwen/DeepSeek/GLM/Kimi 等）+ 免费 CPU Notebook | ≈$15/月 | ✉️ 🪪 | 长期免费 | CN | — | 2026-12-11 |
-| A | [Meta Muse Ember 1.1 free week](https://openrouter.ai/meta/muse-ember-1.1:free) | Meta 新模型 Muse Ember 1.1 限时免费周 | 上线周内 OpenRouter / Meta API 免费调用 | ≈$20 | ✉️ | 一次性 | 全球 | 2026-12-14 | 2026-12-12 |
 | A | [Nebius AI Builder Program](https://dev.nebius.com/builders) | 开源模型推理/GPU 云 | 约 125 美元：推理 25 + GPU 云 25 + 合作方赠金 | $125 | ✉️ 📝 | 一次性 | 全球 | — | 2026-12-11 |
 | A | [NVIDIA NIM free endpoints](https://build.nvidia.com) | NVIDIA 托管开源模型 API（免费端点） | 数十个免费端点模型（Kimi/GLM/Nemotron 等），约 40 RPM，原型开发不计 token | ≈$20/月 | ✉️ 📱 | 长期免费 | 全球 | — | 2026-12-11 |
 | A | [OpenRouter free models](https://openrouter.ai/models?max_price=0) | 统一的大模型路由 API（含免费模型） | 免费模型每天 50 次（累计充值 10 美元后 1,000 次/天），20 RPM | ≈$10/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-11 |
-| A | [Volcengine Ark new-user quota](https://console.volcengine.com/ark) | 火山方舟（豆包大模型 API） | 每个模型 50 万免费 token（安心体验模式到量即停不扣费） | ≈$15 | 📱 | 一次性 | CN | — | 2026-12-11 |
+| A | [Qiniu Conatus free tokens](https://www.qiniu.com/ai/free-models/conatus-2026) | 七牛云 Conatus 免费大模型（100 万上下文） | 活动期间每天 1 亿 token 免费 | ≈$100 | 📱 🪪 | 一次性 | CN | 2026-12-31 | 2026-12-12 |
 | A | [Z.ai GLM Flash models](https://z.ai) | 智谱 GLM 国际版 API（Flash 系列免费） | GLM-4.7-Flash、GLM-4.6V-Flash 视觉等 Flash 模型 0 元不限量 | ≈$10/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-11 |
 | B | [Groq free plan](https://console.groq.com/keys) | 超快 LLM 推理 API | 免费调用 gpt-oss-120b/20b、Qwen、Whisper（按日限次） | ≈$5/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-12 |
+| B | [Meta Muse Ember 1.1 free week](https://openrouter.ai/meta/muse-ember-1.1:free) | Meta 新模型 Muse Ember 1.1 限时免费周 | 上线周内 OpenRouter / Meta API 免费调用 | ≈$20 | ✉️ | 一次性 | 全球 | 2026-12-14 | 2026-12-12 |
+| B | [Volcengine Ark new-user quota](https://console.volcengine.com/ark) | 火山方舟（豆包大模型 API） | 每个模型 50 万免费 token（安心体验模式到量即停不扣费） | ≈$15 | 📱 | 一次性 | CN | — | 2026-12-11 |
 
 ### AI 图片与视频
 
@@ -173,8 +174,8 @@ _帮你写代码、直接生成并上线应用的 AI 编程工具。_
 | 级 | 产品 | 是什么 | 送什么 | 价值 | 需要 | 频率 | 地区 | 截止 | 核实 |
 |---|---|---|---|---|---|---|---|---|---|
 | A | [GitHub Copilot Free](https://github.com/copilot) | GitHub 官方 AI 写代码助手 | 每月 2,000 次补全 + 少量对话/智能体额度，无需信用卡 | $10/月 | 🐙 | 长期免费 | 全球 | — | 2026-12-12 |
-| A | [Kiro Pro first-upgrade trial](https://app.kiro.dev) | 亚马逊 AI 智能体 IDE | 首次升级 Pro：当月剩余免费 + 500 试用积分 | ≈$40 | ✉️ 💳 | 一次性 | 全球 | — | 2026-12-11 |
 | B | [Bolt.new Free](https://bolt.new) | 浏览器里对话生成全栈 App | 免费版每月 100 万 token（每天上限 30 万） | ≈$3/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-11 |
+| B | [Kiro Pro first-upgrade trial](https://app.kiro.dev) | 亚马逊 AI 智能体 IDE | 首次升级 Pro：当月剩余免费 + 500 试用积分 | ≈$40 | ✉️ 💳 | 一次性 | 全球 | — | 2026-12-11 |
 | B | [Lovable Free](https://lovable.dev) | 对话生成网站/全栈应用 | 每天 5 个建造点（每月上限 30）+ 每月 Cloud/AI 赠送额度 | ≈$7.5/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-12 |
 | B | [v0 Free](https://v0.app) | Vercel AI 前端生成 | 免费版每月 5 美元额度 | $5/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-11 |
 

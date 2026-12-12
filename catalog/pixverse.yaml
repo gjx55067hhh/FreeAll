@@ -11,6 +11,11 @@ offer_zh: 每天首次登录送 30 积分（当日过期），注册另送 60
 value_usd:
   monthly: 5
   estimate: true
+unit_value:
+  unit: credits
+  usd: 0.00556
+  estimate: true
+  basis: value_usd.monthly ($5) / (30 credits a day x 30)
 requirements:
 - email
 regions:

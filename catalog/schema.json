@@ -15,7 +15,7 @@
     "vendor": {"type": "string", "minLength": 2, "maxLength": 60},
     "category": {"enum": ["one-time", "daily-checkin", "evergreen"], "description": "one-time = claim once (signup credit, promo, hackathon perk); daily-checkin = you must act on a cadence to receive it; evergreen = free tier / quota that refreshes on its own."},
     "group": {"enum": ["llm-api", "image-video", "voice-audio", "coding", "agents", "cloud", "dev-tools", "events", "search-data"], "description": "Product group shown in the report and README: llm-api = LLM / model APIs; image-video = AI image & video; voice-audio = voice, speech & music; coding = coding agents & app builders; agents = AI agents & assistants; cloud = cloud, compute & hosting; dev-tools = developer tools; events = hackathon & event credits; search-data = search, embeddings & data. Required in the public catalog."},
-    "tier": {"enum": ["S", "A", "B"], "description": "Inclusion bar (high-value only). S: >= $50/mo or >= $200 one-time, or category-defining. A: >= $10/mo or >= $50 one-time. B: a category-leading product with real recurring value (>= ~$3/mo) or a one-time grant >= ~$10. Anything smaller does not go in the catalog."},
+    "tier": {"enum": ["S", "A", "B"], "description": "Inclusion bar (high-value only), checked by `freeall catalog validate` against value_usd. S: >= $50/mo or >= $200 one-time. A: >= $10/mo or >= $50 one-time. B: a category-leading product with real recurring value (>= $3/mo) or a one-time grant >= $10. A tier above what the value earns needs `tier_basis` (category-defining). Anything below the B bar does not go in the catalog."},
     "what": {"type": "string", "minLength": 5, "maxLength": 120, "description": "One line: what the product is (English)."},
     "what_zh": {"type": "string", "minLength": 2, "maxLength": 80},
     "offer": {"type": "string", "minLength": 5, "maxLength": 240, "description": "What you get, as the vendor states it (English)."},
@@ -28,6 +28,17 @@
         "estimate": {"type": "boolean", "description": "true when the dollar figure is a FreeAll estimate, not a vendor list price."}
       }
     },
+    "unit_value": {
+      "type": "object", "additionalProperties": false, "required": ["unit", "usd"],
+      "description": "What one unit of the balance a check-in pays (credits, Bolts...) is worth, so the report can show a USD equivalent. Without it, amounts of different units are never added together.",
+      "properties": {
+        "unit": {"type": "string", "minLength": 1, "maxLength": 30, "description": "The unit as recorded (case-insensitive), e.g. credits."},
+        "usd": {"type": "number", "exclusiveMinimum": 0},
+        "estimate": {"type": "boolean"},
+        "basis": {"type": "string", "maxLength": 200, "description": "How the figure was derived."}
+      }
+    },
+    "tier_basis": {"type": "string", "minLength": 20, "maxLength": 200, "description": "Required when the tier is above what value_usd alone earns (S or A by being category-defining): one sentence saying why."},
     "requirements": {
       "type": "array", "uniqueItems": true, "minItems": 1,
       "items": {"enum": ["email", "phone", "card", "id", "github", "google", "desktop-app", "application"]},

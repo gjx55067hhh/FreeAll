@@ -3,7 +3,7 @@ name: Kiro Pro first-upgrade trial
 vendor: AWS (Kiro)
 category: one-time
 group: coding
-tier: A
+tier: B
 what: AWS's agentic AI IDE
 what_zh: 亚马逊 AI 智能体 IDE
 offer: 'First Free->Pro upgrade: rest of the month free plus 500 trial credits'

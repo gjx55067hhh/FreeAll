@@ -11,6 +11,11 @@ offer_zh: 每天登录送 100 积分（24 小时过期，终身免费总量有�
 value_usd:
   monthly: 7.5
   estimate: true
+unit_value:
+  unit: credits
+  usd: 0.0025
+  estimate: true
+  basis: value_usd.monthly ($7.5) / (100 credits a day x 30)
 requirements:
 - email
 regions:

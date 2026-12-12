@@ -3,7 +3,7 @@ name: Volcengine Ark new-user quota
 vendor: ByteDance Volcengine
 category: one-time
 group: llm-api
-tier: A
+tier: B
 what: ByteDance Doubao model API platform
 what_zh: 火山方舟（豆包大模型 API）
 offer: 500K free tokens per model across Doubao Seed models; safe mode stops at the limit

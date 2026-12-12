@@ -25,6 +25,10 @@ class StateError(FreeAllError):
     code = "bad_state"
 
 
+class CatalogError(FreeAllError):
+    code = "bad_catalog"
+
+
 class UnknownOffer(FreeAllError, KeyError):
     """Also a KeyError, so callers that catch KeyError keep working."""
 

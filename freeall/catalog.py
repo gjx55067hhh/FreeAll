@@ -269,7 +269,15 @@ def load(directory: Path | None = None, include_inactive: bool = True, local: bo
             sources.append(extra)
     for i, src in enumerate(sources):
         for f in _files(src):
-            data = yaml.safe_load(f.read_text(encoding="utf-8"))
+            try:
+                data = yaml.safe_load(f.read_text(encoding="utf-8"))
+            except yaml.YAMLError as e:
+                from .errors import CatalogError
+
+                first = (str(e).strip().splitlines() or ["invalid YAML"])[0]
+                raise CatalogError(
+                    f"{f} is not valid YAML ({first})", "Fix the file; `freeall catalog validate --local` checks it."
+                ) from e
             if not isinstance(data, dict) or "id" not in data or data["id"] in seen:
                 continue
             seen.add(data["id"])
@@ -335,7 +343,39 @@ def validate(directory: Path | None = None, sop_directory: Path | None = None, l
             rep.errors.append(f"{f.name}: missing SOP sop/{oid}.md")
         if not data.get("value_usd") and data.get("tier") in {"S", "A"}:
             rep.errors.append(f"{f.name}: tier {data.get('tier')} needs value_usd to justify it")
+        earned = value_tier(data.get("value_usd") or {})
+        tier = data.get("tier")
+        if earned is None:
+            rep.errors.append(f"{f.name}: value_usd is below the B bar ($3/mo or $10 one-time); it doesn't belong here")
+        elif tier in TIER_ORDER and TIER_ORDER[tier] < TIER_ORDER[earned] and not data.get("tier_basis"):
+            rep.errors.append(
+                f"{f.name}: tier {tier} is above what value_usd earns ({earned}); re-tier it or add tier_basis "
+                "(why it is category-defining)"
+            )
     return rep
+
+
+def value_tier(value_usd: dict[str, Any]) -> str | None:
+    """The tier an offer's dollar value earns on its own (None = below the inclusion bar)."""
+    m = float(value_usd.get("monthly") or 0)
+    o = float(value_usd.get("once") or 0)
+    if m >= 50 or o >= 200:
+        return "S"
+    if m >= 10 or o >= 50:
+        return "A"
+    if m >= 3 or o >= 10:
+        return "B"
+    return None
+
+
+def usd_per_unit(offer: Offer | None, unit: str | None) -> float | None:
+    """USD value of one `unit` of this offer's balance, when the catalog states it (else None)."""
+    if offer is None:
+        return None
+    uv = offer.data.get("unit_value") or {}
+    if not uv.get("usd") or not unit:
+        return None
+    return float(uv["usd"]) if str(uv.get("unit", "")).strip().lower() == unit.strip().lower() else None
 
 
 def eligible(

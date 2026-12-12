@@ -13,7 +13,7 @@ An offer gets in only if **all** of these are true:
 3. **Claimable by an individual.** No company registration needed. Student-only, invite-only and prize-only items stay out.
 4. **Not crypto.** No airdrops, tokens or wallets.
 
-Tiers: **S** ≥ $50/mo or ≥ $200 one-time, or category-defining · **A** ≥ $10/mo or ≥ $50 one-time · **B** category-leading product with real recurring value.
+Tiers: **S** ≥ $50/mo or ≥ $200 one-time · **A** ≥ $10/mo or ≥ $50 one-time · **B** category-leading product with real recurring value (≥ $3/mo) or a one-time grant ≥ $10. `freeall catalog validate` checks the tier against `value_usd`; a tier above what the value earns needs a one-line `tier_basis` saying why it is category-defining. For check-in offers, add `unit_value` (USD per credit, with its `basis`) so the report can show a USD equivalent; amounts in different units are never added together.
 
 Every offer also gets a product `group`: `llm-api`, `image-video`, `voice-audio`, `coding` (coding agents & app
 builders), `agents` (AI agents & assistants), `cloud` (cloud, compute & hosting), `dev-tools`, `events` (hackathon &

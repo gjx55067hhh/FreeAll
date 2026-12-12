@@ -4,6 +4,7 @@ vendor: Google
 category: evergreen
 group: llm-api
 tier: S
+tier_basis: "Category-defining: the only frontier-lab model API with a no-card free tier at real volume."
 what: Google's Gemini models via AI Studio API key
 what_zh: 谷歌 Gemini 大模型 API 免费档
 offer: Free rate-limited access to Gemini Flash / Flash-Lite and Gemma models with an AI Studio key

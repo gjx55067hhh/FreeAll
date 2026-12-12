@@ -11,6 +11,11 @@ offer_zh: 永久免费套餐 + 每日签到 Bolts（13.33 起，连签递增，�
 value_usd:
   monthly: 4
   estimate: true
+unit_value:
+  unit: Bolts
+  usd: 0.00889
+  estimate: true
+  basis: value_usd.monthly ($4) / (about 15 Bolts a day x 30)
 requirements:
 - email
 regions:

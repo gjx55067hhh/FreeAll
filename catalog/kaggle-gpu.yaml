@@ -4,6 +4,7 @@ vendor: Google
 category: evergreen
 group: cloud
 tier: S
+tier_basis: "Category-defining: free weekly GPU and TPU notebook hours with no card, unmatched elsewhere."
 what: Free GPU/TPU Jupyter notebooks
 what_zh: 免费 GPU/TPU 云笔记本
 offer: About 30 GPU-hours per week (P100/T4) plus TPU quota in Kaggle Notebooks
