@@ -4,6 +4,25 @@ All notable changes to FreeAll. Format: [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+### Fixed (external audit, 2026-12-13)
+- Report: no more text drawn over text (countdown names); credits of different sites are never summed — gains are
+  shown per channel with a ≈$ equivalent only where the catalog prices a unit (`unit_value`); past days show
+  "missed"; one completion-rate definition; zh leftovers translated; 24-hour time fields.
+- CLI: bad `config.yaml` / `state.json` / unknown ids / usage errors end in a clean message (JSON under `--json`) with
+  exit 1 or 2, never a traceback; `record --at` refuses future times; `schedule` emits `CRON_TZ` and converts times for
+  launchd / Task Scheduler; in `browser: agent` mode it points to `--agent-managed`; a failed sign-up re-reported
+  during its back-off keeps its attempt count; blocked sign-ups are not auto-retried; `report --png` failures go to
+  `png_error`.
+- Catalog: `catalog validate` checks each tier against `value_usd` (`tier_basis` for category-defining offers);
+  four offers re-tiered.
+
+### Changed
+- Report design: orbit hero, bento key-number tiles, action rows, channel tiles, countdown tiles, category bento with
+  a dense collapsible holdings table, compact discover table, swipeable rows on phones, a history chart that starts at
+  the first record, pointer-following ambient light (off with reduced motion).
+- Tests: rendered-layout check (text-box intersections, overflow, contrast) at 390/768/1024/1280/1440 px; CI
+  installs Chromium on Linux to run it.
+
 ### Added
 - Newcomer flow: `freeall doctor [--agent] [--browser]` checks the environment and prints ordered next steps
   (MCP setup for Claude Code, Codex, Cursor, Gemini CLI); `init --agent --browser`.
