@@ -1,0 +1,27 @@
+id: aws-free-plan-200
+name: AWS Free Plan up to $200
+vendor: Amazon Web Services
+category: one-time
+tier: S
+what: AWS incl. Bedrock, EC2, Lambda
+what_zh: 亚马逊云（含 Bedrock）
+offer: $100 credit at sign-up plus up to $100 more for 5 of 7 onboarding activities ($20 each), over 6 months
+offer_zh: 注册送 100 美元 + 完成引导任务再得最多 100 美元（6 个月内）
+value_usd:
+  once: 200
+requirements:
+- email
+- phone
+- card
+regions:
+- global
+url: https://aws.amazon.com/free/
+source_url: https://aws.amazon.com/free/free-tier-faqs/
+verified: '2026-12-12'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: The Free plan account closes after 6 months or when credits run out unless upgraded.
+tags:
+- cloud

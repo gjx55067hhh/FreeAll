@@ -1,0 +1,27 @@
+id: zai-glm-flash
+name: Z.ai GLM Flash models
+vendor: Zhipu AI
+category: evergreen
+tier: A
+what: Zhipu GLM API (international) with free Flash models
+what_zh: 智谱 GLM 国际版 API（Flash 系列免费）
+offer: GLM-4.7-Flash (200K ctx), GLM-4.6V-Flash vision, CogView/CogVideoX Flash at $0, no cap
+offer_zh: GLM-4.7-Flash、GLM-4.6V-Flash 视觉等 Flash 模型 0 元不限量
+value_usd:
+  monthly: 10
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://z.ai
+source_url: https://docs.z.ai/guides/overview/pricing
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: China site open.bigmodel.cn offers the same with phone sign-up.
+tags:
+- api
+- llm

@@ -1,0 +1,27 @@
+id: cloudflare-workers-ai
+name: Cloudflare Workers AI
+vendor: Cloudflare
+category: evergreen
+tier: A
+what: Serverless AI inference API at the edge
+what_zh: Cloudflare 无服务器 AI 推理 API
+offer: 10,000 Neurons per day free on the Workers Free plan (resets 00:00 UTC), plus Workers free requests
+offer_zh: 每天 10,000 Neurons 免费额度（UTC 0 点重置）+ Workers 免费套餐
+value_usd:
+  monthly: 10
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://dash.cloudflare.com
+source_url: https://developers.cloudflare.com/workers-ai/platform/pricing/
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: Some large models need a paid plan.
+tags:
+- api
+- llm

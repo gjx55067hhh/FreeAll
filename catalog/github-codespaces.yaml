@@ -1,0 +1,27 @@
+id: github-codespaces
+name: GitHub Codespaces
+vendor: GitHub (Microsoft)
+category: evergreen
+tier: A
+what: Cloud dev environments in the browser
+what_zh: 浏览器里的云端开发机
+offer: 120 core-hours (60 h on 2-core) and 15 GB storage per month for personal accounts
+offer_zh: 个人账号每月 120 核时（2 核机器 60 小时）+ 15GB 存储
+value_usd:
+  monthly: 12
+  estimate: true
+requirements:
+- github
+regions:
+- global
+url: https://github.com/codespaces
+source_url: https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: With no card on file, usage simply stops at the cap.
+tags:
+- coding
+- cloud

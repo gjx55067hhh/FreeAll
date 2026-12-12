@@ -1,0 +1,26 @@
+id: leonardo-free
+name: Leonardo.Ai Free
+vendor: Leonardo.Ai (Canva)
+category: evergreen
+tier: B
+what: AI image and video generation suite
+what_zh: AI 绘图/视频平台
+offer: 150 fast tokens per day, no rollover
+offer_zh: 每天 150 个快速 token，不累积
+value_usd:
+  monthly: 6
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://app.leonardo.ai
+source_url: https://intercom.help/leonardo-ai/en/articles/8044033-token-usage
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- image
+- ai

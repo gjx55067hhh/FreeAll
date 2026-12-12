@@ -1,0 +1,31 @@
+id: pixverse
+name: PixVerse
+vendor: PixVerse
+category: daily-checkin
+tier: B
+what: AI video generator
+what_zh: AI 视频生成
+offer: 30 credits per day on first login after 00:00 UTC (same-day expiry), plus 60 at sign-up
+offer_zh: 每天首次登录送 30 积分（当日过期），注册另送 60
+value_usd:
+  monthly: 5
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://app.pixverse.ai
+source_url: https://app.pixverse.ai/subscribe
+verified: '2026-12-11'
+expires: null
+status: active
+checkin:
+  cadence: daily
+  reset: 00:00 UTC
+  manual: false
+automation:
+  tos: unknown
+  adapter: pixverse
+tags:
+- video
+- ai

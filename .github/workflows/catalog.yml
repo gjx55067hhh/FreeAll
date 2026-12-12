@@ -1,0 +1,37 @@
+name: Catalog check
+on:
+  schedule:
+    - cron: "17 1 * * *"   # daily 01:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  linkcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e .
+      - name: Mark dead / expired offers
+        run: freeall catalog linkcheck --json | tee linkcheck.json
+      - name: Regenerate README tables
+        run: freeall catalog readme
+      - name: Validate
+        run: freeall catalog validate
+      - name: Open a PR with the changes
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: bot/catalog-check
+          title: "catalog: daily link-check"
+          commit-message: "catalog: mark dead/expired offers, regenerate README tables"
+          body: |
+            Automated daily check. Offers past their `expires` date are marked `expired`;
+            offers whose official source and claim URL both return 404/410 are marked `dead`.
+            Please review before merging.
+          add-paths: |
+            catalog/*.yaml
+            README.md
+            README.zh.md

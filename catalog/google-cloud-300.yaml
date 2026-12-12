@@ -1,0 +1,28 @@
+id: google-cloud-300
+name: Google Cloud $300 trial
+vendor: Google
+category: one-time
+tier: S
+what: Google Cloud incl. Vertex AI / Gemini
+what_zh: 谷歌云（含 Vertex AI / Gemini）
+offer: $300 credit for new customers (90 days) plus 20+ always-free products
+offer_zh: 新用户 300 美元赠金（90 天）+ 20 多项永久免费产品
+value_usd:
+  once: 300
+requirements:
+- google
+- card
+regions:
+- global
+not_available_in:
+- CN
+url: https://cloud.google.com/free
+source_url: https://cloud.google.com/free
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: Card required (not charged until you upgrade). One trial per customer.
+tags:
+- cloud

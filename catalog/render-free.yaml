@@ -1,0 +1,25 @@
+id: render-free
+name: Render free tier
+vendor: Render
+category: evergreen
+tier: B
+what: PaaS for web services, static sites and Postgres
+what_zh: 网站/服务托管平台免费档
+offer: Free web service (750 h/mo, sleeps after 15 min idle), static sites, Key Value, Postgres (30 days)
+offer_zh: 免费 Web 服务（每月 750 小时，闲置 15 分钟休眠）+ 静态站 + Postgres（30 天）
+value_usd:
+  monthly: 7
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://dashboard.render.com/register
+source_url: https://render.com/docs/free
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- hosting

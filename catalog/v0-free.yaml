@@ -1,0 +1,25 @@
+id: v0-free
+name: v0 Free
+vendor: Vercel
+category: evergreen
+tier: B
+what: Vercel's AI UI / front-end generator
+what_zh: Vercel AI 前端生成
+offer: $5 of credits every month on the Free plan
+offer_zh: 免费版每月 5 美元额度
+value_usd:
+  monthly: 5
+requirements:
+- email
+regions:
+- global
+url: https://v0.app
+source_url: https://v0.app/pricing
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- coding
+- ai

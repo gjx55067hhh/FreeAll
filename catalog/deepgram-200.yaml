@@ -1,0 +1,25 @@
+id: deepgram-200
+name: Deepgram $200
+vendor: Deepgram
+category: one-time
+tier: S
+what: Speech-to-text, TTS and voice-agent API
+what_zh: 语音转文字/TTS/语音智能体 API
+offer: $200 free credit, no card, credit does not expire
+offer_zh: 注册送 200 美元，无需信用卡，不过期
+value_usd:
+  once: 200
+requirements:
+- email
+regions:
+- global
+url: https://console.deepgram.com/signup
+source_url: https://deepgram.com/pricing
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- api
+- voice

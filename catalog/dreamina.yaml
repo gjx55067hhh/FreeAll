@@ -1,0 +1,32 @@
+id: dreamina
+name: Dreamina
+vendor: CapCut (ByteDance)
+category: daily-checkin
+tier: B
+what: CapCut's AI image and video generator (international Jimeng)
+what_zh: 剪映国际版 AI 图片/视频（海外即梦）
+offer: Daily free credits (about 120/day in the US; amount varies by region); claimable 24 h after the previous claim; expire end of day
+offer_zh: 每日免费积分（美区约 120，各地区不同），距上次领取满 24 小时可再领，当日过期
+value_usd:
+  monthly: 8
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://dreamina.capcut.com
+source_url: https://dreamina.capcut.com/ai-image/dreamina-daily-credits-for-image-and-video
+verified: '2026-12-11'
+expires: null
+status: active
+checkin:
+  cadence: cooldown
+  cooldown_hours: 24
+  manual: true
+automation:
+  tos: unknown
+  adapter: dreamina
+tags:
+- image
+- video
+- ai

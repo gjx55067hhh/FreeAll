@@ -1,0 +1,26 @@
+id: amd-dev-cloud-100
+name: AMD AI Developer Program credit
+vendor: AMD
+category: one-time
+tier: A
+what: AMD Instinct GPU cloud for developers
+what_zh: AMD Instinct GPU 云
+offer: Introductory $100 AMD Developer Cloud GPU credit (about 50 GPU-hours) after review
+offer_zh: 审核通过送 100 美元 GPU 云额度（约 50 GPU 时）
+value_usd:
+  once: 100
+requirements:
+- email
+- application
+regions:
+- global
+url: https://developer.amd.com/cloud-credit/
+source_url: https://developer.amd.com/cloud-credit/
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: Credit expires 30 days after activation.
+tags:
+- gpu

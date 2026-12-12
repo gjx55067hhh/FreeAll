@@ -1,0 +1,195 @@
+<div align="center">
+
+# FreeAll
+
+**Collect the world's high-value free offers, with your AI agent doing the legwork.**
+
+Signup credits, daily check-ins and free tiers from the big names, all in one catalog.
+Tell Claude Code, Cursor, Codex or any agent to *"run FreeAll"*. It signs you up, checks in every day and sends you a clean daily report.
+
+[![CI](https://github.com/OWNER/FreeAll/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/FreeAll/actions/workflows/ci.yml)
+[![Catalog check](https://github.com/OWNER/FreeAll/actions/workflows/catalog.yml/badge.svg)](https://github.com/OWNER/FreeAll/actions/workflows/catalog.yml)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Agent-first](https://img.shields.io/badge/agent--first-MCP%20%7C%20CLI%20%7C%20SKILL-8A2BE2)
+
+[中文说明](README.zh.md) · [Agent instructions](AGENTS.md) · [Contribute an offer](CONTRIBUTING.md)
+
+<img src="docs/demo.svg" alt="FreeAll demo: the agent runs freeall init, claim, schedule and report (GIF coming soon)" width="760">
+
+</div>
+
+---
+
+## Why FreeAll
+
+Free credit is everywhere, but it's scattered. Some offers expire next week, some need a click every day,
+some are free tiers you forgot you had. Hunting for them by hand takes time, and most lists are full of
+tiny vendors and dead links.
+
+FreeAll is built on one rule: **high value only.** An offer gets in if it comes from a leading product or
+is worth at least ~$10/month (or ~$50 one-time). Every entry shows what the product is, what you get, what
+it asks of you (email / phone / card / ID), where it's available, when it was last checked and when it ends.
+
+| | What it does for you |
+|---|---|
+| 🎯 **Curated catalog** | Official public offers from Google, AWS, Azure, Oracle, GitHub, Cloudflare, NVIDIA, Meta, JetBrains, ElevenLabs and more. One YAML file per offer, schema-validated and link-checked every day. |
+| 🤖 **Agent-first** | A CLI with `--json` on every command, an [MCP server](#mcp) and a loadable [SKILL.md](skills/freeall/SKILL.md). Your agent drives it and only interrupts you for the steps that have to be yours. |
+| 🗓️ **Daily check-ins on autopilot** | Installs a cron / launchd / Task Scheduler entry at a time *you* choose (default 09:10). Handles cooldown channels, retries with backoff and spots expired logins. |
+| 📊 **A report you'll actually read** | One self-contained HTML page in English and Chinese: today's check-ins, your balances, what's expiring, what needs you, plus a settings panel. |
+| 🔒 **Local and private** | Credentials stay in your OS keyring. Browser sessions live in local profiles. Nothing is uploaded, and there's no FreeAll server. |
+
+## 60-second quickstart
+
+```bash
+git clone https://github.com/OWNER/FreeAll && cd FreeAll
+pip install -e ".[browser]"          # PyPI release coming; then: pipx install "freeall[browser]"
+playwright install chromium          # only needed for browser check-ins
+
+freeall init                         # your email(s), region and what you accept (email/phone/card/ID)
+freeall claim --all                  # walks every eligible offer and pauses for your human steps
+freeall schedule                     # asks "Daily check-in at 09:10, OK?" and installs it
+freeall report --open                # today's report
+```
+
+Or just say this to your agent:
+
+> **"Install FreeAll and follow its AGENTS.md: set it up for me, claim what I'm eligible for, and schedule the daily check-in."**
+
+See it without an account: `freeall report --demo --open` (or open [`report/sample.html`](report/sample.html)).
+
+## Red lines (non-negotiable)
+
+1. **Official public offers only.** No leaked codes, exploits, resold accounts or grey-market "free" access.
+2. **One person, one account.** No multi-accounting, and no virtual, borrowed or fake identities.
+3. **No bypassing.** FreeAll never gets around captchas, risk controls, KYC or rate limits.
+4. **The human does phone, card, ID and captcha.** Always. FreeAll pauses and waits. It will refuse to store card or ID data.
+5. **Terms of Service win.** If a site forbids automation, its adapter is marked `tos: forbidden` and FreeAll only sends you a reminder with a link. Altare is one example.
+
+Pull requests that break these rules are closed.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `freeall init` | Interactive setup: emails, region, accepted requirements. Filters the catalog to what you can actually take and writes `~/.freeall/config.yaml`. |
+| `freeall list [--eligible] [--category …]` | Browse the catalog. |
+| `freeall show <id>` | One offer plus its step-by-step SOP. |
+| `freeall claim <id> \| --all` | Follows each SOP. Automates email-only steps and **pauses** for phone, card, ID, captcha and OAuth. In agent mode it exits with code `3` and a `needs_human` JSON so the agent can ask you. |
+| `freeall login <id>` | Opens a window where you sign in yourself. The session is saved in a local profile. |
+| `freeall checkin [--due]` | Runs the check-in adapters with retry/backoff, flags expired logins and refreshes the report. |
+| `freeall schedule [--time HH:MM] [--channel id=HH:MM]` | Asks for your check-in time (default 09:10), then installs cron, launchd or Task Scheduler. An hourly catch-up run handles cooldowns such as Dreamina's 24 h timer. |
+| `freeall report [--open] [--demo]` | Writes the daily HTML report. |
+| `freeall serve` | Serves the live report on `127.0.0.1` so the Settings panel can save changes. |
+| `freeall balance` · `freeall secret set` | Reads balances where an official API exists. Keys go in your OS keyring. |
+| `freeall mcp` | Starts the MCP server on stdio. |
+
+Agents: every command accepts `--json`. Exit code `2` = needs an answer from the user, `3` = needs a human step.
+
+## MCP
+
+```json
+{ "mcpServers": { "freeall": { "command": "freeall-mcp" } } }
+```
+
+Tools: `list_offers`, `claim`, `checkin`, `report`. Human-only steps come back as `needs_human`.
+
+## The catalog
+
+Categories: **one-time** (signup credits, limited-time promos, hackathon perks, with deadlines),
+**daily-checkin** (points you earn by showing up) and **evergreen** (free tiers and quotas that refresh on their own).
+Tiers: **S** ≥ $50/mo or ≥ $200 one-time, or category-defining · **A** ≥ $10/mo or ≥ $50 one-time · **B** leading product, real but smaller.
+
+<!-- CATALOG:START -->
+**43** active offers — One-time claims: **15** · Daily check-ins: **6** · Evergreen free tiers: **22**
+
+### One-time claims
+
+| Tier | Product | What it is | Offer | Value | Needs | Ends | Verified |
+|---|---|---|---|---|---|---|---|
+| S | [AWS Free Plan up to $200](https://aws.amazon.com/free/) | AWS incl. Bedrock, EC2, Lambda | $100 credit at sign-up plus up to $100 more for 5 of 7 onboarding activities ($20 each), over 6 months | $200 | ✉️ 📱 💳 | — | 2026-12-12 |
+| S | [Azure free account $200](https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account) | Microsoft Azure incl. Azure OpenAI / Foundry | $200 credit for 30 days, 12 months of popular services, 65+ always-free services | $200 | ✉️ 📱 💳 | — | 2026-12-11 |
+| S | [Deepgram $200](https://console.deepgram.com/signup) | Speech-to-text, TTS and voice-agent API | $200 free credit, no card, credit does not expire | $200 | ✉️ | — | 2026-12-11 |
+| S | [Docker Sandboxes $250](https://www.docker.com/c/sbx-promo/) | Cloud microVM sandboxes for coding agents | One-time $250 compute credit (instead of the standard $25); credit lasts 6 months after redemption | $250 | ✉️ 💳 | 2027-01-31 | 2026-12-11 |
+| S | [Google Cloud $300 trial](https://cloud.google.com/free) | Google Cloud incl. Vertex AI / Gemini | $300 credit for new customers (90 days) plus 20+ always-free products | $300 | G 💳 | — | 2026-12-11 |
+| S | [Qiniu Conatus free tokens](https://www.qiniu.com/ai/free-models/conatus-2026) | Qiniu's 1M-context blended model API (OpenAI/Anthropic compatible) | 100M tokens per day free during the promotion | ≈$100 | 📱 🪪 | 2026-12-31 | 2026-12-11 |
+| A | [AMD AI Developer Program credit](https://developer.amd.com/cloud-credit/) | AMD Instinct GPU cloud for developers | Introductory $100 AMD Developer Cloud GPU credit (about 50 GPU-hours) after review | $100 | ✉️ 📝 | — | 2026-12-11 |
+| A | [Cloud9 x JetBrains hackathon codes](https://cloud9.devpost.com) | Online hackathon; every registrant gets JetBrains licences | 1 All Products Pack code + 1 AI Ultimate code (2 months each) per registrant, while supplies last | ≈$120 | ✉️ | 2027-01-12 | 2026-12-11 |
+| A | [E2B $100](https://e2b.dev) | Secure cloud sandboxes for AI agents to run code | $100 of usage credit on the Hobby plan | $100 | ✉️ 💳 | — | 2026-12-11 |
+| A | [Kiro Pro first-upgrade trial](https://app.kiro.dev) | AWS's agentic AI IDE | First Free->Pro upgrade: rest of the month free plus 500 trial credits | ≈$40 | ✉️ 💳 | — | 2026-12-11 |
+| A | [Meta Muse Ember 1.1 free week](https://openrouter.ai/meta/muse-ember-1.1:free) | Meta's new 1M-context model, free for a launch week | $0 calls on OpenRouter (meta/muse-ember-1.1:free) and Meta API during launch week | ≈$20 | ✉️ | 2026-12-15 | 2026-12-11 |
+| A | [Nebius AI Builder Program](https://dev.nebius.com/builders) | Open-model inference API and GPU cloud | About $125 in credits: Token Factory $25, AI Cloud $25, plus partner credits (Tavily, Toloka) | $125 | ✉️ 📝 | — | 2026-12-11 |
+| A | [Volcengine Ark new-user quota](https://console.volcengine.com/ark) | ByteDance Doubao model API platform | 500K free tokens per model across Doubao Seed models; safe mode stops at the limit | ≈$15 | 📱 | — | 2026-12-11 |
+| A | [Voyage AI free tokens](https://dash.voyageai.com) | Top-ranked embedding and rerank models | First 200M tokens free per model (voyage-4 family, code, rerank, multimodal) | ≈$100 | ✉️ | — | 2026-12-11 |
+| B | [Runway welcome credits](https://app.runwayml.com) | Leading AI video generation suite (Gen-4) | 125 one-time credits on the Free plan | ≈$12 | ✉️ | — | 2026-12-11 |
+
+### Daily check-ins
+
+| Tier | Product | What it is | Offer | Value | Needs | Ends | Verified |
+|---|---|---|---|---|---|---|---|
+| B | [Altare](https://altare.gg) ⚠️ | Free always-on cloud containers and app/game-server hosting | Always Free team resources (no expiry) plus daily Bolts: 13.33/day +0.67 per streak day (max 20); Bolts buy permanent RAM/CPU | ≈$4/mo | ✉️ | — | 2026-12-11 |
+| B | [Dreamina](https://dreamina.capcut.com) | CapCut's AI image and video generator (international Jimeng) | Daily free credits (about 120/day in the US; amount varies by region); claimable 24 h after the previous claim; expire end of day | ≈$8/mo | ✉️ | — | 2026-12-11 |
+| B | [Genspark](https://www.genspark.ai) | AI super-agent workspace (research, slides, sheets) | 100 credits per day, each grant expires 24 h later; stops after an unpublished lifetime free allowance | ≈$7.5/mo | ✉️ | — | 2026-12-11 |
+| B | [Kling AI](https://kling.ai) | Kuaishou's AI video and image generator | Free accounts get one login credit pack per month (daily login credits are for paid plans) | ≈$3/mo | ✉️ | — | 2026-12-11 |
+| B | [PixAI](https://pixai.art) | Anime-style AI image generator | 10,000 credits per day from the daily claim, plus a 7-day streak bonus ladder; credits do not expire | ≈$7/mo | ✉️ | — | 2026-12-11 |
+| B | [PixVerse](https://app.pixverse.ai) | AI video generator | 30 credits per day on first login after 00:00 UTC (same-day expiry), plus 60 at sign-up | ≈$5/mo | ✉️ | — | 2026-12-11 |
+
+### Evergreen free tiers
+
+| Tier | Product | What it is | Offer | Value | Needs | Ends | Verified |
+|---|---|---|---|---|---|---|---|
+| S | [Gemini API free tier](https://aistudio.google.com/api-keys) | Google's Gemini models via AI Studio API key | Free rate-limited access to Gemini Flash / Flash-Lite and Gemma models with an AI Studio key | ≈$20/mo | G | — | 2026-12-11 |
+| S | [JetBrains IDEs non-commercial](https://www.jetbrains.com/non-commercial) | Professional IDEs: WebStorm, Rider, CLion, RustRover, DataGrip... | Full WebStorm, Rider, CLion, RustRover, RubyMine and DataGrip free for non-commercial use (yearly renewal) | ≈$25/mo | ✉️ | — | 2026-12-11 |
+| S | [Kaggle Notebooks GPU](https://www.kaggle.com/code) | Free GPU/TPU Jupyter notebooks | About 30 GPU-hours per week (P100/T4) plus TPU quota in Kaggle Notebooks | ≈$40/mo | ✉️ 📱 | — | 2026-12-11 |
+| S | [Oracle Cloud Always Free](https://signup.cloud.oracle.com) | Lifetime free cloud VMs, storage and databases | Ampere A1 ARM 2 OCPU + 12 GB, 2 AMD micro VMs, 200 GB block, 20 GB object storage, 10 TB/mo egress, 2 Autonomous DBs | ≈$30/mo | ✉️ 📱 💳 | — | 2026-12-11 |
+| A | [Cloudflare Workers AI](https://dash.cloudflare.com) | Serverless AI inference API at the edge | 10,000 Neurons per day free on the Workers Free plan (resets 00:00 UTC), plus Workers free requests | ≈$10/mo | ✉️ | — | 2026-12-11 |
+| A | [GitHub Codespaces](https://github.com/codespaces) | Cloud dev environments in the browser | 120 core-hours (60 h on 2-core) and 15 GB storage per month for personal accounts | ≈$12/mo | 🐙 | — | 2026-12-11 |
+| A | [GitHub Copilot Free](https://github.com/copilot) | AI pair programmer in VS Code, JetBrains and GitHub | 2,000 code completions per month plus a limited AI-credit allowance for chat and agent mode; no card | $10/mo | 🐙 | — | 2026-12-12 |
+| A | [Google Flow](https://flow.google.com) | Google's Veo video + Nano Banana image studio | 50 credits per day (about 5 Veo 3.1 Lite clips), no rollover | ≈$15/mo | G | — | 2026-12-11 |
+| A | [ModelScope API-Inference](https://modelscope.cn/my/myaccesstoken) | Free OpenAI-compatible API for Qwen, DeepSeek, GLM, Kimi... | Daily free quota (about 2,000 calls/day class) on many open models plus free CPU notebooks | ≈$15/mo | ✉️ 🪪 | — | 2026-12-11 |
+| A | [NVIDIA NIM free endpoints](https://build.nvidia.com) | OpenAI-compatible hosted endpoints for top open models | Dozens of 'Free Endpoint' models (Kimi, GLM, Nemotron...) at ~40 RPM for prototyping, no token billing | ≈$20/mo | ✉️ 📱 | — | 2026-12-11 |
+| A | [OpenRouter free models](https://openrouter.ai/models?max_price=0) | One API for hundreds of LLMs, incl. ':free' variants | Free ':free' models at 20 RPM and 50 requests/day (1,000/day after ever buying $10 of credit) | ≈$10/mo | ✉️ | — | 2026-12-11 |
+| A | [Z.ai GLM Flash models](https://z.ai) | Zhipu GLM API (international) with free Flash models | GLM-4.7-Flash (200K ctx), GLM-4.6V-Flash vision, CogView/CogVideoX Flash at $0, no cap | ≈$10/mo | ✉️ | — | 2026-12-11 |
+| B | [Bolt.new Free](https://bolt.new) | Chat-to-app full-stack builder in the browser | 1M tokens per month (300K/day cap) on the Free plan | ≈$3/mo | ✉️ | — | 2026-12-11 |
+| B | [ElevenLabs Free](https://elevenlabs.io/app) | Leading AI voice, TTS, dubbing and music platform | 10,000 credits per month (about 10 min of TTS); non-commercial with attribution; no rollover | ≈$3/mo | ✉️ | — | 2026-12-12 |
+| B | [Groq free plan](https://console.groq.com/keys) | Ultra-fast LLM inference API | Free access to gpt-oss-120b/20b, Qwen and Whisper with daily request caps | ≈$5/mo | ✉️ | — | 2026-12-11 |
+| B | [Krea Free](https://www.krea.ai) | Real-time AI image and video generator | 100 compute units per day, no rollover | ≈$5/mo | ✉️ | — | 2026-12-11 |
+| B | [Leonardo.Ai Free](https://app.leonardo.ai) | AI image and video generation suite | 150 fast tokens per day, no rollover | ≈$6/mo | ✉️ | — | 2026-12-11 |
+| B | [Lovable Free](https://lovable.dev) | Chat-to-app full-stack website builder | 5 build credits per day (max 30/month) plus monthly Cloud and AI grants | ≈$7.5/mo | ✉️ | — | 2026-12-12 |
+| B | [Manus Free](https://manus.im) | General-purpose autonomous AI agent | 300 credits refreshed daily, use-it-or-lose-it, capped at 1,500 per month | ≈$7.5/mo | ✉️ | — | 2026-12-11 |
+| B | [Render free tier](https://dashboard.render.com/register) | PaaS for web services, static sites and Postgres | Free web service (750 h/mo, sleeps after 15 min idle), static sites, Key Value, Postgres (30 days) | ≈$7/mo | ✉️ | — | 2026-12-11 |
+| B | [Suno Free](https://suno.com) | Leading AI music generator | 50 credits per day (about 10 songs on the free model); no commercial rights | ≈$6/mo | G | — | 2026-12-11 |
+| B | [v0 Free](https://v0.app) | Vercel's AI UI / front-end generator | $5 of credits every month on the Free plan | $5/mo | ✉️ | — | 2026-12-11 |
+
+Legend: ✉️ email · 📱 phone · 💳 card · 🪪 real-name ID · 🐙 GitHub · G Google account · 🖥️ desktop app · 📝 reviewed application · ⚠️ site forbids automation (SOP only). Generated by `freeall catalog readme`.
+<!-- CATALOG:END -->
+
+Values marked ≈ are FreeAll estimates. Offers change, so check `verified` and the official source before you rely on one.
+
+## How it works
+
+```
+catalog/*.yaml ─┐            ┌─ adapters/<channel>.py  claim() · checkin() · balance()
+sop/*.md ───────┼─ freeall ──┼─ core/  scheduler · retry · state · human gate · keyring store
+                │   CLI/MCP  └─ report/ Jinja2 → single-file HTML
+                └─ CI: schema validation, daily link-check, README table regeneration
+```
+
+Adapters are deliberately small. Browser adapters use Playwright with a per-channel persistent profile
+and best-effort selectors. Each one declares `selectors_verified`, and until a maintainer has confirmed it
+against the live site, results carry an `unverified_selectors` flag. API adapters use `httpx` and the
+vendor's official endpoints.
+
+## Contributing
+
+New offers are very welcome, as long as they clear the bar: **high value, official, public**. Read
+[CONTRIBUTING.md](CONTRIBUTING.md), use the *New offer* issue template or send a PR with one YAML file plus
+its SOP. `freeall catalog validate` must pass.
+
+## Disclaimer
+
+FreeAll is not affiliated with any vendor listed. Offers are summarized from public pages and can change
+without notice, so the vendor's terms always win. You are responsible for your own accounts and for
+following each service's terms.
+
+MIT © FreeAll contributors

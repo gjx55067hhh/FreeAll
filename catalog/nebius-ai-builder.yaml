@@ -1,0 +1,27 @@
+id: nebius-ai-builder
+name: Nebius AI Builder Program
+vendor: Nebius
+category: one-time
+tier: A
+what: Open-model inference API and GPU cloud
+what_zh: 开源模型推理/GPU 云
+offer: 'About $125 in credits: Token Factory $25, AI Cloud $25, plus partner credits (Tavily, Toloka)'
+offer_zh: 约 125 美元：推理 25 + GPU 云 25 + 合作方赠金
+value_usd:
+  once: 125
+requirements:
+- email
+- application
+regions:
+- global
+url: https://dev.nebius.com/builders
+source_url: https://dev.nebius.com/builders
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: Application is reviewed; codes arrive by email and expire 90 days after issue.
+tags:
+- gpu
+- api

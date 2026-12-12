@@ -1,0 +1,27 @@
+id: docker-sandboxes-250
+name: Docker Sandboxes $250
+vendor: Docker
+category: one-time
+tier: S
+what: Cloud microVM sandboxes for coding agents
+what_zh: Docker 编程智能体云沙箱
+offer: One-time $250 compute credit (instead of the standard $25); credit lasts 6 months after redemption
+offer_zh: 一次性 250 美元算力（平时 25 美元），兑换后 6 个月有效
+value_usd:
+  once: 250
+requirements:
+- email
+- card
+regions:
+- global
+url: https://www.docker.com/c/sbx-promo/
+source_url: https://www.docker.com/c/sbx-promo/
+verified: '2026-12-11'
+expires: '2027-01-31'
+status: active
+automation:
+  tos: unknown
+notes: Sign up by 2027-01-31 11:59 PM PT. Card required; only charged above $250.
+tags:
+- cloud
+- agent

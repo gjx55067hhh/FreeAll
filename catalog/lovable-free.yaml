@@ -1,0 +1,26 @@
+id: lovable-free
+name: Lovable Free
+vendor: Lovable
+category: evergreen
+tier: B
+what: Chat-to-app full-stack website builder
+what_zh: 对话生成网站/全栈应用
+offer: 5 build credits per day (max 30/month) plus monthly Cloud and AI grants
+offer_zh: 每天 5 个建造点（每月上限 30）+ 每月 Cloud/AI 赠送额度
+value_usd:
+  monthly: 7.5
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://lovable.dev
+source_url: https://docs.lovable.dev/introduction/plans-and-credits
+verified: '2026-12-12'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- coding
+- ai

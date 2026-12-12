@@ -1,0 +1,28 @@
+id: kiro-pro-trial
+name: Kiro Pro first-upgrade trial
+vendor: AWS (Kiro)
+category: one-time
+tier: A
+what: AWS's agentic AI IDE
+what_zh: 亚马逊 AI 智能体 IDE
+offer: 'First Free->Pro upgrade: rest of the month free plus 500 trial credits'
+offer_zh: 首次升级 Pro：当月剩余免费 + 500 试用积分
+value_usd:
+  once: 40
+  estimate: true
+requirements:
+- email
+- card
+regions:
+- global
+url: https://app.kiro.dev
+source_url: https://kiro.dev/pricing
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: Card required; cancel before the next billing date to stay free. Upgrading on the 1st gives a full month.
+tags:
+- coding
+- ide

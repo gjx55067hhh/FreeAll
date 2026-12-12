@@ -1,0 +1,35 @@
+id: altare
+name: Altare
+vendor: Altare
+category: daily-checkin
+tier: B
+what: Free always-on cloud containers and app/game-server hosting
+what_zh: 永久免费云主机/容器
+offer: 'Always Free team resources (no expiry) plus daily Bolts: 13.33/day +0.67 per streak day (max 20); Bolts buy permanent RAM/CPU'
+offer_zh: 永久免费套餐 + 每日签到 Bolts（13.33 起，连签递增，上限 20），可兑换永久资源
+value_usd:
+  monthly: 4
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://altare.gg
+source_url: https://altare.gg/en/help/billing/daily-rewards-and-streaks
+verified: '2026-12-11'
+expires: null
+status: active
+checkin:
+  cadence: daily
+  reset: 00:00 UTC
+  manual: true
+  streak: true
+automation:
+  tos: forbidden
+  adapter: altare
+  note: 'Altare''s terms ban automating reward claims: SOP-only reminder, the human clicks.'
+notes: Bolts require a linked Discord account.
+notes_zh: 领取 Bolts 需先绑定 Discord。
+tags:
+- cloud
+- hosting

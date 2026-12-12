@@ -1,0 +1,28 @@
+id: muse-ember-free-week
+name: Meta Muse Ember 1.1 free week
+vendor: Meta
+category: one-time
+tier: A
+what: Meta's new 1M-context model, free for a launch week
+what_zh: Meta 新模型 Muse Ember 1.1 限时免费周
+offer: $0 calls on OpenRouter (meta/muse-ember-1.1:free) and Meta API during launch week
+offer_zh: 上线周内 OpenRouter / Meta API 免费调用
+value_usd:
+  once: 20
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://openrouter.ai/meta/muse-ember-1.1:free
+source_url: https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1
+verified: '2026-12-11'
+expires: '2026-12-15'
+status: active
+automation:
+  tos: unknown
+notes: Ends 2026-12-15 23:59 PST. The direct Meta API route places a temporary card hold; OpenRouter does not.
+tags:
+- api
+- llm
+- limited-time

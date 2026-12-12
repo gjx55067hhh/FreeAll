@@ -1,0 +1,27 @@
+id: krea-free
+name: Krea Free
+vendor: Krea
+category: evergreen
+tier: B
+what: Real-time AI image and video generator
+what_zh: 实时 AI 图片/视频生成
+offer: 100 compute units per day, no rollover
+offer_zh: 每天 100 计算单位，不累积
+value_usd:
+  monthly: 5
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://www.krea.ai
+source_url: https://www.krea.ai/pricing
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- image
+- video
+- ai

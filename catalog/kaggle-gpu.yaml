@@ -1,0 +1,28 @@
+id: kaggle-gpu
+name: Kaggle Notebooks GPU
+vendor: Google
+category: evergreen
+tier: S
+what: Free GPU/TPU Jupyter notebooks
+what_zh: 免费 GPU/TPU 云笔记本
+offer: About 30 GPU-hours per week (P100/T4) plus TPU quota in Kaggle Notebooks
+offer_zh: 每周约 30 小时免费 GPU（P100/T4）+ TPU 配额
+value_usd:
+  monthly: 40
+  estimate: true
+requirements:
+- email
+- phone
+regions:
+- global
+url: https://www.kaggle.com/code
+source_url: https://www.kaggle.com/docs/efficient-gpu-usage
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: Phone verification is needed to enable GPU.
+tags:
+- gpu
+- ml

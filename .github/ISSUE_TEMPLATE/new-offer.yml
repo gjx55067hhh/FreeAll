@@ -1,0 +1,52 @@
+name: New offer
+description: Suggest a high-value, official, public free offer
+title: "[offer] "
+labels: ["new-offer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Admission bar:** official and public, from a leading product or worth ≥ ~$10/month (≥ ~$50 one-time),
+        claimable by an individual. No crypto, no referral farming, no multi-accounting tricks. See CONTRIBUTING.md.
+  - type: input
+    id: product
+    attributes: {label: Product and vendor, placeholder: "e.g. Deepgram (Deepgram Inc.)"}
+    validations: {required: true}
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [one-time, daily-checkin, evergreen]
+    validations: {required: true}
+  - type: textarea
+    id: offer
+    attributes: {label: What you get, description: "As the vendor states it, with amounts."}
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: Official source URL, description: "The vendor's own page stating the offer (https)."}
+    validations: {required: true}
+  - type: checkboxes
+    id: requirements
+    attributes:
+      label: Requirements
+      options:
+        - label: email
+        - label: phone
+        - label: card
+        - label: real-name ID
+        - label: GitHub / Google account
+        - label: application / review
+  - type: input
+    id: regions
+    attributes: {label: Regions, placeholder: "global, or e.g. US, CN; and where it is NOT available"}
+  - type: input
+    id: expires
+    attributes: {label: Deadline, placeholder: "YYYY-MM-DD or none"}
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Red lines
+      options:
+        - label: This is an official public offer, and claiming it needs no second account, fake identity or bypass.
+          required: true

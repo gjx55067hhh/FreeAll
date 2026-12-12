@@ -1,0 +1,27 @@
+id: e2b-100
+name: E2B $100
+vendor: E2B
+category: one-time
+tier: A
+what: Secure cloud sandboxes for AI agents to run code
+what_zh: AI 智能体代码沙箱云
+offer: $100 of usage credit on the Hobby plan
+offer_zh: Hobby 套餐 100 美元额度
+value_usd:
+  once: 100
+requirements:
+- email
+- card
+regions:
+- global
+url: https://e2b.dev
+source_url: https://e2b.dev/pricing
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: A small refundable card verification may be required before the API unlocks.
+tags:
+- agent
+- sandbox

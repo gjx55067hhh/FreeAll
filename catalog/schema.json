@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://freeall.dev/schema/offer.json",
+  "title": "FreeAll offer",
+  "description": "One high-value, official, public free offer. One file per offer: catalog/<id>.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "name", "vendor", "category", "tier", "what", "what_zh", "offer", "offer_zh",
+    "requirements", "regions", "url", "source_url", "verified", "expires", "status", "automation"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$", "description": "Stable slug; must equal the file name."},
+    "name": {"type": "string", "minLength": 2, "maxLength": 60},
+    "vendor": {"type": "string", "minLength": 2, "maxLength": 60},
+    "category": {"enum": ["one-time", "daily-checkin", "evergreen"], "description": "one-time = claim once (signup credit, promo, hackathon perk); daily-checkin = you must act on a cadence to receive it; evergreen = free tier / quota that refreshes on its own."},
+    "tier": {"enum": ["S", "A", "B"], "description": "S: >= $50/mo or >= $200 one-time, or category-defining. A: >= $10/mo or >= $50 one-time. B: leading product, real but smaller value."},
+    "what": {"type": "string", "minLength": 5, "maxLength": 120, "description": "One line: what the product is (English)."},
+    "what_zh": {"type": "string", "minLength": 2, "maxLength": 80},
+    "offer": {"type": "string", "minLength": 5, "maxLength": 240, "description": "What you get, as the vendor states it (English)."},
+    "offer_zh": {"type": "string", "minLength": 2, "maxLength": 160},
+    "value_usd": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "monthly": {"type": "number", "minimum": 0},
+        "once": {"type": "number", "minimum": 0},
+        "estimate": {"type": "boolean", "description": "true when the dollar figure is a FreeAll estimate, not a vendor list price."}
+      }
+    },
+    "requirements": {
+      "type": "array", "uniqueItems": true, "minItems": 1,
+      "items": {"enum": ["email", "phone", "card", "id", "github", "google", "desktop-app", "application"]},
+      "description": "What the human must provide. phone/card/id/captcha steps are ALWAYS done by the human."
+    },
+    "regions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^(global|[A-Z]{2})$"}},
+    "not_available_in": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z]{2}$"}},
+    "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+    "claim_url": {"type": "string", "format": "uri", "pattern": "^https://"},
+    "source_url": {"type": "string", "format": "uri", "pattern": "^https://", "description": "Official page that states the offer."},
+    "verified": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "expires": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Last day the offer can be claimed (YYYY-MM-DD), or null for no announced end."},
+    "status": {"enum": ["active", "expired", "dead", "changed"]},
+    "checkin": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "cadence": {"enum": ["daily", "monthly", "cooldown"]},
+        "reset": {"type": "string", "description": "When the grant resets, e.g. '00:00 UTC'."},
+        "cooldown_hours": {"type": "number", "minimum": 1},
+        "manual": {"type": "boolean", "description": "true when a click/visit is needed; false when it is granted on login."},
+        "streak": {"type": "boolean"}
+      }
+    },
+    "automation": {
+      "type": "object", "additionalProperties": false, "required": ["tos"],
+      "properties": {
+        "tos": {"enum": ["allowed", "forbidden", "unknown"], "description": "forbidden => SOP-only, adapters must not automate."},
+        "adapter": {"type": "string", "description": "Adapter module in freeall/adapters (defaults to the generic stub)."},
+        "note": {"type": "string"}
+      }
+    },
+    "notes": {"type": "string", "maxLength": 400},
+    "notes_zh": {"type": "string", "maxLength": 300},
+    "tags": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9-]+$"}},
+    "last_checked": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+  }
+}

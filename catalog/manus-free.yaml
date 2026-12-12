@@ -1,0 +1,28 @@
+id: manus-free
+name: Manus Free
+vendor: Manus
+category: evergreen
+tier: B
+what: General-purpose autonomous AI agent
+what_zh: 通用 AI 智能体
+offer: 300 credits refreshed daily, use-it-or-lose-it, capped at 1,500 per month
+offer_zh: 每天自动补到 300 积分（不累积），每月上限 1,500
+value_usd:
+  monthly: 7.5
+  estimate: true
+requirements:
+- email
+regions:
+- global
+not_available_in:
+- CN
+url: https://manus.im
+source_url: https://help.manus.im/en/articles/11985189
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- agent
+- ai

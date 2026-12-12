@@ -1,0 +1,28 @@
+id: openrouter-free
+name: OpenRouter free models
+vendor: OpenRouter
+category: evergreen
+tier: A
+what: One API for hundreds of LLMs, incl. ':free' variants
+what_zh: 统一的大模型路由 API（含免费模型）
+offer: Free ':free' models at 20 RPM and 50 requests/day (1,000/day after ever buying $10 of credit)
+offer_zh: 免费模型每天 50 次（累计充值 10 美元后 1,000 次/天），20 RPM
+value_usd:
+  monthly: 10
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://openrouter.ai/models?max_price=0
+source_url: https://openrouter.ai/docs/api_reference/limits
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: allowed
+  adapter: openrouter
+  note: Balance read via the official key API.
+tags:
+- api
+- llm

@@ -1,0 +1,30 @@
+id: kling
+name: Kling AI
+vendor: Kuaishou
+category: daily-checkin
+tier: B
+what: Kuaishou's AI video and image generator
+what_zh: 快手可灵 AI 视频/图片
+offer: Free accounts get one login credit pack per month (daily login credits are for paid plans)
+offer_zh: 免费账号每月可领一次登录积分（每日登录积分仅限付费会员）
+value_usd:
+  monthly: 3
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://kling.ai
+source_url: https://kling.ai/docs/point-policy
+verified: '2026-12-11'
+expires: null
+status: active
+checkin:
+  cadence: monthly
+  reset: 1st of month
+  manual: true
+automation:
+  tos: unknown
+tags:
+- video
+- ai

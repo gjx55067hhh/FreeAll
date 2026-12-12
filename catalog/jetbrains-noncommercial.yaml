@@ -1,0 +1,27 @@
+id: jetbrains-noncommercial
+name: JetBrains IDEs non-commercial
+vendor: JetBrains
+category: evergreen
+tier: S
+what: 'Professional IDEs: WebStorm, Rider, CLion, RustRover, DataGrip...'
+what_zh: JetBrains 全家 IDE 非商用免费
+offer: Full WebStorm, Rider, CLion, RustRover, RubyMine and DataGrip free for non-commercial use (yearly renewal)
+offer_zh: WebStorm/Rider/CLion/RustRover/RubyMine/DataGrip 非商业用途免费（按年续）
+value_usd:
+  monthly: 25
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://www.jetbrains.com/non-commercial
+source_url: https://www.jetbrains.com/non-commercial
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: Hobby, learning and open-source use only.
+tags:
+- coding
+- ide

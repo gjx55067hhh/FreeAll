@@ -1,0 +1,28 @@
+id: groq-free
+name: Groq free plan
+vendor: Groq
+category: evergreen
+tier: B
+what: Ultra-fast LLM inference API
+what_zh: 超快 LLM 推理 API
+offer: Free access to gpt-oss-120b/20b, Qwen and Whisper with daily request caps
+offer_zh: 免费调用 gpt-oss-120b/20b、Qwen、Whisper（按日限次）
+value_usd:
+  monthly: 5
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://console.groq.com/keys
+source_url: https://console.groq.com/docs/rate-limits
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: Groq announced lower free limits (10 RPM / 100 RPD) from 2026-12-14.
+notes_zh: 2026-12-14 起免费额度下调。
+tags:
+- api
+- llm

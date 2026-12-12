@@ -1,0 +1,28 @@
+id: nvidia-nim-free
+name: NVIDIA NIM free endpoints
+vendor: NVIDIA
+category: evergreen
+tier: A
+what: OpenAI-compatible hosted endpoints for top open models
+what_zh: NVIDIA 托管开源模型 API（免费端点）
+offer: Dozens of 'Free Endpoint' models (Kimi, GLM, Nemotron...) at ~40 RPM for prototyping, no token billing
+offer_zh: 数十个免费端点模型（Kimi/GLM/Nemotron 等），约 40 RPM，原型开发不计 token
+value_usd:
+  monthly: 20
+  estimate: true
+requirements:
+- email
+- phone
+regions:
+- global
+url: https://build.nvidia.com
+source_url: https://build.nvidia.com/settings/api-keys
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: SMS verification fails in some regions.
+tags:
+- api
+- llm

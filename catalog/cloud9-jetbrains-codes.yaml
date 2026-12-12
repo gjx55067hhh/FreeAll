@@ -1,0 +1,27 @@
+id: cloud9-jetbrains-codes
+name: Cloud9 x JetBrains hackathon codes
+vendor: JetBrains / Devpost
+category: one-time
+tier: A
+what: Online hackathon; every registrant gets JetBrains licences
+what_zh: 线上黑客松，报名即送 JetBrains 授权
+offer: 1 All Products Pack code + 1 AI Ultimate code (2 months each) per registrant, while supplies last
+offer_zh: 每位报名者 All Products Pack + AI Ultimate 各 2 个月（送完即止）
+value_usd:
+  once: 120
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://cloud9.devpost.com
+source_url: https://cloud9.devpost.com/rules
+verified: '2026-12-11'
+expires: '2027-01-12'
+status: active
+automation:
+  tos: unknown
+notes: Join by 2027-01-12 11:00 PST.
+tags:
+- hackathon
+- coding

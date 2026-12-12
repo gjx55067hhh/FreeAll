@@ -1,0 +1,198 @@
+{%- macro t(en, zh) -%}<span class="en">{{ en }}</span><span class="zh">{{ zh }}</span>{%- endmacro -%}
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="FreeAll {{ version }}">
+<title>FreeAll · {{ today }}</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#16181d;--muted:#6b7280;--line:#e7e5df;--accent:#0f766e;--accent-soft:#e6f4f1;
+--warn:#b45309;--warn-soft:#fdf3e3;--bad:#b42318;--bad-soft:#fdecea;--ok:#15803d;--ok-soft:#e9f7ee;--radius:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a20;--ink:#eceef2;--muted:#9aa1ad;--line:#262a33;
+--accent:#2dd4bf;--accent-soft:#11302c;--warn:#fbbf24;--warn-soft:#33270f;--bad:#f87171;--bad-soft:#3a1816;--ok:#4ade80;--ok-soft:#12301d}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+[data-lang=en] .zh,[data-lang=zh] .en{display:none}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0f766e,#22c55e);display:grid;place-items:center;
+color:#fff;font-weight:800;letter-spacing:-.5px}
+h1{font-size:20px;margin:0;letter-spacing:-.2px}.sub{color:var(--muted);font-size:13px}
+.lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+nav a{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.stat b{display:block;font-size:24px;letter-spacing:-.5px}.stat span{color:var(--muted);font-size:12.5px}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 8px;margin-bottom:18px}
+h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+h2 small{color:var(--muted);font-weight:500;font-size:12.5px}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}.muted{color:var(--muted);font-size:13px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.s-ok,.s-already{background:var(--ok-soft);color:var(--ok)}.s-failed,.s-login_expired{background:var(--bad-soft);color:var(--bad)}
+.s-needs_human,.s-reminder{background:var(--warn-soft);color:var(--warn)}.s-skipped,.s-not_supported{background:var(--line);color:var(--muted)}
+.tier{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:12px;font-weight:800;margin-right:6px}
+.tS{background:#fde68a;color:#78350f}.tA{background:var(--accent-soft);color:var(--accent)}.tB{background:var(--line);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding-bottom:10px}
+.asset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.asset .bal{font-size:20px;font-weight:700;letter-spacing:-.3px}.asset .bal small{font-size:12px;color:var(--muted);font-weight:500}
+.asset.bad{border-color:var(--bad)}
+.todo{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.todo:last-child{border-bottom:0}
+.dot{width:8px;height:8px;border-radius:50%;margin-top:8px;flex:none}.d-bad{background:var(--bad)}.d-warn{background:var(--warn)}.d-new{background:var(--accent)}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+h3{font-size:13px;color:var(--muted);margin:4px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.set{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border-bottom:0}
+input[type=time]{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font:inherit}
+.sw{position:relative;width:42px;height:24px;display:inline-block}.sw input{opacity:0;width:0;height:0}
+.sw i{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:.2s;cursor:pointer}
+.sw i:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw input:checked+i{background:var(--accent)}.sw input:checked+i:before{transform:translateX(18px)}
+.sw input:disabled+i{opacity:.4;cursor:not-allowed}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 12px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12.5px;display:none}
+.empty{color:var(--muted);padding:6px 0 14px}
+footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:24px}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}
+td.hide-sm,th.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">F</div>
+    <div><h1>{{ t("Your free-offer report", "你的福利日报") }}</h1>
+    <div class="sub">{{ today }} · {{ t("generated", "生成于") }} {{ generated }} · FreeAll {{ version }}</div></div></div>
+  <button class="lang" id="lang" type="button">中文 / EN</button>
+</header>
+<nav><a href="#today">{{ t("Today","今日") }}</a><a href="#assets">{{ t("My assets","我的资产") }}</a>
+<a href="#todo">{{ t("To-do","待办") }}</a><a href="#settings">{{ t("Settings","设置") }}</a></nav>
+
+<div class="stats">
+  <div class="stat"><b>{{ summary.ok }}/{{ summary.total }}</b><span>{{ t("check-ins done today","今日签到完成") }}</span></div>
+  <div class="stat"><b>{% if summary.gained %}{% for u, v in summary.gained.items() %}+{{ v|num }}{% if not loop.last %} · {% endif %}{% endfor %}{% else %}—{% endif %}</b>
+    <span>{{ t("gained today","今日新增") }}{% if summary.gained %} ({{ summary.gained.keys()|join(", ") }}){% endif %}</span></div>
+  <div class="stat"><b>{{ summary.failed + summary.human }}</b><span>{{ t("need attention","需要处理") }}</span></div>
+  <div class="stat"><b>{{ summary.best_streak or "—" }}</b><span>{{ t("best streak (days)","最长连签（天）") }}</span></div>
+</div>
+
+<section id="today">
+  <h2>{{ t("Today","今日签到") }} <small>{{ t("daily check-ins","每日签到") }}</small></h2>
+  {% if today_rows %}
+  <table><thead><tr><th>{{ t("Channel","平台") }}</th><th>{{ t("Status","状态") }}</th><th class="num">{{ t("Gained","新增") }}</th>
+  <th class="num">{{ t("Streak","连签") }}</th><th class="hide-sm">{{ t("Note","说明") }}</th></tr></thead><tbody>
+  {% for r in today_rows %}
+  <tr><td><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.name }}</a> <span class="muted">{{ r.time }}</span></td>
+  <td><span class="pill s-{{ r.status }}">{{ t(r.label[0], r.label[1]) }}</span></td>
+  <td class="num">{% if r.gained %}+{{ r.gained|num }} <span class="muted">{{ r.unit }}</span>{% else %}—{% endif %}</td>
+  <td class="num">{{ r.streak or "—" }}</td><td class="hide-sm muted">{{ r.message }}</td></tr>
+  {% endfor %}</tbody></table>
+  {% else %}<div class="empty">{{ t("No check-ins have run today yet. Run `freeall checkin`.","今天还没有签到记录。运行 `freeall checkin`。") }}</div>{% endif %}
+</section>
+
+<section id="assets">
+  <h2>{{ t("My assets","我的资产") }} <small>{{ assets|length }} {{ t("channels","个渠道") }}</small></h2>
+  {% if assets %}<div class="grid">
+  {% for a in assets %}
+  <div class="asset{% if a.login_expired %} bad{% endif %}">
+    <div><span class="tier t{{ a.tier }}">{{ a.tier }}</span><a href="{{ a.url }}" target="_blank" rel="noopener"><b>{{ a.name }}</b></a></div>
+    <div class="bal">{% if a.login_expired %}<span class="pill s-login_expired">{{ t("Login expired","登录失效") }}</span>{% else %}{{ a.balance|num }} <small>{{ a.unit or "" }}</small>{% endif %}</div>
+    <div class="muted">{{ t(a.what, a.what_zh) }}</div>
+    <div class="muted">{% if a.expires %}{{ t("Expires","到期") }}: {{ a.expires }} · {% endif %}{{ t("Value","价值") }} {{ a.value }}</div>
+  </div>
+  {% endfor %}</div>
+  {% else %}<div class="empty">{{ t("Nothing tracked yet. Run `freeall init`.","还没有追踪的渠道。运行 `freeall init`。") }}</div>{% endif %}
+</section>
+
+<section id="todo">
+  <h2>{{ t("To-do","待办") }}</h2>
+  <div class="cols">
+    <div><h3>{{ t("Needs you","需要你本人") }}</h3>
+      {% for h in human %}<div class="todo"><span class="dot d-bad"></span><div><b>{{ h.name }}</b><div class="muted">{{ h.text }}</div></div></div>
+      {% else %}<div class="empty">{{ t("Nothing. 🎉","没有待处理。🎉") }}</div>{% endfor %}</div>
+    <div><h3>{{ t("Expiring soon","即将截止") }}</h3>
+      {% for e in expiring %}<div class="todo"><span class="dot d-warn"></span><div><a href="{{ e.url }}" target="_blank" rel="noopener"><b>{{ e.name }}</b></a>
+      <div class="muted">{{ t(e.offer, e.offer_zh) }}</div><div class="muted"><b>{{ e.days }}</b> {{ t("days left","天后截止") }} ({{ e.expires }})</div></div></div>
+      {% else %}<div class="empty">{{ t("No deadlines in the next 3 weeks.","未来 3 周没有截止。") }}</div>{% endfor %}</div>
+    <div><h3>{{ t("New offers for you","适合你的新福利") }}</h3>
+      {% for n in new %}<div class="todo"><span class="dot d-new"></span><div><span class="tier t{{ n.tier }}">{{ n.tier }}</span><a href="{{ n.url }}" target="_blank" rel="noopener"><b>{{ n.name }}</b></a>
+      <div class="muted">{{ t(n.offer, n.offer_zh) }}</div><div class="muted">{{ n.value }} · <code>freeall claim {{ n.id }}</code></div></div></div>
+      {% else %}<div class="empty">{{ t("You have claimed everything you are eligible for.","你能领的都领了。") }}</div>{% endfor %}</div>
+  </div>
+</section>
+
+<section id="settings">
+  <h2>{{ t("Settings","设置") }} <small>{{ t("check-in channels and times","签到渠道与时间") }}</small></h2>
+  <div class="set"><div><b>{{ t("Daily check-in time","每日签到时间") }}</b><div class="muted">{{ t("Local time. Channels without their own time use this.","本地时间；未单独设置的渠道都用这个时间。") }}
+    {% if schedule.installed %}· {{ t("installed via","已安装：") }} {{ schedule.installed }}{% endif %}</div></div>
+    <input type="time" id="g-time" value="{{ schedule.time }}"><span></span></div>
+  {% for s in settings %}
+  <div class="set" data-id="{{ s.id }}"><div><b>{{ s.name }}</b>
+    <div class="muted">{% if s.tos == "forbidden" %}⚠️ {{ t("Site forbids automation: you get a reminder, you click.","该站禁止自动化：只提醒，需你手动点。") }}
+    {% elif s.cadence == "cooldown" %}{{ t("Claimable every","每隔") }} {{ s.cooldown|int }}h {{ t("(cooldown; hourly catch-up handles it)","（冷却制，每小时补签）") }}
+    {% elif s.cadence == "monthly" %}{{ t("Monthly claim","每月领取") }}{% else %}{{ t("Resets","重置") }} {{ s.reset }}{% endif %}
+    {% if not s.eligible %} · {{ t("not eligible with your settings","按你的条件不可用") }}{% endif %}</div></div>
+    <input type="time" class="c-time" value="{{ s.time }}" title="per-channel time (optional)">
+    <label class="sw"><input type="checkbox" class="c-on" {% if s.enabled %}checked{% endif %} {% if not s.eligible %}disabled{% endif %}><i></i></label>
+  </div>
+  {% endfor %}
+  <div class="row"><button class="btn" id="save" type="button">{{ t("Save settings","保存设置") }}</button>
+    <button class="btn ghost" id="export" type="button">{{ t("Export config snippet","导出配置片段") }}</button>
+    <span class="muted" id="msg"></span></div>
+  <pre id="snippet"></pre>
+</section>
+
+<footer>{{ t("Catalog","目录") }}: {{ catalog_count }} {{ t("active offers","项有效福利") }} · {{ eligible_count }} {{ t("eligible for you","项适合你") }} ·
+{{ t("Official public offers only. One person, one account. Phone, card, ID and captcha are always done by you.","只收录官方公开福利；一人一号；手机、银行卡、实名、验证码一律由你本人完成。") }}
+<br>{{ t("Everything in this report stays on your machine.","本报告所有数据都只在你本机。") }}</footer>
+</div>
+<script id="ctx" type="application/json">{{ context_json|safe }}</script>
+<script>
+(function(){
+  var ctx = JSON.parse(document.getElementById('ctx').textContent);
+  var root = document.documentElement;
+  var saved = null; try { saved = localStorage.getItem('freeall-lang'); } catch(e) {}
+  var lang = saved || ((navigator.language||'').toLowerCase().indexOf('zh')===0 ? 'zh' : 'en');
+  function setLang(l){ root.dataset.lang = l; root.lang = l==='zh'?'zh-CN':'en'; try{localStorage.setItem('freeall-lang', l);}catch(e){} }
+  setLang(lang);
+  document.getElementById('lang').onclick = function(){ setLang(root.dataset.lang==='zh'?'en':'zh'); };
+  function collect(){
+    var out = {time: document.getElementById('g-time').value || ctx.time, channels: {}};
+    document.querySelectorAll('.set[data-id]').forEach(function(el){
+      out.channels[el.dataset.id] = {enabled: el.querySelector('.c-on').checked, time: el.querySelector('.c-time').value || ''};
+    });
+    return out;
+  }
+  function yaml(s){
+    var y = 'schedule:\n  time: "' + s.time + '"\nchannels:\n';
+    Object.keys(s.channels).forEach(function(k){ var c = s.channels[k];
+      y += '  ' + k + ':\n    enabled: ' + c.enabled + '\n' + (c.time ? '    time: "' + c.time + '"\n' : ''); });
+    return y;
+  }
+  var msg = document.getElementById('msg'), pre = document.getElementById('snippet');
+  function showSnippet(){ var s = collect(); pre.textContent = '# freeall settings apply -   (paste this, then Ctrl-D)\n' + yaml(s);
+    pre.style.display = 'block'; if (navigator.clipboard) navigator.clipboard.writeText(yaml(s)).catch(function(){}); }
+  document.getElementById('export').onclick = showSnippet;
+  document.getElementById('save').onclick = function(){
+    var s = collect();
+    if (!ctx.serve) { showSnippet(); msg.textContent = root.dataset.lang==='zh'
+      ? '静态报告无法直接写回：运行 `freeall serve` 后在本地页面保存，或复制下方片段。'
+      : 'Static report: run `freeall serve` to save in place, or copy the snippet below.'; return; }
+    fetch(ctx.serve.endpoint, {method:'POST', headers:{'Content-Type':'application/json','X-FreeAll-Token':ctx.serve.token}, body: JSON.stringify(s)})
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||r.status); return j; }); })
+      .then(function(j){ msg.textContent = (root.dataset.lang==='zh' ? '已保存 ✓ ' : 'Saved ✓ ') + (j.schedule||''); })
+      .catch(function(e){ msg.textContent = 'Error: ' + e.message; });
+  };
+})();
+</script>
+</body>
+</html>

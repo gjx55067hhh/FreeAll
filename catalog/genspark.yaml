@@ -1,0 +1,31 @@
+id: genspark
+name: Genspark
+vendor: Genspark
+category: daily-checkin
+tier: B
+what: AI super-agent workspace (research, slides, sheets)
+what_zh: AI 超级智能体工作台
+offer: 100 credits per day, each grant expires 24 h later; stops after an unpublished lifetime free allowance
+offer_zh: 每天登录送 100 积分（24 小时过期，终身免费总量有限）
+value_usd:
+  monthly: 7.5
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://www.genspark.ai
+source_url: https://www.genspark.ai/helpcenter/credits-guide
+verified: '2026-12-11'
+expires: null
+status: active
+checkin:
+  cadence: daily
+  reset: 24h rolling
+  manual: false
+automation:
+  tos: unknown
+  adapter: genspark
+tags:
+- agent
+- ai

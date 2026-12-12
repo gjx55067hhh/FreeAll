@@ -1,0 +1,25 @@
+name: Offer broken
+description: An offer changed, expired, or its SOP/adapter no longer works
+title: "[broken] "
+labels: ["offer-broken"]
+body:
+  - type: input
+    id: id
+    attributes: {label: Offer id, placeholder: "e.g. pixai (see `freeall list`)"}
+    validations: {required: true}
+  - type: dropdown
+    id: what
+    attributes:
+      label: What is wrong
+      options: [Offer ended or changed, Link is dead, SOP steps are wrong, Adapter fails (selectors), Other]
+    validations: {required: true}
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: |
+        What you saw and when. For adapter failures paste `freeall checkin <id> --json` output.
+        **Do not paste emails, balances, cookies, keys or screenshots showing account details.**
+  - type: input
+    id: source
+    attributes: {label: Official page showing the change (if any)}

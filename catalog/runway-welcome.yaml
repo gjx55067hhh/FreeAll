@@ -1,0 +1,26 @@
+id: runway-welcome
+name: Runway welcome credits
+vendor: Runway
+category: one-time
+tier: B
+what: Leading AI video generation suite (Gen-4)
+what_zh: 顶级 AI 视频（Gen 系列）
+offer: 125 one-time credits on the Free plan
+offer_zh: 免费版一次性 125 积分
+value_usd:
+  once: 12
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://app.runwayml.com
+source_url: https://runwayml.com/pricing
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- video
+- ai

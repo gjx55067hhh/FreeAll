@@ -1,0 +1,26 @@
+id: azure-200
+name: Azure free account $200
+vendor: Microsoft
+category: one-time
+tier: S
+what: Microsoft Azure incl. Azure OpenAI / Foundry
+what_zh: 微软 Azure（含 Azure OpenAI）
+offer: $200 credit for 30 days, 12 months of popular services, 65+ always-free services
+offer_zh: 200 美元 30 天赠金 + 12 个月热门服务 + 65 项永久免费
+value_usd:
+  once: 200
+requirements:
+- email
+- phone
+- card
+regions:
+- global
+url: https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account
+source_url: https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- cloud

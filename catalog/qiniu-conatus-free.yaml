@@ -1,0 +1,28 @@
+id: qiniu-conatus-free
+name: Qiniu Conatus free tokens
+vendor: Qiniu Cloud
+category: one-time
+tier: S
+what: Qiniu's 1M-context blended model API (OpenAI/Anthropic compatible)
+what_zh: 七牛云 Conatus 免费大模型（100 万上下文）
+offer: 100M tokens per day free during the promotion
+offer_zh: 活动期间每天 1 亿 token 免费
+value_usd:
+  once: 100
+  estimate: true
+requirements:
+- phone
+- id
+regions:
+- CN
+url: https://www.qiniu.com/ai/free-models/conatus-2026
+source_url: https://www.qiniu.com/ai/free-models/conatus-2026
+verified: '2026-12-11'
+expires: '2026-12-31'
+status: active
+automation:
+  tos: unknown
+tags:
+- api
+- llm
+- limited-time

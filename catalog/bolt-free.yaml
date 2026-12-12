@@ -1,0 +1,26 @@
+id: bolt-free
+name: Bolt.new Free
+vendor: StackBlitz
+category: evergreen
+tier: B
+what: Chat-to-app full-stack builder in the browser
+what_zh: 浏览器里对话生成全栈 App
+offer: 1M tokens per month (300K/day cap) on the Free plan
+offer_zh: 免费版每月 100 万 token（每天上限 30 万）
+value_usd:
+  monthly: 3
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://bolt.new
+source_url: https://bolt.new/pricing
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- coding
+- ai

@@ -1,0 +1,29 @@
+id: gemini-api-free
+name: Gemini API free tier
+vendor: Google
+category: evergreen
+tier: S
+what: Google's Gemini models via AI Studio API key
+what_zh: 谷歌 Gemini 大模型 API 免费档
+offer: Free rate-limited access to Gemini Flash / Flash-Lite and Gemma models with an AI Studio key
+offer_zh: AI Studio Key 免费调用 Gemini Flash / Flash-Lite / Gemma（限速）
+value_usd:
+  monthly: 20
+  estimate: true
+requirements:
+- google
+regions:
+- global
+not_available_in:
+- CN
+url: https://aistudio.google.com/api-keys
+source_url: https://ai.google.dev/gemini-api/docs/rate-limits
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: Not available from mainland China; some accounts are not offered the free tier.
+tags:
+- api
+- llm

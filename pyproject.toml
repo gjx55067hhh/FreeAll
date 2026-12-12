@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "freeall"
+version = "0.1.0"
+description = "Agent-first collector for the world's high-value free offers: one-time credits, daily check-ins and evergreen free tiers."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "FreeAll contributors" }]
+keywords = ["free-tier", "credits", "agent", "mcp", "check-in", "automation"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "typer>=0.12",
+  "httpx>=0.27",
+  "jinja2>=3.1",
+  "pyyaml>=6.0",
+  "jsonschema>=4.21",
+  "keyring>=25",
+  "cryptography>=42",
+]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.45"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+freeall = "freeall.cli:app"
+freeall-mcp = "freeall.mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/OWNER/FreeAll"
+Issues = "https://github.com/OWNER/FreeAll/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["freeall"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"catalog" = "freeall/_data/catalog"
+"sop" = "freeall/_data/sop"
+"report/templates" = "freeall/_data/templates"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["B008", "E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

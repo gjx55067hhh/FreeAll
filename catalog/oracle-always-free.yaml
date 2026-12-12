@@ -1,0 +1,31 @@
+id: oracle-always-free
+name: Oracle Cloud Always Free
+vendor: Oracle
+category: evergreen
+tier: S
+what: Lifetime free cloud VMs, storage and databases
+what_zh: 永久免费云主机
+offer: Ampere A1 ARM 2 OCPU + 12 GB, 2 AMD micro VMs, 200 GB block, 20 GB object storage, 10 TB/mo egress, 2 Autonomous DBs
+offer_zh: ARM 2 核 12G + 2 台 AMD 小鸡 + 200G 块存储 + 每月 10TB 流量 + 2 个自治数据库，永久免费
+value_usd:
+  monthly: 30
+  estimate: true
+requirements:
+- email
+- phone
+- card
+regions:
+- global
+url: https://www.oracle.com/cloud/free/
+claim_url: https://signup.cloud.oracle.com
+source_url: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: Idle VMs (<20% use over 7 days) can be reclaimed; 'out of capacity' is common for A1.
+notes_zh: 闲置实例可能被回收；A1 常见库存不足。
+tags:
+- cloud
+- vm

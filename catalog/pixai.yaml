@@ -1,0 +1,33 @@
+id: pixai
+name: PixAI
+vendor: PixAI
+category: daily-checkin
+tier: B
+what: Anime-style AI image generator
+what_zh: 二次元 AI 绘图
+offer: 10,000 credits per day from the daily claim, plus a 7-day streak bonus ladder; credits do not expire
+offer_zh: 每日签到领 10,000 积分 + 7 天连签奖励，积分不过期
+value_usd:
+  monthly: 7
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://pixai.art
+source_url: https://docs.pixai.art/docs/pricing/credits-earn
+verified: '2026-12-11'
+expires: null
+status: active
+checkin:
+  cadence: daily
+  reset: 00:00 UTC
+  manual: true
+  streak: true
+automation:
+  tos: unknown
+  adapter: pixai
+notes: Daily claim needs a verified email.
+tags:
+- image
+- ai

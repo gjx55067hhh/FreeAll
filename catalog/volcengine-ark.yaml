@@ -1,0 +1,26 @@
+id: volcengine-ark
+name: Volcengine Ark new-user quota
+vendor: ByteDance Volcengine
+category: one-time
+tier: A
+what: ByteDance Doubao model API platform
+what_zh: 火山方舟（豆包大模型 API）
+offer: 500K free tokens per model across Doubao Seed models; safe mode stops at the limit
+offer_zh: 每个模型 50 万免费 token（安心体验模式到量即停不扣费）
+value_usd:
+  once: 15
+  estimate: true
+requirements:
+- phone
+regions:
+- CN
+url: https://console.volcengine.com/ark
+source_url: https://docs.volcengine.com/docs/ark/free-inference-quota
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- api
+- llm

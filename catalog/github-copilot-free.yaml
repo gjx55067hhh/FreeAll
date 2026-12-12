@@ -1,0 +1,26 @@
+id: github-copilot-free
+name: GitHub Copilot Free
+vendor: GitHub (Microsoft)
+category: evergreen
+tier: A
+what: AI pair programmer in VS Code, JetBrains and GitHub
+what_zh: GitHub 官方 AI 写代码助手
+offer: 2,000 code completions per month plus a limited AI-credit allowance for chat and agent mode; no card
+offer_zh: 每月 2,000 次补全 + 少量对话/智能体额度，无需信用卡
+value_usd:
+  monthly: 10
+requirements:
+- github
+regions:
+- global
+url: https://github.com/features/copilot/plans
+claim_url: https://github.com/copilot
+source_url: https://docs.github.com/en/copilot/get-started/plans
+verified: '2026-12-12'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- coding
+- ai

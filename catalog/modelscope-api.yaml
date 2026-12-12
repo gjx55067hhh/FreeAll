@@ -1,0 +1,29 @@
+id: modelscope-api
+name: ModelScope API-Inference
+vendor: Alibaba ModelScope
+category: evergreen
+tier: A
+what: Free OpenAI-compatible API for Qwen, DeepSeek, GLM, Kimi...
+what_zh: 魔搭社区免费模型推理 API
+offer: Daily free quota (about 2,000 calls/day class) on many open models plus free CPU notebooks
+offer_zh: 每日免费调用额度（Qwen/DeepSeek/GLM/Kimi 等）+ 免费 CPU Notebook
+value_usd:
+  monthly: 15
+  estimate: true
+requirements:
+- email
+- id
+regions:
+- CN
+url: https://modelscope.cn/my/myaccesstoken
+source_url: https://www.modelscope.cn/docs/model-service/API-Inference/limits
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: Requires a real-name verified Alibaba Cloud account.
+notes_zh: 需绑定已实名的阿里云账号。
+tags:
+- api
+- llm

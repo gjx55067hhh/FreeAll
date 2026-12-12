@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="FreeAll demo placeholder">
+  <rect width="760" height="300" rx="16" fill="#16181d"/>
+  <circle cx="26" cy="24" r="6" fill="#ff5f57"/><circle cx="46" cy="24" r="6" fill="#febc2e"/><circle cx="66" cy="24" r="6" fill="#28c840"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#e5e7eb">
+    <text x="28" y="72"><tspan fill="#2dd4bf">$</tspan> freeall init</text>
+    <text x="28" y="98" fill="#9aa1ad">Saved ~/.freeall/config.yaml · Eligible: 31 of 43 offers</text>
+    <text x="28" y="132"><tspan fill="#2dd4bf">$</tspan> freeall schedule</text>
+    <text x="28" y="158" fill="#9aa1ad">What time should the daily check-in run? default 09:10, OK? [09:10]</text>
+    <text x="28" y="192"><tspan fill="#2dd4bf">$</tspan> freeall checkin</text>
+    <text x="28" y="218"><tspan fill="#4ade80">ok</tspan>        pixai      +18,000 credits   streak 2</text>
+    <text x="28" y="242"><tspan fill="#fbbf24">reminder</tspan>  altare     open the daily page and claim by hand</text>
+    <text x="28" y="276" fill="#6b7280">demo GIF coming soon</text>
+  </g>
+</svg>

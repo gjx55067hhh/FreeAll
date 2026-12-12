@@ -1,0 +1,27 @@
+id: voyage-ai-tokens
+name: Voyage AI free tokens
+vendor: Voyage AI (MongoDB)
+category: one-time
+tier: A
+what: Top-ranked embedding and rerank models
+what_zh: 顶级向量/重排模型 API
+offer: First 200M tokens free per model (voyage-4 family, code, rerank, multimodal)
+offer_zh: 每个模型前 2 亿 token 免费
+value_usd:
+  once: 100
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://dash.voyageai.com
+source_url: https://docs.voyageai.com/docs/pricing
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: Batch API excluded; rate limits are low until a card is added.
+tags:
+- api
+- rag

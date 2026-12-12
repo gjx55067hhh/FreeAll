@@ -1,0 +1,29 @@
+id: suno-free
+name: Suno Free
+vendor: Suno
+category: evergreen
+tier: B
+what: Leading AI music generator
+what_zh: 顶级 AI 音乐生成
+offer: 50 credits per day (about 10 songs on the free model); no commercial rights
+offer_zh: 每天 50 积分（约 10 首歌），无商用权
+value_usd:
+  monthly: 6
+  estimate: true
+requirements:
+- google
+regions:
+- global
+not_available_in:
+- CN
+url: https://suno.com
+source_url: https://help.suno.com/en/articles/2418177
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: 'No plain email sign-up: Google / Apple / Discord / Microsoft / phone.'
+tags:
+- music
+- ai

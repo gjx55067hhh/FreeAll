@@ -1,0 +1,29 @@
+id: google-flow
+name: Google Flow
+vendor: Google
+category: evergreen
+tier: A
+what: Google's Veo video + Nano Banana image studio
+what_zh: 谷歌 Veo 视频/图片创作
+offer: 50 credits per day (about 5 Veo 3.1 Lite clips), no rollover
+offer_zh: 每天 50 积分（约 5 条 Veo 3.1 Lite 视频），不累积
+value_usd:
+  monthly: 15
+  estimate: true
+requirements:
+- google
+regions:
+- global
+not_available_in:
+- CN
+url: https://flow.google.com
+source_url: https://support.google.com/flow/answer/16526234
+verified: '2026-12-11'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: 18+, supported regions only.
+tags:
+- video
+- ai
