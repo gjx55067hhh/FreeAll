@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .. import paths
+from . import clock
 
 MAX_RUNS = 2000
 
@@ -17,7 +18,7 @@ def path() -> Path:
 
 
 def now() -> dt.datetime:
-    return dt.datetime.now(dt.UTC).astimezone()
+    return clock.now()
 
 
 def load(p: Path | None = None) -> dict[str, Any]:
@@ -35,15 +36,27 @@ def save(state: dict[str, Any], p: Path | None = None) -> None:
     tmp.replace(p)
 
 
-def record(state: dict[str, Any], channel: str, action: str, result: dict[str, Any]) -> None:
-    ts = now().isoformat(timespec="seconds")
-    state["runs"].append({"ts": ts, "channel": channel, "action": action, **result})
+def record(
+    state: dict[str, Any], channel: str, action: str, result: dict[str, Any], ts: dt.datetime | None = None
+) -> None:
+    when = ts or now()
+    ts_s = when.isoformat(timespec="seconds")
+    runs = state["runs"]
+    runs.append({"ts": ts_s, "channel": channel, "action": action, **result})
+    if len(runs) > 1 and clock.to_local(runs[-2]["ts"]) > when:  # back-filled: keep runs in time order
+        runs.sort(key=lambda r: clock.to_local(r["ts"]))
+    ts = ts_s
     ch = state["channels"].setdefault(channel, {})
+    newer = any(r["channel"] == channel and clock.to_local(r["ts"]) > when for r in runs)
+    if newer:  # an older result arriving late must not overwrite newer balances or todos
+        return
     status = result.get("status")
     if status in {"ok", "already"}:
         ch["last_ok"] = ts
         ch.pop("login_expired", None)
         resolve_todo(state, channel, "login")
+        if action == "checkin":
+            resolve_todo(state, channel, "human")
     if status == "login_expired":
         ch["login_expired"] = ts
         add_todo(state, channel, "login", f"Session expired: run `freeall login {channel}`")
@@ -70,8 +83,13 @@ def resolve_todo(state: dict[str, Any], channel: str, kind: str) -> None:
             t["done"] = True
 
 
-def runs_on(state: dict[str, Any], day: dt.date) -> list[dict[str, Any]]:
-    return [r for r in state["runs"] if dt.datetime.fromisoformat(r["ts"]).date() == day]
+def runs_on(state: dict[str, Any], day: dt.date, tz: dt.tzinfo | None = None) -> list[dict[str, Any]]:
+    """Runs whose time falls on `day` on the user's clock (or on `tz`'s clock when given)."""
+
+    def local(ts: str) -> dt.datetime:
+        return dt.datetime.fromisoformat(ts).astimezone(tz) if tz else clock.to_local(ts)
+
+    return [r for r in state["runs"] if local(r["ts"]).date() == day]
 
 
 def done_today(

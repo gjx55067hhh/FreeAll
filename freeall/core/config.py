@@ -18,6 +18,7 @@ TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
 DEFAULTS: dict[str, Any] = {
     "version": 1,
+    "timezone": None,  # IANA name, e.g. "Asia/Shanghai"; decides when your day starts (default: machine zone)
     "profile": {
         "emails": [],  # used only to pre-fill sign-up forms on this machine
         "region": None,  # ISO country code, e.g. "US", "CN", "JP"

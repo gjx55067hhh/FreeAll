@@ -30,6 +30,7 @@ dependencies = [
   "jsonschema>=4.21",
   "keyring>=25",
   "cryptography>=42",
+  "tzdata; sys_platform == 'win32'",
 ]
 
 [project.optional-dependencies]

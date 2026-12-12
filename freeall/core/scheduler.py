@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from .. import catalog as cat
+from . import clock
 from . import config as cfgmod
 from . import state as st
 
@@ -41,8 +42,15 @@ def _parse_hhmm(s: str) -> dt.time:
 
 
 def is_due(
-    cid: str, offer: cat.Offer | None, cfg: dict[str, Any], state: dict[str, Any], now: dt.datetime | None = None
+    cid: str,
+    offer: cat.Offer | None,
+    cfg: dict[str, Any],
+    state: dict[str, Any],
+    now: dt.datetime | None = None,
+    any_time: bool = False,
 ) -> Due:
+    """Is this channel's check-in due now? any_time=True ignores the time-of-day slot (an external agent
+    that runs on its own schedule asks "what is still open today?")."""
     now = now or st.now()
     chcfg = cfg.get("channels", {}).get(cid, {})
     if not chcfg.get("enabled"):
@@ -52,24 +60,24 @@ def is_due(
         return Due(cid, False, f"login expired — run `freeall login {cid}`")
     at = _parse_hhmm(cfgmod.channel_time(cfg, cid))
     slot = now.replace(hour=at.hour, minute=at.minute, second=0, microsecond=0)
-    if now < slot:
+    if not any_time and now < slot:
         return Due(cid, False, f"scheduled at {at:%H:%M}", slot)
-    if offer is not None and offer.tos == "forbidden":
-        return Due(cid, True, "reminder only (site forbids automation)")
     nxt = chstate.get("next_eligible")
     if nxt:
-        nxt_dt = dt.datetime.fromisoformat(nxt)
+        nxt_dt = clock.to_local(nxt)
         if now < nxt_dt:
             return Due(cid, False, f"cooldown until {nxt_dt:%Y-%m-%d %H:%M}", nxt_dt)
         return Due(cid, True, "cooldown elapsed")
     cadence = (offer.data.get("checkin", {}) if offer else {}).get("cadence", "daily")
     if cadence == "monthly":
         last = chstate.get("last_ok")
-        if last and dt.datetime.fromisoformat(last).strftime("%Y-%m") == now.strftime("%Y-%m"):
+        if last and clock.to_local(last).strftime("%Y-%m") == now.strftime("%Y-%m"):
             return Due(cid, False, "already claimed this month")
         return Due(cid, True, "monthly claim")
     if st.done_today(state, cid, day=now.date()):
         return Due(cid, False, "done today")
+    if offer is not None and offer.tos == "forbidden":
+        return Due(cid, True, "reminder only (site forbids automation)")
     return Due(cid, True, "due")
 
 

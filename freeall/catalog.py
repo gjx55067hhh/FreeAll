@@ -13,6 +13,7 @@ import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 
 from . import paths
+from .core import clock
 
 CATEGORIES = ("one-time", "daily-checkin", "evergreen")
 CATEGORY_LABEL = {
@@ -29,6 +30,7 @@ TIER_ORDER = {"S": 0, "A": 1, "B": 2}
 class Offer:
     data: dict[str, Any]
     path: Path | None = None
+    local: bool = False  # from the user's own FREEALL_HOME/catalog, not the public catalog
 
     def __getattr__(self, key: str) -> Any:  # convenient read access: offer.name
         try:
@@ -50,13 +52,13 @@ class Offer:
         return self.data.get("automation", {}).get("adapter") or "stub"
 
     def is_expired(self, today: dt.date | None = None) -> bool:
-        today = today or dt.date.today()
+        today = today or clock.today()
         exp = self.expires_date
         return self.data.get("status") in {"expired", "dead"} or (exp is not None and exp < today)
 
     def days_left(self, today: dt.date | None = None) -> int | None:
         exp = self.expires_date
-        return None if exp is None else (exp - (today or dt.date.today())).days
+        return None if exp is None else (exp - (today or clock.today())).days
 
     def value_label(self) -> str:
         v = self.data.get("value_usd") or {}
@@ -85,13 +87,27 @@ def _files(directory: Path | None = None) -> list[Path]:
     return sorted((directory or paths.catalog_dir()).glob("*.yaml"))
 
 
-def load(directory: Path | None = None, include_inactive: bool = True) -> list[Offer]:
-    offers = []
-    for f in _files(directory):
-        data = yaml.safe_load(f.read_text(encoding="utf-8"))
-        o = Offer(data, f)
-        if include_inactive or o.status == "active":
-            offers.append(o)
+def load(directory: Path | None = None, include_inactive: bool = True, local: bool = True) -> list[Offer]:
+    """Public catalog plus, when `directory` is not given, the user's local offers (see paths.local_catalog_dir).
+
+    A local offer may not reuse a public id; such files are ignored (`freeall catalog validate --local` says why).
+    """
+    offers: list[Offer] = []
+    seen: set[str] = set()
+    sources = [directory or paths.catalog_dir()]
+    if directory is None and local:
+        extra = paths.local_catalog_dir()
+        if extra is not None:
+            sources.append(extra)
+    for i, src in enumerate(sources):
+        for f in _files(src):
+            data = yaml.safe_load(f.read_text(encoding="utf-8"))
+            if not isinstance(data, dict) or "id" not in data or data["id"] in seen:
+                continue
+            seen.add(data["id"])
+            o = Offer(data, f, local=i > 0)
+            if include_inactive or o.status == "active":
+                offers.append(o)
     return sorted(offers, key=lambda o: (CATEGORIES.index(o.category), TIER_ORDER[o.tier], o.id))
 
 
@@ -102,11 +118,21 @@ def get(offer_id: str, directory: Path | None = None) -> Offer:
     raise KeyError(f"unknown offer '{offer_id}' (see `freeall list`)")
 
 
-def validate(directory: Path | None = None, sop_directory: Path | None = None) -> ValidationReport:
-    """Schema + cross-field rules. Used by tests, CI and `freeall catalog validate`."""
+def validate(directory: Path | None = None, sop_directory: Path | None = None, local: bool = False) -> ValidationReport:
+    """Schema + cross-field rules. Used by tests, CI and `freeall catalog validate`.
+
+    local=True checks the user's own offers instead: same schema, no SOP or value rule, and ids must not
+    collide with the public catalog.
+    """
     rep = ValidationReport()
     validator = Draft202012Validator(schema(), format_checker=FormatChecker())
     seen: set[str] = set()
+    public_ids: set[str] = set()
+    if local:
+        public_ids = {o.id for o in load(paths.catalog_dir())}
+        directory = directory or paths.local_catalog_dir()
+        if directory is None:
+            return rep
     sops = sop_directory or paths.sop_dir()
     for f in _files(directory):
         try:
@@ -124,11 +150,15 @@ def validate(directory: Path | None = None, sop_directory: Path | None = None) -
             rep.errors.append(f"{f.name}: id '{oid}' must match file name")
         if oid in seen:
             rep.errors.append(f"{f.name}: duplicate id '{oid}'")
+        if oid in public_ids:
+            rep.errors.append(f"{f.name}: id '{oid}' is already in the public catalog; track it there instead")
         seen.add(oid)
         if data.get("category") == "daily-checkin" and "checkin" not in data:
             rep.errors.append(f"{f.name}: daily-checkin offers need a 'checkin' block")
         if data.get("checkin", {}).get("cadence") == "cooldown" and not data["checkin"].get("cooldown_hours"):
             rep.errors.append(f"{f.name}: cadence 'cooldown' needs cooldown_hours")
+        if local:
+            continue
         if not (sops / f"{oid}.md").is_file():
             rep.errors.append(f"{f.name}: missing SOP sop/{oid}.md")
         if not data.get("value_usd") and data.get("tier") in {"S", "A"}:

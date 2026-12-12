@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 import httpx
 
 from . import catalog as cat
+from .core import clock
 
 UA = "Mozilla/5.0 (compatible; FreeAll-linkcheck/0.1; +https://github.com/OWNER/FreeAll)"
 DEAD_CODES = {404, 410}
@@ -25,8 +26,8 @@ def check_url(client: httpx.Client, url: str) -> tuple[str, str]:
 
 
 def run(today: dt.date | None = None, write: bool = True, client: httpx.Client | None = None) -> list[dict]:
-    today = today or dt.date.today()
-    offers = cat.load()
+    today = today or clock.today()
+    offers = cat.load(local=False)
     client = client or httpx.Client(follow_redirects=True, timeout=20, headers={"User-Agent": UA})
     urls = sorted({o.source_url for o in offers} | {o.url for o in offers})
     with ThreadPoolExecutor(8) as ex:

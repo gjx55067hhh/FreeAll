@@ -39,3 +39,14 @@ def home() -> Path:
     with contextlib.suppress(OSError):
         p.chmod(0o700)
     return p
+
+
+def local_catalog_dir() -> Path | None:
+    """Your own offers that are not in the public catalog (hackathon perks, invites): FREEALL_HOME/catalog/*.yaml.
+
+    Same schema as catalog/*.yaml, no SOP needed. Set FREEALL_NO_LOCAL_CATALOG=1 to ignore it.
+    """
+    if os.environ.get("FREEALL_NO_LOCAL_CATALOG"):
+        return None
+    d = Path(os.environ.get("FREEALL_HOME") or Path.home() / ".freeall") / "catalog"
+    return d if d.is_dir() else None
