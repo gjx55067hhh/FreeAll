@@ -5,7 +5,7 @@
 - Category: `evergreen` · Tier: **S** · Regions: global (not in CN)
 - Needs: google
 - Claim: https://aistudio.google.com/api-keys
-- Official source: https://ai.google.dev/gemini-api/docs/rate-limits (verified 2026-12-11)
+- Official source: https://aistudio.google.com/docs/rate-limits (verified 2026-12-11)
 - Automation: `unknown`
 
 ## Steps

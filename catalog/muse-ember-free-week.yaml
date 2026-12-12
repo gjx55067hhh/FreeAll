@@ -16,12 +16,13 @@ regions:
 - global
 url: https://openrouter.ai/meta/muse-ember-1.1:free
 source_url: https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1
-verified: '2026-12-11'
-expires: '2026-12-15'
+verified: '2026-12-12'
+expires: '2026-12-14'
 status: active
 automation:
   tos: unknown
-notes: Ends 2026-12-15 23:59 PST. The direct Meta API route places a temporary card hold; OpenRouter does not.
+notes: 'Meta''s announcement: $0 input/output/cached tokens from 2026-12-08 to 2026-12-14 on Meta Model API, OpenRouter, Vercel and others. The direct Meta API route places a temporary card hold; OpenRouter
+  does not.'
 tags:
 - api
 - llm

@@ -5,7 +5,7 @@
 - Category: `evergreen` · Tier: **B** · Regions: global
 - Needs: email
 - Claim: https://console.groq.com/keys
-- Official source: https://console.groq.com/docs/rate-limits (verified 2026-12-11)
+- Official source: https://console.groq.com/docs/rate-limits (verified 2026-12-12)
 - Automation: `unknown`
 
 ## Steps
@@ -17,7 +17,7 @@
 
 ## Watch out
 
-- Groq announced lower free limits (10 RPM / 100 RPD) from 2026-12-14.
+- A cut to 10 RPM / 100 requests per day from 2026-12-14 has been reported (third-party); the official rate-limits page still showed 1K requests/day on 2026-12-12. Re-check after 2026-12-14.
 
 ## Red lines
 

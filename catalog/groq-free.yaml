@@ -16,13 +16,13 @@ regions:
 - global
 url: https://console.groq.com/keys
 source_url: https://console.groq.com/docs/rate-limits
-verified: '2026-12-11'
+verified: '2026-12-12'
 expires: null
 status: active
 automation:
   tos: unknown
-notes: Groq announced lower free limits (10 RPM / 100 RPD) from 2026-12-14.
-notes_zh: 2026-12-14 起免费额度下调。
+notes: A cut to 10 RPM / 100 requests per day from 2026-12-14 has been reported (third-party); the official rate-limits page still showed 1K requests/day on 2026-12-12. Re-check after 2026-12-14.
+notes_zh: 有报道称 2026-12-14 起降为 10 RPM / 每天 100 次（第三方消息）；2026-12-12 官方页面仍为每天 1000 次，12-14 后需复核。
 tags:
 - api
 - llm

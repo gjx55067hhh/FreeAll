@@ -1,0 +1,27 @@
+id: fortytwo-free
+name: Fortytwo free tier
+vendor: Fortytwo
+category: evergreen
+tier: A
+what: OpenAI-compatible LLM API with free :free models
+what_zh: OpenAI 兼容大模型 API（:free 免费模型）
+offer: 'Free tier on :free models: 3M input + 1M output tokens per day, 10 RPM / 250 requests per hour, no card'
+offer_zh: 免费档：每天 300 万输入 + 100 万输出 token，10 RPM / 每小时 250 次，无需绑卡
+value_usd:
+  monthly: 15
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://platform.fortytwo.network
+source_url: https://docs.fortytwo.network/docs/limits
+verified: '2026-12-12'
+expires: null
+status: active
+automation:
+  tos: unknown
+notes: Rolling windows (last 60 min / 24 h), shared by all keys. Free prompts may be used to improve the service.
+tags:
+- api
+- llm

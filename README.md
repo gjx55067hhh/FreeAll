@@ -101,7 +101,7 @@ Categories: **one-time** (signup credits, limited-time promos, hackathon perks, 
 Tiers: **S** ≥ $50/mo or ≥ $200 one-time, or category-defining · **A** ≥ $10/mo or ≥ $50 one-time · **B** leading product, real but smaller.
 
 <!-- CATALOG:START -->
-**43** active offers — One-time claims: **15** · Daily check-ins: **6** · Evergreen free tiers: **22**
+**46** active offers — One-time claims: **15** · Daily check-ins: **7** · Evergreen free tiers: **24**
 
 ### One-time claims
 
@@ -112,12 +112,12 @@ Tiers: **S** ≥ $50/mo or ≥ $200 one-time, or category-defining · **A** ≥ 
 | S | [Deepgram $200](https://console.deepgram.com/signup) | Speech-to-text, TTS and voice-agent API | $200 free credit, no card, credit does not expire | $200 | ✉️ | — | 2026-12-11 |
 | S | [Docker Sandboxes $250](https://www.docker.com/c/sbx-promo/) | Cloud microVM sandboxes for coding agents | One-time $250 compute credit (instead of the standard $25); credit lasts 6 months after redemption | $250 | ✉️ 💳 | 2027-01-31 | 2026-12-11 |
 | S | [Google Cloud $300 trial](https://cloud.google.com/free) | Google Cloud incl. Vertex AI / Gemini | $300 credit for new customers (90 days) plus 20+ always-free products | $300 | G 💳 | — | 2026-12-11 |
-| S | [Qiniu Conatus free tokens](https://www.qiniu.com/ai/free-models/conatus-2026) | Qiniu's 1M-context blended model API (OpenAI/Anthropic compatible) | 100M tokens per day free during the promotion | ≈$100 | 📱 🪪 | 2026-12-31 | 2026-12-11 |
+| S | [Qiniu Conatus free tokens](https://www.qiniu.com/ai/free-models/conatus-2026) | Qiniu's 1M-context blended model API (OpenAI/Anthropic compatible) | 100M tokens per day free during the promotion | ≈$100 | 📱 🪪 | 2026-12-31 | 2026-12-12 |
 | A | [AMD AI Developer Program credit](https://developer.amd.com/cloud-credit/) | AMD Instinct GPU cloud for developers | Introductory $100 AMD Developer Cloud GPU credit (about 50 GPU-hours) after review | $100 | ✉️ 📝 | — | 2026-12-11 |
 | A | [Cloud9 x JetBrains hackathon codes](https://cloud9.devpost.com) | Online hackathon; every registrant gets JetBrains licences | 1 All Products Pack code + 1 AI Ultimate code (2 months each) per registrant, while supplies last | ≈$120 | ✉️ | 2027-01-12 | 2026-12-11 |
 | A | [E2B $100](https://e2b.dev) | Secure cloud sandboxes for AI agents to run code | $100 of usage credit on the Hobby plan | $100 | ✉️ 💳 | — | 2026-12-11 |
 | A | [Kiro Pro first-upgrade trial](https://app.kiro.dev) | AWS's agentic AI IDE | First Free->Pro upgrade: rest of the month free plus 500 trial credits | ≈$40 | ✉️ 💳 | — | 2026-12-11 |
-| A | [Meta Muse Ember 1.1 free week](https://openrouter.ai/meta/muse-ember-1.1:free) | Meta's new 1M-context model, free for a launch week | $0 calls on OpenRouter (meta/muse-ember-1.1:free) and Meta API during launch week | ≈$20 | ✉️ | 2026-12-15 | 2026-12-11 |
+| A | [Meta Muse Ember 1.1 free week](https://openrouter.ai/meta/muse-ember-1.1:free) | Meta's new 1M-context model, free for a launch week | $0 calls on OpenRouter (meta/muse-ember-1.1:free) and Meta API during launch week | ≈$20 | ✉️ | 2026-12-14 | 2026-12-12 |
 | A | [Nebius AI Builder Program](https://dev.nebius.com/builders) | Open-model inference API and GPU cloud | About $125 in credits: Token Factory $25, AI Cloud $25, plus partner credits (Tavily, Toloka) | $125 | ✉️ 📝 | — | 2026-12-11 |
 | A | [Volcengine Ark new-user quota](https://console.volcengine.com/ark) | ByteDance Doubao model API platform | 500K free tokens per model across Doubao Seed models; safe mode stops at the limit | ≈$15 | 📱 | — | 2026-12-11 |
 | A | [Voyage AI free tokens](https://dash.voyageai.com) | Top-ranked embedding and rerank models | First 200M tokens free per model (voyage-4 family, code, rerank, multimodal) | ≈$100 | ✉️ | — | 2026-12-11 |
@@ -128,6 +128,7 @@ Tiers: **S** ≥ $50/mo or ≥ $200 one-time, or category-defining · **A** ≥ 
 | Tier | Product | What it is | Offer | Value | Needs | Ends | Verified |
 |---|---|---|---|---|---|---|---|
 | B | [Altare](https://altare.gg) ⚠️ | Free always-on cloud containers and app/game-server hosting | Always Free team resources (no expiry) plus daily Bolts: 13.33/day +0.67 per streak day (max 20); Bolts buy permanent RAM/CPU | ≈$4/mo | ✉️ | — | 2026-12-11 |
+| B | [Civitai Blue Buzz](https://civitai.com/user/buzz-dashboard) | Model hub with an on-site image/video generator | Free Blue Buzz from daily rewards (first post, reactions, follows, generator feedback) plus 100 at sign-up; spend on SFW generation and LoRA training | ≈$5/mo | ✉️ | — | 2026-12-12 |
 | B | [Dreamina](https://dreamina.capcut.com) | CapCut's AI image and video generator (international Jimeng) | Daily free credits (about 120/day in the US; amount varies by region); claimable 24 h after the previous claim; expire end of day | ≈$8/mo | ✉️ | — | 2026-12-11 |
 | B | [Genspark](https://www.genspark.ai) | AI super-agent workspace (research, slides, sheets) | 100 credits per day, each grant expires 24 h later; stops after an unpublished lifetime free allowance | ≈$7.5/mo | ✉️ | — | 2026-12-11 |
 | B | [Kling AI](https://kling.ai) | Kuaishou's AI video and image generator | Free accounts get one login credit pack per month (daily login credits are for paid plans) | ≈$3/mo | ✉️ | — | 2026-12-11 |
@@ -143,6 +144,7 @@ Tiers: **S** ≥ $50/mo or ≥ $200 one-time, or category-defining · **A** ≥ 
 | S | [Kaggle Notebooks GPU](https://www.kaggle.com/code) | Free GPU/TPU Jupyter notebooks | About 30 GPU-hours per week (P100/T4) plus TPU quota in Kaggle Notebooks | ≈$40/mo | ✉️ 📱 | — | 2026-12-11 |
 | S | [Oracle Cloud Always Free](https://signup.cloud.oracle.com) | Lifetime free cloud VMs, storage and databases | Ampere A1 ARM 2 OCPU + 12 GB, 2 AMD micro VMs, 200 GB block, 20 GB object storage, 10 TB/mo egress, 2 Autonomous DBs | ≈$30/mo | ✉️ 📱 💳 | — | 2026-12-11 |
 | A | [Cloudflare Workers AI](https://dash.cloudflare.com) | Serverless AI inference API at the edge | 10,000 Neurons per day free on the Workers Free plan (resets 00:00 UTC), plus Workers free requests | ≈$10/mo | ✉️ | — | 2026-12-11 |
+| A | [Fortytwo free tier](https://platform.fortytwo.network) | OpenAI-compatible LLM API with free :free models | Free tier on :free models: 3M input + 1M output tokens per day, 10 RPM / 250 requests per hour, no card | ≈$15/mo | ✉️ | — | 2026-12-12 |
 | A | [GitHub Codespaces](https://github.com/codespaces) | Cloud dev environments in the browser | 120 core-hours (60 h on 2-core) and 15 GB storage per month for personal accounts | ≈$12/mo | 🐙 | — | 2026-12-11 |
 | A | [GitHub Copilot Free](https://github.com/copilot) | AI pair programmer in VS Code, JetBrains and GitHub | 2,000 code completions per month plus a limited AI-credit allowance for chat and agent mode; no card | $10/mo | 🐙 | — | 2026-12-12 |
 | A | [Google Flow](https://flow.google.com) | Google's Veo video + Nano Banana image studio | 50 credits per day (about 5 Veo 3.1 Lite clips), no rollover | ≈$15/mo | G | — | 2026-12-11 |
@@ -152,7 +154,8 @@ Tiers: **S** ≥ $50/mo or ≥ $200 one-time, or category-defining · **A** ≥ 
 | A | [Z.ai GLM Flash models](https://z.ai) | Zhipu GLM API (international) with free Flash models | GLM-4.7-Flash (200K ctx), GLM-4.6V-Flash vision, CogView/CogVideoX Flash at $0, no cap | ≈$10/mo | ✉️ | — | 2026-12-11 |
 | B | [Bolt.new Free](https://bolt.new) | Chat-to-app full-stack builder in the browser | 1M tokens per month (300K/day cap) on the Free plan | ≈$3/mo | ✉️ | — | 2026-12-11 |
 | B | [ElevenLabs Free](https://elevenlabs.io/app) | Leading AI voice, TTS, dubbing and music platform | 10,000 credits per month (about 10 min of TTS); non-commercial with attribution; no rollover | ≈$3/mo | ✉️ | — | 2026-12-12 |
-| B | [Groq free plan](https://console.groq.com/keys) | Ultra-fast LLM inference API | Free access to gpt-oss-120b/20b, Qwen and Whisper with daily request caps | ≈$5/mo | ✉️ | — | 2026-12-11 |
+| B | [Groq free plan](https://console.groq.com/keys) | Ultra-fast LLM inference API | Free access to gpt-oss-120b/20b, Qwen and Whisper with daily request caps | ≈$5/mo | ✉️ | — | 2026-12-12 |
+| B | [HeyGen Free plan](https://app.heygen.com) | AI avatar and talking-head video generator | 3 watermarked videos per month, up to 1 minute each, Avatar 6 and Video Agent access, no card | ≈$5/mo | ✉️ | — | 2026-12-12 |
 | B | [Krea Free](https://www.krea.ai) | Real-time AI image and video generator | 100 compute units per day, no rollover | ≈$5/mo | ✉️ | — | 2026-12-11 |
 | B | [Leonardo.Ai Free](https://app.leonardo.ai) | AI image and video generation suite | 150 fast tokens per day, no rollover | ≈$6/mo | ✉️ | — | 2026-12-11 |
 | B | [Lovable Free](https://lovable.dev) | Chat-to-app full-stack website builder | 5 build credits per day (max 30/month) plus monthly Cloud and AI grants | ≈$7.5/mo | ✉️ | — | 2026-12-12 |

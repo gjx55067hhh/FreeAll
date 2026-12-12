@@ -1,0 +1,32 @@
+id: civitai-blue-buzz
+name: Civitai Blue Buzz
+vendor: Civitai
+category: daily-checkin
+tier: B
+what: Model hub with an on-site image/video generator
+what_zh: 模型社区 + 在线图片/视频生成
+offer: Free Blue Buzz from daily rewards (first post, reactions, follows, generator feedback) plus 100 at sign-up; spend on SFW generation and LoRA training
+offer_zh: 每日任务送 Blue Buzz（首帖、点赞、关注、生成反馈等），注册送 100；可用于安全内容生成与 LoRA 训练
+value_usd:
+  monthly: 5
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://civitai.com/user/buzz-dashboard
+source_url: https://education.civitai.com/buzz-colors-blue-yellow-and-green/
+verified: '2026-12-12'
+expires: null
+status: active
+checkin:
+  cadence: daily
+  reset: 00:00 UTC
+  manual: true
+automation:
+  tos: unknown
+notes: Rewards are earned by real activity; the list and caps are on the Buzz Dashboard under "Ways to earn Blue Buzz". Do not farm reactions or follows.
+tags:
+- image
+- video
+- ai

@@ -5,7 +5,7 @@
 - Category: `evergreen` · Tier: **A** · Regions: global
 - Needs: github
 - Claim: https://github.com/codespaces
-- Official source: https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces (verified 2026-12-11)
+- Official source: https://docs.github.com/en/billing/concepts/product-billing/github-codespaces (verified 2026-12-11)
 - Automation: `unknown`
 
 ## Steps

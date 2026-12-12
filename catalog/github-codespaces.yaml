@@ -15,7 +15,7 @@ requirements:
 regions:
 - global
 url: https://github.com/codespaces
-source_url: https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces
+source_url: https://docs.github.com/en/billing/concepts/product-billing/github-codespaces
 verified: '2026-12-11'
 expires: null
 status: active

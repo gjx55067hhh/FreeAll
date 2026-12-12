@@ -1,0 +1,26 @@
+id: heygen-free
+name: HeyGen Free plan
+vendor: HeyGen
+category: evergreen
+tier: B
+what: AI avatar and talking-head video generator
+what_zh: AI 数字人视频生成
+offer: 3 watermarked videos per month, up to 1 minute each, Avatar 6 and Video Agent access, no card
+offer_zh: 每月 3 条带水印视频（每条 ≤1 分钟），可用 Avatar 6 与 Video Agent，无需绑卡
+value_usd:
+  monthly: 5
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://app.heygen.com
+source_url: https://www.heygen.com/pricing
+verified: '2026-12-12'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- video
+- ai

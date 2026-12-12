@@ -79,7 +79,7 @@ freeall report --open   # 打开今日日报
 等级：**S** 每月 ≥ 50 美元或一次性 ≥ 200 美元，或者是该领域标杆 · **A** 每月 ≥ 10 美元或一次性 ≥ 50 美元 · **B** 头部产品，有实际价值但金额较小。
 
 <!-- CATALOG:START -->
-当前收录 **43** 项有效福利 — 一次性领取: **15** · 每日签到: **6** · 长期免费额度: **22**
+当前收录 **46** 项有效福利 — 一次性领取: **15** · 每日签到: **7** · 长期免费额度: **24**
 
 ### 一次性领取
 
@@ -90,12 +90,12 @@ freeall report --open   # 打开今日日报
 | S | [Deepgram $200](https://console.deepgram.com/signup) | 语音转文字/TTS/语音智能体 API | 注册送 200 美元，无需信用卡，不过期 | $200 | ✉️ | — | 2026-12-11 |
 | S | [Docker Sandboxes $250](https://www.docker.com/c/sbx-promo/) | Docker 编程智能体云沙箱 | 一次性 250 美元算力（平时 25 美元），兑换后 6 个月有效 | $250 | ✉️ 💳 | 2027-01-31 | 2026-12-11 |
 | S | [Google Cloud $300 trial](https://cloud.google.com/free) | 谷歌云（含 Vertex AI / Gemini） | 新用户 300 美元赠金（90 天）+ 20 多项永久免费产品 | $300 | G 💳 | — | 2026-12-11 |
-| S | [Qiniu Conatus free tokens](https://www.qiniu.com/ai/free-models/conatus-2026) | 七牛云 Conatus 免费大模型（100 万上下文） | 活动期间每天 1 亿 token 免费 | ≈$100 | 📱 🪪 | 2026-12-31 | 2026-12-11 |
+| S | [Qiniu Conatus free tokens](https://www.qiniu.com/ai/free-models/conatus-2026) | 七牛云 Conatus 免费大模型（100 万上下文） | 活动期间每天 1 亿 token 免费 | ≈$100 | 📱 🪪 | 2026-12-31 | 2026-12-12 |
 | A | [AMD AI Developer Program credit](https://developer.amd.com/cloud-credit/) | AMD Instinct GPU 云 | 审核通过送 100 美元 GPU 云额度（约 50 GPU 时） | $100 | ✉️ 📝 | — | 2026-12-11 |
 | A | [Cloud9 x JetBrains hackathon codes](https://cloud9.devpost.com) | 线上黑客松，报名即送 JetBrains 授权 | 每位报名者 All Products Pack + AI Ultimate 各 2 个月（送完即止） | ≈$120 | ✉️ | 2027-01-12 | 2026-12-11 |
 | A | [E2B $100](https://e2b.dev) | AI 智能体代码沙箱云 | Hobby 套餐 100 美元额度 | $100 | ✉️ 💳 | — | 2026-12-11 |
 | A | [Kiro Pro first-upgrade trial](https://app.kiro.dev) | 亚马逊 AI 智能体 IDE | 首次升级 Pro：当月剩余免费 + 500 试用积分 | ≈$40 | ✉️ 💳 | — | 2026-12-11 |
-| A | [Meta Muse Ember 1.1 free week](https://openrouter.ai/meta/muse-ember-1.1:free) | Meta 新模型 Muse Ember 1.1 限时免费周 | 上线周内 OpenRouter / Meta API 免费调用 | ≈$20 | ✉️ | 2026-12-15 | 2026-12-11 |
+| A | [Meta Muse Ember 1.1 free week](https://openrouter.ai/meta/muse-ember-1.1:free) | Meta 新模型 Muse Ember 1.1 限时免费周 | 上线周内 OpenRouter / Meta API 免费调用 | ≈$20 | ✉️ | 2026-12-14 | 2026-12-12 |
 | A | [Nebius AI Builder Program](https://dev.nebius.com/builders) | 开源模型推理/GPU 云 | 约 125 美元：推理 25 + GPU 云 25 + 合作方赠金 | $125 | ✉️ 📝 | — | 2026-12-11 |
 | A | [Volcengine Ark new-user quota](https://console.volcengine.com/ark) | 火山方舟（豆包大模型 API） | 每个模型 50 万免费 token（安心体验模式到量即停不扣费） | ≈$15 | 📱 | — | 2026-12-11 |
 | A | [Voyage AI free tokens](https://dash.voyageai.com) | 顶级向量/重排模型 API | 每个模型前 2 亿 token 免费 | ≈$100 | ✉️ | — | 2026-12-11 |
@@ -106,6 +106,7 @@ freeall report --open   # 打开今日日报
 | 级 | 产品 | 是什么 | 送什么 | 价值 | 需要 | 截止 | 核实 |
 |---|---|---|---|---|---|---|---|
 | B | [Altare](https://altare.gg) ⚠️ | 永久免费云主机/容器 | 永久免费套餐 + 每日签到 Bolts（13.33 起，连签递增，上限 20），可兑换永久资源 | ≈$4/mo | ✉️ | — | 2026-12-11 |
+| B | [Civitai Blue Buzz](https://civitai.com/user/buzz-dashboard) | 模型社区 + 在线图片/视频生成 | 每日任务送 Blue Buzz（首帖、点赞、关注、生成反馈等），注册送 100；可用于安全内容生成与 LoRA 训练 | ≈$5/mo | ✉️ | — | 2026-12-12 |
 | B | [Dreamina](https://dreamina.capcut.com) | 剪映国际版 AI 图片/视频（海外即梦） | 每日免费积分（美区约 120，各地区不同），距上次领取满 24 小时可再领，当日过期 | ≈$8/mo | ✉️ | — | 2026-12-11 |
 | B | [Genspark](https://www.genspark.ai) | AI 超级智能体工作台 | 每天登录送 100 积分（24 小时过期，终身免费总量有限） | ≈$7.5/mo | ✉️ | — | 2026-12-11 |
 | B | [Kling AI](https://kling.ai) | 快手可灵 AI 视频/图片 | 免费账号每月可领一次登录积分（每日登录积分仅限付费会员） | ≈$3/mo | ✉️ | — | 2026-12-11 |
@@ -121,6 +122,7 @@ freeall report --open   # 打开今日日报
 | S | [Kaggle Notebooks GPU](https://www.kaggle.com/code) | 免费 GPU/TPU 云笔记本 | 每周约 30 小时免费 GPU（P100/T4）+ TPU 配额 | ≈$40/mo | ✉️ 📱 | — | 2026-12-11 |
 | S | [Oracle Cloud Always Free](https://signup.cloud.oracle.com) | 永久免费云主机 | ARM 2 核 12G + 2 台 AMD 小鸡 + 200G 块存储 + 每月 10TB 流量 + 2 个自治数据库，永久免费 | ≈$30/mo | ✉️ 📱 💳 | — | 2026-12-11 |
 | A | [Cloudflare Workers AI](https://dash.cloudflare.com) | Cloudflare 无服务器 AI 推理 API | 每天 10,000 Neurons 免费额度（UTC 0 点重置）+ Workers 免费套餐 | ≈$10/mo | ✉️ | — | 2026-12-11 |
+| A | [Fortytwo free tier](https://platform.fortytwo.network) | OpenAI 兼容大模型 API（:free 免费模型） | 免费档：每天 300 万输入 + 100 万输出 token，10 RPM / 每小时 250 次，无需绑卡 | ≈$15/mo | ✉️ | — | 2026-12-12 |
 | A | [GitHub Codespaces](https://github.com/codespaces) | 浏览器里的云端开发机 | 个人账号每月 120 核时（2 核机器 60 小时）+ 15GB 存储 | ≈$12/mo | 🐙 | — | 2026-12-11 |
 | A | [GitHub Copilot Free](https://github.com/copilot) | GitHub 官方 AI 写代码助手 | 每月 2,000 次补全 + 少量对话/智能体额度，无需信用卡 | $10/mo | 🐙 | — | 2026-12-12 |
 | A | [Google Flow](https://flow.google.com) | 谷歌 Veo 视频/图片创作 | 每天 50 积分（约 5 条 Veo 3.1 Lite 视频），不累积 | ≈$15/mo | G | — | 2026-12-11 |
@@ -130,7 +132,8 @@ freeall report --open   # 打开今日日报
 | A | [Z.ai GLM Flash models](https://z.ai) | 智谱 GLM 国际版 API（Flash 系列免费） | GLM-4.7-Flash、GLM-4.6V-Flash 视觉等 Flash 模型 0 元不限量 | ≈$10/mo | ✉️ | — | 2026-12-11 |
 | B | [Bolt.new Free](https://bolt.new) | 浏览器里对话生成全栈 App | 免费版每月 100 万 token（每天上限 30 万） | ≈$3/mo | ✉️ | — | 2026-12-11 |
 | B | [ElevenLabs Free](https://elevenlabs.io/app) | 顶级 AI 配音/语音/音乐 | 每月 10,000 积分（约 10 分钟语音），非商用需署名，不累积 | ≈$3/mo | ✉️ | — | 2026-12-12 |
-| B | [Groq free plan](https://console.groq.com/keys) | 超快 LLM 推理 API | 免费调用 gpt-oss-120b/20b、Qwen、Whisper（按日限次） | ≈$5/mo | ✉️ | — | 2026-12-11 |
+| B | [Groq free plan](https://console.groq.com/keys) | 超快 LLM 推理 API | 免费调用 gpt-oss-120b/20b、Qwen、Whisper（按日限次） | ≈$5/mo | ✉️ | — | 2026-12-12 |
+| B | [HeyGen Free plan](https://app.heygen.com) | AI 数字人视频生成 | 每月 3 条带水印视频（每条 ≤1 分钟），可用 Avatar 6 与 Video Agent，无需绑卡 | ≈$5/mo | ✉️ | — | 2026-12-12 |
 | B | [Krea Free](https://www.krea.ai) | 实时 AI 图片/视频生成 | 每天 100 计算单位，不累积 | ≈$5/mo | ✉️ | — | 2026-12-11 |
 | B | [Leonardo.Ai Free](https://app.leonardo.ai) | AI 绘图/视频平台 | 每天 150 个快速 token，不累积 | ≈$6/mo | ✉️ | — | 2026-12-11 |
 | B | [Lovable Free](https://lovable.dev) | 对话生成网站/全栈应用 | 每天 5 个建造点（每月上限 30）+ 每月 Cloud/AI 赠送额度 | ≈$7.5/mo | ✉️ | — | 2026-12-12 |

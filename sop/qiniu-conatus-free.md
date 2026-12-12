@@ -5,7 +5,7 @@
 - Category: `one-time` · Tier: **S** · Regions: CN
 - Needs: phone, id
 - Claim: https://www.qiniu.com/ai/free-models/conatus-2026
-- Official source: https://www.qiniu.com/ai/free-models/conatus-2026 (verified 2026-12-11)
+- Official source: https://www.qiniu.com/ai/free-models/conatus-2026 (verified 2026-12-12)
 - **Deadline: 2026-12-31**
 - Automation: `unknown`
 

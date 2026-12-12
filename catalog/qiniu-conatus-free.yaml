@@ -17,7 +17,7 @@ regions:
 - CN
 url: https://www.qiniu.com/ai/free-models/conatus-2026
 source_url: https://www.qiniu.com/ai/free-models/conatus-2026
-verified: '2026-12-11'
+verified: '2026-12-12'
 expires: '2026-12-31'
 status: active
 automation:
@@ -26,3 +26,4 @@ tags:
 - api
 - llm
 - limited-time
+notes: Ends 2026-12-31 23:59 Beijing time. Real-name verification required; 100M tokens/day (1B/day after a single top-up over ¥100 — not needed). Resets 00:00 Beijing time, no rollover.

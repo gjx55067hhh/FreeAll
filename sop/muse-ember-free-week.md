@@ -5,8 +5,8 @@
 - Category: `one-time` · Tier: **A** · Regions: global
 - Needs: email
 - Claim: https://openrouter.ai/meta/muse-ember-1.1:free
-- Official source: https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1 (verified 2026-12-11)
-- **Deadline: 2026-12-15**
+- Official source: https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1 (verified 2026-12-12)
+- **Deadline: 2026-12-14**
 - Automation: `unknown`
 
 ## Steps
@@ -17,7 +17,7 @@
 
 ## Watch out
 
-- Ends 2026-12-15 23:59 PST. The direct Meta API route places a temporary card hold; OpenRouter does not.
+- Meta's announcement: $0 input/output/cached tokens from 2026-12-08 to 2026-12-14 on Meta Model API, OpenRouter, Vercel and others. The direct Meta API route places a temporary card hold; OpenRouter does not.
 
 ## Red lines
 
