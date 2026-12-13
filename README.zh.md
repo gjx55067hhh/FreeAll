@@ -14,6 +14,13 @@
 
 </div>
 
+<div align="center">
+
+⭐ **如果 FreeAll 帮你省了时间或钱，请点个 Star，让更多人看到它。**
+
+</div>
+
+
 ## 为什么做 FreeAll
 
 **痛点。** AI 和开发者大厂其实送了很多东西，只是散落在世界各地：新品发布帖、黑客松奖励、创业扶持计划、长期免费档、
@@ -299,6 +306,10 @@ README 里的图片都由演示数据生成：`python tools/readme_assets.py`。
 
 欢迎提交新福利，只要过得了门槛：**高价值、官方、公开**。请先读 [CONTRIBUTING.md](CONTRIBUTING.md)，用 *New offer*
 issue 模板，或直接提交一个 YAML 文件加对应 SOP 的 PR。`freeall catalog validate` 必须通过。
+
+## Star 趋势
+
+[![Star History Chart](https://api.star-history.com/svg?repos=gjx55067hhh/FreeAll&type=Date&theme=dark)](https://star-history.com/#gjx55067hhh/FreeAll&Date)
 
 ## 免责声明
 

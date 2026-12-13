@@ -14,6 +14,13 @@
 
 </div>
 
+<div align="center">
+
+⭐ **If FreeAll saves you time or money, please give it a star — it helps others find it.**
+
+</div>
+
+
 ## Why FreeAll
 
 **The problem.** The big AI and developer platforms give a lot away, but it is scattered across the world: launch-week posts,
@@ -311,6 +318,10 @@ from demo data with `python tools/readme_assets.py`.
 
 New offers are very welcome if they clear the bar: **high value, official, public**. Read [CONTRIBUTING.md](CONTRIBUTING.md),
 use the *New offer* issue template, or send a PR with one YAML file plus its SOP. `freeall catalog validate` must pass.
+
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=gjx55067hhh/FreeAll&type=Date&theme=dark)](https://star-history.com/#gjx55067hhh/FreeAll&Date)
 
 ## Disclaimer
 
