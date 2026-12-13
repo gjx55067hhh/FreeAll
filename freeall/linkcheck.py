@@ -10,7 +10,7 @@ import httpx
 from . import catalog as cat
 from .core import clock
 
-UA = "Mozilla/5.0 (compatible; FreeAll-linkcheck/0.1; +https://github.com/OWNER/FreeAll)"
+UA = "Mozilla/5.0 (compatible; FreeAll-linkcheck/0.1; +https://github.com/gjx55067hhh/FreeAll)"
 DEAD_CODES = {404, 410}
 # 401/403/429/5xx usually mean bot protection or a blip, not a dead offer.
 

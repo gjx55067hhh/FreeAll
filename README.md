@@ -4,7 +4,8 @@
 
 **An agent-first catalog and daily runner for the high-value free offers of the big AI and developer platforms.**
 
-<!-- CI badges go here once the repository is public: the owner is not decided yet (placeholder `<OWNER>` below). -->
+[![CI](https://github.com/gjx55067hhh/FreeAll/actions/workflows/ci.yml/badge.svg)](https://github.com/gjx55067hhh/FreeAll/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/freeall)](https://pypi.org/project/freeall/)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Agent-first](https://img.shields.io/badge/agent--first-MCP%20%7C%20CLI%20%7C%20SKILL-8A2BE2)
@@ -81,8 +82,7 @@ history, offers you could still claim, and the schedule settings.
 ## Quickstart
 
 ```bash
-# <OWNER> is a placeholder: FreeAll is not published yet. Use the URL of the copy you were given.
-git clone https://github.com/<OWNER>/FreeAll.git && cd FreeAll
+git clone https://github.com/gjx55067hhh/FreeAll.git && cd FreeAll
 pip install -e ".[browser]"            # PyPI release coming; then: pipx install "freeall[browser]"
 python -m playwright install chromium  # only if FreeAll's own browser does the check-ins
 

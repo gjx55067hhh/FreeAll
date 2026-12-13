@@ -42,8 +42,8 @@ freeall = "freeall.cli:main"
 freeall-mcp = "freeall.mcp.server:main"
 
 [project.urls]
-Homepage = "https://github.com/OWNER/FreeAll"
-Issues = "https://github.com/OWNER/FreeAll/issues"
+Homepage = "https://github.com/gjx55067hhh/FreeAll"
+Issues = "https://github.com/gjx55067hhh/FreeAll/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["freeall"]

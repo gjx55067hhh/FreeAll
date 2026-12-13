@@ -166,13 +166,13 @@ def test_report_shows_held_items_ending_soon_and_counts_only_todays_work():
     ext.track(state, cfg, cat.get("kling"))
     ext.track(state, cfg, cat.get("pixai"))
     ext.record(state, cat.get("kling"), "ok", at="2026-12-01T10:00:00+08:00")  # monthly, done this month
-    ctx = report.build_context(cfg, state, now=now)
+    ctx = report.build_context(cfg, state, now=now, generated=now)
     assert [u["id"] for u in ctx["use_soon"]] == ["deepgram-200"] and ctx["use_soon"][0]["days"] == 8
     assert ctx["summary"]["total"] == 1 and ctx["summary"]["pending"] == ["PixAI"]
     ext.track(state, cfg, cat.get("e2b-100"), account_status="needs_user", note="Verify a card")
-    assert report.build_context(cfg, state, now=now)["summary"]["attention"] == 1
+    assert report.build_context(cfg, state, now=now, generated=now)["summary"]["attention"] == 1
     ext.track(state, cfg, cat.get("runway-welcome"), expires="2026-12-01")
-    later = {a["id"]: a for a in report.build_context(cfg, state, now=now)["assets"]}
+    later = {a["id"]: a for a in report.build_context(cfg, state, now=now, generated=now)["assets"]}
     assert later["runway-welcome"]["account_status"] == "expired"
     html = report.render(ctx)
     assert "me@example.com" in html and "Use it before it ends" in html and "到期前用掉" in html

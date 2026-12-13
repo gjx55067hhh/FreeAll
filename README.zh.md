@@ -4,7 +4,8 @@
 
 **为智能体而生的福利目录与每日执行器：把 AI 和开发者大厂的高价值官方免费福利收进一个系统。**
 
-<!-- 仓库公开后在这里加 CI 徽章：仓库所有者尚未确定（见下方占位符 `<OWNER>`）。 -->
+[![CI](https://github.com/gjx55067hhh/FreeAll/actions/workflows/ci.yml/badge.svg)](https://github.com/gjx55067hhh/FreeAll/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/freeall)](https://pypi.org/project/freeall/)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Agent-first](https://img.shields.io/badge/agent--first-MCP%20%7C%20CLI%20%7C%20SKILL-8A2BE2)
@@ -72,8 +73,7 @@
 ## 快速上手
 
 ```bash
-# <OWNER> 是占位符：FreeAll 尚未公开发布，请换成你拿到的仓库地址。
-git clone https://github.com/<OWNER>/FreeAll.git && cd FreeAll
+git clone https://github.com/gjx55067hhh/FreeAll.git && cd FreeAll
 pip install -e ".[browser]"            # 发布到 PyPI 后可用 pipx install "freeall[browser]"
 python -m playwright install chromium  # 只有让 FreeAll 自己的浏览器签到时才需要
 
