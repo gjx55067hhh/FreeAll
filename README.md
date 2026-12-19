@@ -179,7 +179,7 @@ recurring value. Tiers: **S** ≥ $50/mo or ≥ $200 one-time, or category-defin
 cadence, when it ends and when it was last verified. One YAML file per offer, schema-validated and link-checked daily.
 
 <!-- CATALOG:START -->
-**46** active offers — One-time claims: **15** · Daily check-ins: **7** · Evergreen free tiers: **24**
+**45** active offers — One-time claims: **14** · Daily check-ins: **7** · Evergreen free tiers: **24**
 
 ### LLM APIs
 
@@ -197,7 +197,6 @@ _Call frontier and open models from your own code: chat, reasoning, long context
 | A | [Qiniu Conatus free tokens](https://www.qiniu.com/ai/free-models/conatus-2026) | Qiniu's 1M-context blended model API (OpenAI/Anthropic compatible) | 100M tokens per day free during the promotion | ≈$100 | 📱 🪪 | One-time | CN | 2026-12-31 | 2026-12-12 |
 | A | [Z.ai GLM Flash models](https://z.ai) | Zhipu GLM API (international) with free Flash models | GLM-4.7-Flash (200K ctx), GLM-4.6V-Flash vision, CogView/CogVideoX Flash at $0, no cap | ≈$10/mo | ✉️ | Evergreen | Global | — | 2026-12-11 |
 | B | [Groq free plan](https://console.groq.com/keys) | Ultra-fast LLM inference API | Free access to gpt-oss-120b/20b, Qwen and Whisper with daily request caps | ≈$5/mo | ✉️ | Evergreen | Global | — | 2026-12-12 |
-| B | [Meta Muse Ember 1.1 free week](https://openrouter.ai/meta/muse-ember-1.1:free) | Meta's new 1M-context model, free for a launch week | $0 calls on OpenRouter (meta/muse-ember-1.1:free) and Meta API during launch week | ≈$20 | ✉️ | One-time | Global | 2026-12-14 | 2026-12-12 |
 | B | [Volcengine Ark new-user quota](https://console.volcengine.com/ark) | ByteDance Doubao model API platform | 500K free tokens per model across Doubao Seed models; safe mode stops at the limit | ≈$15 | 📱 | One-time | CN | — | 2026-12-11 |
 
 ### AI image & video
