@@ -37,11 +37,11 @@
 
 <div align="center">
 
-| 约 $1,900 | 每月约 $330 | 46 项 | 9 类 |
+| 约 $1,900 | 每月约 $330 | 45 项 | 9 类 |
 |:---:|:---:|:---:|:---:|
 | 一次性额度 | 长期免费额度 | 精选福利 | 产品类别 |
 
-<sub>目录中 <code>value_usd</code> 估值的合计，四舍五入。一次性领取 15 项 · 每日签到 7 项 · 长期免费 24 项。</sub>
+<sub>目录中 <code>value_usd</code> 估值的合计，四舍五入。一次性领取 14 项 · 每日签到 7 项 · 长期免费 24 项。</sub>
 
 </div>
 
@@ -169,7 +169,7 @@ freeall report --out ./reports --png ./reports/today.png --json
 每项一个 YAML 文件，经过 Schema 校验，每天检查链接。
 
 <!-- CATALOG:START -->
-当前收录 **46** 项有效福利 — 一次性领取: **15** · 每日签到: **7** · 长期免费额度: **24**
+当前收录 **45** 项有效福利 — 一次性领取: **14** · 每日签到: **7** · 长期免费额度: **24**
 
 ### 大模型 API
 
@@ -187,7 +187,6 @@ _在自己的代码里调用前沿与开源大模型：对话、推理、长上�
 | A | [Qiniu Conatus free tokens](https://www.qiniu.com/ai/free-models/conatus-2026) | 七牛云 Conatus 免费大模型（100 万上下文） | 活动期间每天 1 亿 token 免费 | ≈$100 | 📱 🪪 | 一次性 | CN | 2026-12-31 | 2026-12-12 |
 | A | [Z.ai GLM Flash models](https://z.ai) | 智谱 GLM 国际版 API（Flash 系列免费） | GLM-4.7-Flash、GLM-4.6V-Flash 视觉等 Flash 模型 0 元不限量 | ≈$10/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-11 |
 | B | [Groq free plan](https://console.groq.com/keys) | 超快 LLM 推理 API | 免费调用 gpt-oss-120b/20b、Qwen、Whisper（按日限次） | ≈$5/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-12 |
-| B | [Meta Muse Ember 1.1 free week](https://openrouter.ai/meta/muse-ember-1.1:free) | Meta 新模型 Muse Ember 1.1 限时免费周 | 上线周内 OpenRouter / Meta API 免费调用 | ≈$20 | ✉️ | 一次性 | 全球 | 2026-12-14 | 2026-12-12 |
 | B | [Volcengine Ark new-user quota](https://console.volcengine.com/ark) | 火山方舟（豆包大模型 API） | 每个模型 50 万免费 token（安心体验模式到量即停不扣费） | ≈$15 | 📱 | 一次性 | CN | — | 2026-12-11 |
 
 ### AI 图片与视频
