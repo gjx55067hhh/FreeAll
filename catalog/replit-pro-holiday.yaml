@@ -1,0 +1,27 @@
+id: replit-pro-holiday
+name: Replit Pro 2 months free
+vendor: Replit
+category: one-time
+group: dev-tools
+tier: B
+what: Replit Pro subscription
+what_zh: Replit Pro 订阅
+offer: 2 months Pro free, no card, company-domain email required
+offer_zh: Pro 免费 2 个月，无需绑卡，需公司域名邮箱验证
+value_usd:
+  once: 40
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://replit.com/holiday-promo-2026
+source_url: https://replit.com/holiday-promo-2026
+verified: '2026-12-23'
+expires: '2026-12-31'
+status: active
+automation:
+  tos: unknown
+tags:
+- dev
+- cloud-ide

@@ -1,0 +1,26 @@
+id: sakana-code-10
+name: Sakana Code $10 credits
+vendor: Sakana AI
+category: one-time
+group: llm-api
+tier: B
+what: Sakana API console credits
+what_zh: Sakana API 控制台额度
+offer: $10 credits once, first 5000 accounts, valid one month from grant
+offer_zh: 一次性 $10 额度，前 5000 个账号，发放后一个月有效
+value_usd:
+  once: 10
+requirements:
+- email
+regions:
+- global
+url: https://console.sakana.ai/login
+source_url: https://sakana.ai/code
+verified: '2026-12-23'
+expires: '2027-01-31'
+status: active
+automation:
+  tos: unknown
+tags:
+- api
+- llm

@@ -1,0 +1,27 @@
+id: keenable-free
+name: Keenable Search API Free
+vendor: Keenable
+category: evergreen
+group: search-data
+tier: A
+what: Web search API
+what_zh: 网页搜索 API
+offer: 100000 free requests per month with API key, no card
+offer_zh: 每月 10 万次免费请求，无需绑卡
+value_usd:
+  monthly: 20
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://app.keenable.ai/signup
+source_url: https://docs.keenable.ai/pricing
+verified: '2026-12-23'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- search
+- api

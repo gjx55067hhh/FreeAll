@@ -1,0 +1,26 @@
+id: openminds-300
+name: OpenMinds $300 balance
+vendor: OpenMinds
+category: one-time
+group: llm-api
+tier: A
+what: API balance grant
+what_zh: API 余额赠送
+offer: $300 balance per account, API paused Dec 2026, balance retained
+offer_zh: 每账号 $300 余额，API 暂停期间余额保留
+value_usd:
+  once: 300
+requirements:
+- email
+regions:
+- global
+url: https://openminds.one
+source_url: https://openminds.one
+verified: '2026-12-23'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- api
+- llm

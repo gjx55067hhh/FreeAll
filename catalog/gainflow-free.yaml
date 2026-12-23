@@ -1,0 +1,27 @@
+id: gainflow-free
+name: Gainflow Free credits
+vendor: Gainflow
+category: evergreen
+group: dev-tools
+tier: B
+what: Website and API monitoring
+what_zh: 网站与 API 监控
+offer: 1000 free credits per month, no card
+offer_zh: 每月 1000 免费 credits，无需绑卡
+value_usd:
+  monthly: 5
+  estimate: true
+requirements:
+- email
+regions:
+- global
+url: https://gainflow.ai/monitors
+source_url: https://gainflow.ai/monitors
+verified: '2026-12-23'
+expires: null
+status: active
+automation:
+  tos: unknown
+tags:
+- monitoring
+- api

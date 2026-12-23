@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="FreeAll: about $330/month of free AI & cloud credits, claimed by your agent, plus about $1,900 in one-time credits (estimates from the catalog)" width="880">
+<img src="docs/banner.png" alt="FreeAll: about $330/month of free AI & cloud credits, claimed by your agent, plus about $2,200 in one-time credits (estimates from the catalog)" width="880">
 
 **An agent-first catalog and daily runner for the high-value free offers of the big AI and developer platforms.**
 
@@ -33,7 +33,7 @@ you actually hold.
 from one scheduled run a day. Each morning a local HTML report shows what was collected, what is about to expire, and what
 needs a human.
 
-**What it is worth.** The full catalog adds up to **about $1,900 in one-time credits plus about $330/month in free quotas**.
+**What it is worth.** The full catalog adds up to **about $2,200 in one-time credits plus about $330/month in free quotas**.
 Those are FreeAll's estimates from public pricing; many offers need a card, a phone number or a particular region, so your
 own total depends on what you are eligible for. The other half of the value is time: nobody re-reads launch posts for you,
 and nothing you were given expires unused.
@@ -43,7 +43,7 @@ or KYC. Sites whose terms forbid automation get a reminder, not a bot. Everythin
 
 <div align="center">
 
-| ~$1,900 | ~$330 / month | 45 | 9 |
+| ~$2,200 | ~$330 / month | 51 | 9 |
 |:---:|:---:|:---:|:---:|
 | one-time credits | evergreen free quotas | curated offers | product categories |
 
@@ -179,7 +179,7 @@ recurring value. Tiers: **S** ≥ $50/mo or ≥ $200 one-time, or category-defin
 cadence, when it ends and when it was last verified. One YAML file per offer, schema-validated and link-checked daily.
 
 <!-- CATALOG:START -->
-**45** active offers — One-time claims: **14** · Daily check-ins: **7** · Evergreen free tiers: **24**
+**51** active offers — One-time claims: **18** · Daily check-ins: **7** · Evergreen free tiers: **26**
 
 ### LLM APIs
 
@@ -193,10 +193,13 @@ _Call frontier and open models from your own code: chat, reasoning, long context
 | A | [ModelScope API-Inference](https://modelscope.cn/my/myaccesstoken) | Free OpenAI-compatible API for Qwen, DeepSeek, GLM, Kimi... | Daily free quota (about 2,000 calls/day class) on many open models plus free CPU notebooks | ≈$15/mo | ✉️ 🪪 | Evergreen | CN | — | 2026-12-11 |
 | A | [Nebius AI Builder Program](https://dev.nebius.com/builders) | Open-model inference API and GPU cloud | About $125 in credits: Token Factory $25, AI Cloud $25, plus partner credits (Tavily, Toloka) | $125 | ✉️ 📝 | One-time | Global | — | 2026-12-11 |
 | A | [NVIDIA NIM free endpoints](https://build.nvidia.com) | OpenAI-compatible hosted endpoints for top open models | Dozens of 'Free Endpoint' models (Kimi, GLM, Nemotron...) at ~40 RPM for prototyping, no token billing | ≈$20/mo | ✉️ 📱 | Evergreen | Global | — | 2026-12-11 |
+| A | [OpenMinds $300 balance](https://openminds.one) | API balance grant | $300 balance per account, API paused Dec 2026, balance retained | $300 | ✉️ | One-time | Global | — | 2026-12-23 |
 | A | [OpenRouter free models](https://openrouter.ai/models?max_price=0) | One API for hundreds of LLMs, incl. ':free' variants | Free ':free' models at 20 RPM and 50 requests/day (1,000/day after ever buying $10 of credit) | ≈$10/mo | ✉️ | Evergreen | Global | — | 2026-12-11 |
 | A | [Qiniu Conatus free tokens](https://www.qiniu.com/ai/free-models/conatus-2026) | Qiniu's 1M-context blended model API (OpenAI/Anthropic compatible) | 100M tokens per day free during the promotion | ≈$100 | 📱 🪪 | One-time | CN | 2026-12-31 | 2026-12-12 |
 | A | [Z.ai GLM Flash models](https://z.ai) | Zhipu GLM API (international) with free Flash models | GLM-4.7-Flash (200K ctx), GLM-4.6V-Flash vision, CogView/CogVideoX Flash at $0, no cap | ≈$10/mo | ✉️ | Evergreen | Global | — | 2026-12-11 |
+| B | [China Mobile MoMA 25M tokens](https://ecloud.10086.cn/op-help-center/doc/article/92837) | MoMA model tokens | 25 million tokens, eligibility to confirm on official page | ≈$10 | 📱 | One-time | CN | 2026-12-31 | 2026-12-23 |
 | B | [Groq free plan](https://console.groq.com/keys) | Ultra-fast LLM inference API | Free access to gpt-oss-120b/20b, Qwen and Whisper with daily request caps | ≈$5/mo | ✉️ | Evergreen | Global | — | 2026-12-12 |
+| B | [Sakana Code $10 credits](https://console.sakana.ai/login) | Sakana API console credits | $10 credits once, first 5000 accounts, valid one month from grant | $10 | ✉️ | One-time | Global | 2027-01-31 | 2026-12-23 |
 | B | [Volcengine Ark new-user quota](https://console.volcengine.com/ark) | ByteDance Doubao model API platform | 500K free tokens per model across Doubao Seed models; safe mode stops at the limit | ≈$15 | 📱 | One-time | CN | — | 2026-12-11 |
 
 ### AI image & video
@@ -272,6 +275,8 @@ _IDEs, cloud dev environments and specialised developer platforms._
 |---|---|---|---|---|---|---|---|---|---|
 | S | [JetBrains IDEs non-commercial](https://www.jetbrains.com/non-commercial) | Professional IDEs: WebStorm, Rider, CLion, RustRover, DataGrip... | Full WebStorm, Rider, CLion, RustRover, RubyMine and DataGrip free for non-commercial use (yearly renewal) | ≈$25/mo | ✉️ | Evergreen | Global | — | 2026-12-11 |
 | A | [GitHub Codespaces](https://github.com/codespaces) | Cloud dev environments in the browser | 120 core-hours (60 h on 2-core) and 15 GB storage per month for personal accounts | ≈$12/mo | 🐙 | Evergreen | Global | — | 2026-12-11 |
+| B | [Gainflow Free credits](https://gainflow.ai/monitors) | Website and API monitoring | 1000 free credits per month, no card | ≈$5/mo | ✉️ | Evergreen | Global | — | 2026-12-23 |
+| B | [Replit Pro 2 months free](https://replit.com/holiday-promo-2026) | Replit Pro subscription | 2 months Pro free, no card, company-domain email required | ≈$40 | ✉️ | One-time | Global | 2026-12-31 | 2026-12-23 |
 
 ### Hackathon & event credits
 
@@ -287,6 +292,7 @@ _Embeddings, reranking, web search and scraping APIs for retrieval and data work
 
 | Tier | Product | What it is | You get | Value | Needs | Cadence | Region | Ends | Verified |
 |---|---|---|---|---|---|---|---|---|---|
+| A | [Keenable Search API Free](https://app.keenable.ai/signup) | Web search API | 100000 free requests per month with API key, no card | ≈$20/mo | ✉️ | Evergreen | Global | — | 2026-12-23 |
 | A | [Voyage AI free tokens](https://dash.voyageai.com) | Top-ranked embedding and rerank models | First 200M tokens free per model (voyage-4 family, code, rerank, multimodal) | ≈$100 | ✉️ | One-time | Global | — | 2026-12-11 |
 
 Legend: ✉️ email · 📱 phone · 💳 card · 🪪 real-name ID · 🐙 GitHub · G Google account · 🖥️ desktop app · 📝 reviewed application · ⚠️ site forbids automation (SOP only). ≈ = FreeAll estimate. Generated by `freeall catalog readme`.

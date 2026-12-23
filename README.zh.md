@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.zh.png" alt="FreeAll：每月白拿约 $330 的 AI 与云免费额度，Agent 替你领；另有约 $1,900 一次性额度（按目录估算）" width="880">
+<img src="docs/banner.zh.png" alt="FreeAll：每月白拿约 $330 的 AI 与云免费额度，Agent 替你领；另有约 $2,200 一次性额度（按目录估算）" width="880">
 
 **为智能体而生的福利目录与每日执行器：把 AI 和开发者大厂的高价值官方免费福利收进一个系统。**
 
@@ -30,18 +30,18 @@
 或任意 MCP 客户端）照着 SOP 帮你逐个注册、每天签到，全部挂在每天一次的定时任务上。每天早上生成一份本地 HTML 日报：
 领到了什么、什么快过期、哪些事必须你本人来做，一目了然。
 
-**值多少。** 整份目录合计 **约 1,900 美元一次性额度 + 每月约 330 美元免费额度**。这是 FreeAll 依据官方定价的估算；不少福利需要
+**值多少。** 整份目录合计 **约 2,200 美元一次性额度 + 每月约 330 美元免费额度**。这是 FreeAll 依据官方定价的估算；不少福利需要
 银行卡、手机号或特定地区，你实际能拿到多少取决于你的条件。另一半价值是时间：不用再自己翻发布帖，也不会再有额度放着放着就过期。
 
 **原则。** 一人一号，不多开、不用假身份；不绕过验证码、风控和实名认证；条款禁止自动化的网站只提醒、不代点；所有数据都留在你自己的电脑上。
 
 <div align="center">
 
-| 约 $1,900 | 每月约 $330 | 45 项 | 9 类 |
+| 约 $2,200 | 每月约 $330 | 51 项 | 9 类 |
 |:---:|:---:|:---:|:---:|
 | 一次性额度 | 长期免费额度 | 精选福利 | 产品类别 |
 
-<sub>目录中 <code>value_usd</code> 估值的合计，四舍五入。一次性领取 14 项 · 每日签到 7 项 · 长期免费 24 项。</sub>
+<sub>目录中 <code>value_usd</code> 估值的合计，四舍五入。一次性领取 18 项 · 每日签到 7 项 · 长期免费 26 项。</sub>
 
 </div>
 
@@ -169,7 +169,7 @@ freeall report --out ./reports --png ./reports/today.png --json
 每项一个 YAML 文件，经过 Schema 校验，每天检查链接。
 
 <!-- CATALOG:START -->
-当前收录 **45** 项有效福利 — 一次性领取: **14** · 每日签到: **7** · 长期免费额度: **24**
+当前收录 **51** 项有效福利 — 一次性领取: **18** · 每日签到: **7** · 长期免费额度: **26**
 
 ### 大模型 API
 
@@ -183,10 +183,13 @@ _在自己的代码里调用前沿与开源大模型：对话、推理、长上�
 | A | [ModelScope API-Inference](https://modelscope.cn/my/myaccesstoken) | 魔搭社区免费模型推理 API | 每日免费调用额度（Qwen/DeepSeek/GLM/Kimi 等）+ 免费 CPU Notebook | ≈$15/月 | ✉️ 🪪 | 长期免费 | CN | — | 2026-12-11 |
 | A | [Nebius AI Builder Program](https://dev.nebius.com/builders) | 开源模型推理/GPU 云 | 约 125 美元：推理 25 + GPU 云 25 + 合作方赠金 | $125 | ✉️ 📝 | 一次性 | 全球 | — | 2026-12-11 |
 | A | [NVIDIA NIM free endpoints](https://build.nvidia.com) | NVIDIA 托管开源模型 API（免费端点） | 数十个免费端点模型（Kimi/GLM/Nemotron 等），约 40 RPM，原型开发不计 token | ≈$20/月 | ✉️ 📱 | 长期免费 | 全球 | — | 2026-12-11 |
+| A | [OpenMinds $300 balance](https://openminds.one) | API 余额赠送 | 每账号 $300 余额，API 暂停期间余额保留 | $300 | ✉️ | 一次性 | 全球 | — | 2026-12-23 |
 | A | [OpenRouter free models](https://openrouter.ai/models?max_price=0) | 统一的大模型路由 API（含免费模型） | 免费模型每天 50 次（累计充值 10 美元后 1,000 次/天），20 RPM | ≈$10/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-11 |
 | A | [Qiniu Conatus free tokens](https://www.qiniu.com/ai/free-models/conatus-2026) | 七牛云 Conatus 免费大模型（100 万上下文） | 活动期间每天 1 亿 token 免费 | ≈$100 | 📱 🪪 | 一次性 | CN | 2026-12-31 | 2026-12-12 |
 | A | [Z.ai GLM Flash models](https://z.ai) | 智谱 GLM 国际版 API（Flash 系列免费） | GLM-4.7-Flash、GLM-4.6V-Flash 视觉等 Flash 模型 0 元不限量 | ≈$10/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-11 |
+| B | [China Mobile MoMA 25M tokens](https://ecloud.10086.cn/op-help-center/doc/article/92837) | 移动云 MoMA 模型 Token | 2500 万 Token，资格以官方页面为准 | ≈$10 | 📱 | 一次性 | CN | 2026-12-31 | 2026-12-23 |
 | B | [Groq free plan](https://console.groq.com/keys) | 超快 LLM 推理 API | 免费调用 gpt-oss-120b/20b、Qwen、Whisper（按日限次） | ≈$5/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-12 |
+| B | [Sakana Code $10 credits](https://console.sakana.ai/login) | Sakana API 控制台额度 | 一次性 $10 额度，前 5000 个账号，发放后一个月有效 | $10 | ✉️ | 一次性 | 全球 | 2027-01-31 | 2026-12-23 |
 | B | [Volcengine Ark new-user quota](https://console.volcengine.com/ark) | 火山方舟（豆包大模型 API） | 每个模型 50 万免费 token（安心体验模式到量即停不扣费） | ≈$15 | 📱 | 一次性 | CN | — | 2026-12-11 |
 
 ### AI 图片与视频
@@ -262,6 +265,8 @@ _IDE、云端开发环境和各类专业开发平台。_
 |---|---|---|---|---|---|---|---|---|---|
 | S | [JetBrains IDEs non-commercial](https://www.jetbrains.com/non-commercial) | JetBrains 全家 IDE 非商用免费 | WebStorm/Rider/CLion/RustRover/RubyMine/DataGrip 非商业用途免费（按年续） | ≈$25/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-11 |
 | A | [GitHub Codespaces](https://github.com/codespaces) | 浏览器里的云端开发机 | 个人账号每月 120 核时（2 核机器 60 小时）+ 15GB 存储 | ≈$12/月 | 🐙 | 长期免费 | 全球 | — | 2026-12-11 |
+| B | [Gainflow Free credits](https://gainflow.ai/monitors) | 网站与 API 监控 | 每月 1000 免费 credits，无需绑卡 | ≈$5/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-23 |
+| B | [Replit Pro 2 months free](https://replit.com/holiday-promo-2026) | Replit Pro 订阅 | Pro 免费 2 个月，无需绑卡，需公司域名邮箱验证 | ≈$40 | ✉️ | 一次性 | 全球 | 2026-12-31 | 2026-12-23 |
 
 ### 黑客松与活动福利
 
@@ -277,6 +282,7 @@ _向量嵌入、重排序、网页搜索与抓取 API，用于检索和数据处
 
 | 级 | 产品 | 是什么 | 送什么 | 价值 | 需要 | 频率 | 地区 | 截止 | 核实 |
 |---|---|---|---|---|---|---|---|---|---|
+| A | [Keenable Search API Free](https://app.keenable.ai/signup) | 网页搜索 API | 每月 10 万次免费请求，无需绑卡 | ≈$20/月 | ✉️ | 长期免费 | 全球 | — | 2026-12-23 |
 | A | [Voyage AI free tokens](https://dash.voyageai.com) | 顶级向量/重排模型 API | 每个模型前 2 亿 token 免费 | ≈$100 | ✉️ | 一次性 | 全球 | — | 2026-12-11 |
 
 图例：✉️ 邮箱 · 📱 手机 · 💳 银行卡 · 🪪 实名 · 🐙 GitHub · G 谷歌账号 · 🖥️ 桌面端 · 📝 需审核 · ⚠️ 该站条款禁止自动化，仅提供 SOP。≈ 为 FreeAll 估值。表格由 `freeall catalog readme` 自动生成。

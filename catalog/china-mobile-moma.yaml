@@ -1,0 +1,28 @@
+id: china-mobile-moma
+name: China Mobile MoMA 25M tokens
+vendor: China Mobile Cloud
+category: one-time
+group: llm-api
+tier: B
+what: MoMA model tokens
+what_zh: 移动云 MoMA 模型 Token
+offer: 25 million tokens, eligibility to confirm on official page
+offer_zh: 2500 万 Token，资格以官方页面为准
+value_usd:
+  once: 10
+  estimate: true
+requirements:
+- phone
+regions:
+- CN
+url: https://ecloud.10086.cn/op-help-center/doc/article/92837
+source_url: https://ecloud.10086.cn/op-help-center/doc/article/92837
+verified: '2026-12-23'
+expires: '2026-12-31'
+status: active
+automation:
+  tos: unknown
+tags:
+- api
+- llm
+- cn
